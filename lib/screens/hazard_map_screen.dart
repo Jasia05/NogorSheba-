@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -16,71 +17,113 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
   final MapController _mapController = MapController();
 
   final TextEditingController _startController =
-      TextEditingController(text: "Dhanmondi 32");
+      TextEditingController(text: "Dhaka, Bangladesh");
   final TextEditingController _destController =
-      TextEditingController(text: "Mirpur 10");
+      TextEditingController(text: "Chittagong, Bangladesh");
 
-  LatLng _startPoint = const LatLng(23.7465, 90.3760); // Dhanmondi 32
-  LatLng _destPoint = const LatLng(23.8070, 90.3685); // Mirpur 10
+  LatLng _startPoint = const LatLng(23.8103, 90.4125); // Default Center (Dhaka)
+  LatLng _destPoint =
+      const LatLng(22.3569, 91.7832); // Default Destination (Chittagong)
+
+  List<Map<String, dynamic>> _cloudSuggestions = [];
+  bool _isSearchingStart = false;
+  bool _isSearching = false;
+  Timer? _debounceTimer;
 
   List<LatLng> _dynamicRoute = [];
-  bool _isLoading = false;
-  bool _isSelectingStartOnMap =
-      false; // ম্যাপে ট্যাপ করলে স্টার্ট হবে নাকি ডেস্টিনেশন
-
-  double _routeDistanceKm = 6.8;
-  int _routeDurationMin = 24;
-  int _safetyScore = 72;
-  int _hazardCountOnRoute = 3;
+  bool _isLoadingRoute = false;
+  double _routeDistanceKm = 0.0;
+  int _routeDurationMin = 0;
+  int _safetyScore = 100;
+  int _hazardCountOnRoute = 0;
 
   @override
   void initState() {
     super.initState();
-    _fetchLiveRoute(_startPoint, _destPoint);
+    _fetchLiveRouteFromCloud(_startPoint, _destPoint);
   }
 
-  // 🔍 যেকোনো জায়গার নাম থেকে LatLng বের করার ইন্টেলিজেন্ট জিওকোডার
-  Future<LatLng?> _geocodeAddress(String query) async {
-    final clean = query.trim().toLowerCase();
+  // 🌐 ১০০% পিওর লাইভ ক্লাউড সার্চ (কোনো স্ট্যাটিক ডেটা নেই - সম্পূর্ণ ওপেনস্ট্রিটম্যাপ লাইভ এপিআই)
+  void _onSearchLive(String query, bool isStart) {
+    _debounceTimer?.cancel();
+    final clean = query.trim();
 
-    // ১. পরিচিত স্থানগুলোর দ্রুত ক্যাশড কোঅর্ডিনেট
-    if (clean.contains("dhanmondi")) return const LatLng(23.7465, 90.3760);
-    if (clean.contains("farmgate") || clean.contains("rajabazar"))
-      return const LatLng(23.7570, 90.3880);
-    if (clean.contains("mirpur")) return const LatLng(23.8070, 90.3685);
-    if (clean.contains("gulshan")) return const LatLng(23.7925, 90.4078);
-    if (clean.contains("banani")) return const LatLng(23.7937, 90.4043);
-    if (clean.contains("uttara")) return const LatLng(23.8759, 90.3795);
-    if (clean.contains("mohakhali")) return const LatLng(23.7775, 90.3995);
-    if (clean.contains("shahbagh")) return const LatLng(23.7380, 90.3955);
-    if (clean.contains("motijheel")) return const LatLng(23.7330, 90.4170);
-
-    // ২. অনলাইন লাইভ ওপেনস্ট্রিটম্যাপ সার্চ (যদি নতুন কোনো স্থান হয়)
-    try {
-      final url = Uri.parse(
-          "https://nominatim.openstreetmap.org/search?q=${Uri.encodeComponent("$query, Dhaka, Bangladesh")}&format=json&limit=1");
-      final res =
-          await http.get(url, headers: {'User-Agent': 'RoadHazardApp/1.0'});
-      if (res.statusCode == 200) {
-        final List data = json.decode(res.body);
-        if (data.isNotEmpty) {
-          return LatLng(
-              double.parse(data[0]['lat']), double.parse(data[0]['lon']));
-        }
-      }
-    } catch (e) {
-      debugPrint("Geocoding network error: $e");
+    if (clean.length < 2) {
+      setState(() {
+        _cloudSuggestions = [];
+        _isSearching = false;
+      });
+      return;
     }
-    return null;
+
+    _debounceTimer = Timer(const Duration(milliseconds: 400), () async {
+      setState(() {
+        _isSearchingStart = isStart;
+        _isSearching = true;
+      });
+
+      // সরাসরি ওপেনস্ট্রিটম্যাপ লাইভ সার্ভারে রিকোয়েস্ট
+      final url = Uri.parse(
+        "https://nominatim.openstreetmap.org/search?q=${Uri.encodeComponent(clean)}&format=json&limit=6&addressdetails=1",
+      );
+
+      try {
+        final res = await http.get(url, headers: {
+          'User-Agent': 'RoadHazardDetector_App_EdgeAI/1.0',
+        }).timeout(const Duration(seconds: 4));
+
+        if (res.statusCode == 200) {
+          final List data = json.decode(res.body);
+          final List<Map<String, dynamic>> results = [];
+
+          for (var item in data) {
+            results.add({
+              'title': item['display_name'].toString().split(',')[0].trim(),
+              'subtitle': item['display_name'].toString(),
+              'lat': double.parse(item['lat']),
+              'lon': double.parse(item['lon']),
+            });
+          }
+
+          if (mounted) {
+            setState(() {
+              _cloudSuggestions = results;
+              _isSearching = false;
+            });
+          }
+        }
+      } catch (e) {
+        debugPrint("Live Geocoding Network Error: $e");
+        if (mounted) setState(() => _isSearching = false);
+      }
+    });
   }
 
-  // 🌐 লাইভ ওএসআরএম রুট ফেচ করার মেথড
-  Future<void> _fetchLiveRoute(LatLng start, LatLng dest) async {
+  // ড্রপডাউন থেকে প্লেস সিলেক্ট করা
+  void _selectPlace(Map<String, dynamic> place) {
+    final lat = place['lat'] as double;
+    final lon = place['lon'] as double;
+    final title = place['title'] as String;
+
     setState(() {
-      _isLoading = true;
-      _startPoint = start;
-      _destPoint = dest;
+      if (_isSearchingStart) {
+        _startPoint = LatLng(lat, lon);
+        _startController.text = title;
+      } else {
+        _destPoint = LatLng(lat, lon);
+        _destController.text = title;
+      }
+      _cloudSuggestions = [];
+      _isSearching = false;
     });
+
+    FocusScope.of(context).unfocus();
+    _fetchLiveRouteFromCloud(_startPoint, _destPoint);
+  }
+
+  // 🛣️ ১০০% পিওর লাইভ ওএসআরএম স্যাটেলাইট রাউটিং ইঞ্জিন
+  Future<void> _fetchLiveRouteFromCloud(LatLng start, LatLng dest) async {
+    setState(() => _isLoadingRoute = true);
 
     final url = Uri.parse(
       'https://router.project-osrm.org/route/v1/driving/'
@@ -89,43 +132,39 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
     );
 
     try {
-      final response = await http.get(url).timeout(const Duration(seconds: 4));
+      final response = await http.get(url).timeout(const Duration(seconds: 5));
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
         if (data['routes'] != null && (data['routes'] as List).isNotEmpty) {
           final route = data['routes'][0];
           final geometry = route['geometry']['coordinates'] as List;
 
-          final List<LatLng> points = geometry.map((coord) {
+          final List<LatLng> livePoints = geometry.map((coord) {
             return LatLng(coord[1] as double, coord[0] as double);
           }).toList();
 
           final distKm = ((route['distance'] as num).toDouble()) / 1000;
           final durMin = (((route['duration'] as num).toDouble()) / 60).round();
 
-          _applyRouteMetrics(points, distKm, durMin);
+          _calculateLiveHazards(livePoints, distKm, durMin);
           return;
         }
       }
     } catch (e) {
-      debugPrint("Live API failed, using fallback: $e");
+      debugPrint("Live OSRM Routing Error: $e");
+    } finally {
+      if (mounted) setState(() => _isLoadingRoute = false);
     }
-
-    // স্মার্ট অফলাইন ফলব্যাক
-    _applyRouteMetrics([
-      start,
-      LatLng((start.latitude + dest.latitude) / 2 + 0.003,
-          (start.longitude + dest.longitude) / 2 + 0.003),
-      dest,
-    ], 5.8, 20);
   }
 
-  void _applyRouteMetrics(List<LatLng> points, double distKm, int durMin) {
+  // 🛡️ লাইভ রুটের উপর অন-রোড হ্যাজার্ড বিশ্লেষণ
+  void _calculateLiveHazards(List<LatLng> points, double distKm, int durMin) {
     int detected = 0;
-    for (var h in dummyHazards) {
+
+    for (var hazard in dummyHazards) {
       for (var pt in points) {
-        if ((h.latitude - pt.latitude).abs() +
-                (h.longitude - pt.longitude).abs() <
+        if ((hazard.latitude - pt.latitude).abs() +
+                (hazard.longitude - pt.longitude).abs() <
             0.007) {
           detected++;
           break;
@@ -134,49 +173,23 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
     }
 
     int score = 100 - (detected * 12);
-    if (score < 35) score = 35;
+    if (score < 30) score = 30;
 
-    setState(() {
-      _dynamicRoute = points;
-      _routeDistanceKm = distKm;
-      _routeDurationMin = durMin;
-      _hazardCountOnRoute = detected;
-      _safetyScore = score;
-      _isLoading = false;
-    });
+    if (mounted) {
+      setState(() {
+        _dynamicRoute = points;
+        _routeDistanceKm = double.parse(distKm.toStringAsFixed(1));
+        _routeDurationMin = durMin;
+        _hazardCountOnRoute = detected;
+        _safetyScore = score;
+      });
 
-    _mapController.move(
-      LatLng((_startPoint.latitude + _destPoint.latitude) / 2,
-          (_startPoint.longitude + _destPoint.longitude) / 2),
-      12.6,
-    );
-  }
-
-  // 🔘 "APPLY" চাপলে Start ও Dest দুটোকেই প্রসেস করা
-  Future<void> _handleApply() async {
-    FocusScope.of(context).unfocus();
-    setState(() => _isLoading = true);
-
-    LatLng? newStart = await _geocodeAddress(_startController.text);
-    LatLng? newDest = await _geocodeAddress(_destController.text);
-
-    _startPoint = newStart ?? _startPoint;
-    _destPoint = newDest ?? _destPoint;
-
-    await _fetchLiveRoute(_startPoint, _destPoint);
-  }
-
-  // 🔄 Start & Destination অদল-বদল করার মেথড (Swap)
-  void _swapLocations() {
-    final tempText = _startController.text;
-    _startController.text = _destController.text;
-    _destController.text = tempText;
-
-    final tempPoint = _startPoint;
-    _startPoint = _destPoint;
-    _destPoint = tempPoint;
-
-    _fetchLiveRoute(_startPoint, _destPoint);
+      _mapController.move(
+        LatLng((_startPoint.latitude + _destPoint.latitude) / 2,
+            (_startPoint.longitude + _destPoint.longitude) / 2),
+        10.5,
+      );
+    }
   }
 
   @override
@@ -184,34 +197,26 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFF0F172A),
       appBar: AppBar(
-        title: const Text("Hazard-Aware Smart Navigation",
+        title: const Text("100% Dynamic Cloud Navigation",
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
         backgroundColor: const Color(0xFF1E293B),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.my_location, color: Colors.cyanAccent),
-            onPressed: () => _mapController.move(_startPoint, 14.0),
-          )
-        ],
       ),
       body: Stack(
         children: [
-          // 🗺️ MAP
+          // 🗺️ INTERACTIVE MAP
           FlutterMap(
             mapController: _mapController,
             options: MapOptions(
-              initialCenter: const LatLng(23.7750, 90.3800),
-              initialZoom: 12.6,
-              onTap: (tapPosition, latLng) {
-                if (_isSelectingStartOnMap) {
-                  _startController.text =
-                      "Pinned Start (${latLng.latitude.toStringAsFixed(3)}, ${latLng.longitude.toStringAsFixed(3)})";
-                  _fetchLiveRoute(latLng, _destPoint);
-                } else {
+              initialCenter: _startPoint,
+              initialZoom: 11.0,
+              onTap: (pos, latLng) {
+                setState(() {
+                  _destPoint = latLng;
                   _destController.text =
-                      "Pinned Dest (${latLng.latitude.toStringAsFixed(3)}, ${latLng.longitude.toStringAsFixed(3)})";
-                  _fetchLiveRoute(_startPoint, latLng);
-                }
+                      "GPS (${latLng.latitude.toStringAsFixed(3)}, ${latLng.longitude.toStringAsFixed(3)})";
+                  _cloudSuggestions = [];
+                });
+                _fetchLiveRouteFromCloud(_startPoint, latLng);
               },
             ),
             children: [
@@ -220,7 +225,7 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
                 userAgentPackageName: 'com.roadhazard.app',
               ),
 
-              // 🛣️ BLUE ROUTE
+              // 🛣️ REAL DYNAMIC BLUE POLYLINE
               if (_dynamicRoute.isNotEmpty)
                 PolylineLayer(
                   polylines: [
@@ -235,36 +240,33 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
                   ],
                 ),
 
-              // 📍 START, DEST & HAZARDS
+              // 📍 START, DESTINATION & HAZARD PINS
               MarkerLayer(
                 markers: [
-                  // 🟢 Start Marker
                   Marker(
                       point: _startPoint,
                       width: 42,
                       height: 42,
                       child: const Icon(Icons.trip_origin,
                           color: Colors.greenAccent, size: 30)),
-                  // 🔴 Destination Marker
                   Marker(
                       point: _destPoint,
                       width: 45,
                       height: 45,
                       child: const Icon(Icons.location_on,
                           color: Colors.redAccent, size: 40)),
-                  // ⚠️ Hazard Markers
                   ...dummyHazards.map((h) => Marker(
                         point: LatLng(h.latitude, h.longitude),
                         width: 36,
                         height: 36,
                         child: Container(
                           decoration: BoxDecoration(
-                              color: h.severity >= 4
-                                  ? Colors.redAccent
-                                  : Colors.orangeAccent,
-                              shape: BoxShape.circle,
-                              border:
-                                  Border.all(color: Colors.white, width: 2)),
+                            color: h.severity >= 4
+                                ? Colors.redAccent
+                                : Colors.orangeAccent,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.white, width: 2),
+                          ),
                           child: const Icon(Icons.warning,
                               color: Colors.white, size: 18),
                         ),
@@ -274,137 +276,141 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
             ],
           ),
 
-          // 🔍 TOP SEARCH, SWAP & APPLY CARD
+          // 🔍 TOP SEARCH & AUTOCOMPLETE DROPDOWN
           SafeArea(
             child: Align(
               alignment: Alignment.topCenter,
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF1E293B).withOpacity(0.96),
-                  borderRadius: BorderRadius.circular(16),
-                  boxShadow: const [
-                    BoxShadow(color: Colors.black54, blurRadius: 10)
-                  ],
-                  border: Border.all(color: Colors.cyanAccent.withOpacity(0.3)),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // Start Point Row
-                    Row(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    margin:
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1E293B).withOpacity(0.97),
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: const [
+                        BoxShadow(color: Colors.black54, blurRadius: 10)
+                      ],
+                      border:
+                          Border.all(color: Colors.cyanAccent.withOpacity(0.3)),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.radio_button_checked,
-                            color: Colors.greenAccent, size: 18),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: TextField(
-                            controller: _startController,
-                            style: const TextStyle(
-                                color: Colors.white, fontSize: 13),
-                            decoration: const InputDecoration(
-                                isDense: true,
-                                border: InputBorder.none,
-                                hintText: "Start (e.g. Dhanmondi, Farmgate)"),
-                          ),
+                        // Start Field
+                        Row(
+                          children: [
+                            const Icon(Icons.radio_button_checked,
+                                color: Colors.greenAccent, size: 18),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: TextField(
+                                controller: _startController,
+                                style: const TextStyle(
+                                    color: Colors.white, fontSize: 13),
+                                decoration: const InputDecoration(
+                                  isDense: true,
+                                  border: InputBorder.none,
+                                  hintText:
+                                      "Start Place (Live Global Search)...",
+                                  hintStyle: TextStyle(color: Colors.white38),
+                                ),
+                                onChanged: (val) => _onSearchLive(val, true),
+                              ),
+                            ),
+                          ],
                         ),
-                        // 🔄 Swap Button
-                        IconButton(
-                          icon: const Icon(Icons.swap_vert,
-                              color: Colors.cyanAccent, size: 22),
-                          onPressed: _swapLocations,
-                          tooltip: "Swap Start & Destination",
+                        const Divider(color: Colors.white12, height: 10),
+
+                        // Destination Field
+                        Row(
+                          children: [
+                            const Icon(Icons.location_on,
+                                color: Colors.redAccent, size: 18),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: TextField(
+                                controller: _destController,
+                                style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.bold),
+                                decoration: const InputDecoration(
+                                  isDense: true,
+                                  border: InputBorder.none,
+                                  hintText:
+                                      "Destination (Live Global Search)...",
+                                  hintStyle: TextStyle(color: Colors.white38),
+                                ),
+                                onChanged: (val) => _onSearchLive(val, false),
+                              ),
+                            ),
+                            if (_isSearching || _isLoadingRoute)
+                              const SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                      strokeWidth: 2, color: Colors.cyanAccent))
+                          ],
                         ),
                       ],
                     ),
-                    const Divider(color: Colors.white12, height: 6),
+                  ),
 
-                    // Destination Point Row
-                    Row(
-                      children: [
-                        const Icon(Icons.location_on,
-                            color: Colors.redAccent, size: 18),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: TextField(
-                            controller: _destController,
-                            style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold),
-                            decoration: const InputDecoration(
-                                isDense: true,
-                                border: InputBorder.none,
-                                hintText: "Destination (e.g. Mirpur, Uttara)"),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-
-                    // 🎯 Map Tap Selector Mode (Start নাকি Destination)
-                    Row(
-                      children: [
-                        const Text("Map Click sets: ",
-                            style:
-                                TextStyle(color: Colors.white60, fontSize: 11)),
-                        ChoiceChip(
-                          label: const Text("🟢 Start",
-                              style: TextStyle(fontSize: 10)),
-                          selected: _isSelectingStartOnMap,
-                          selectedColor: Colors.green.shade800,
-                          onSelected: (v) =>
-                              setState(() => _isSelectingStartOnMap = true),
-                        ),
-                        const SizedBox(width: 6),
-                        ChoiceChip(
-                          label: const Text("🔴 Destination",
-                              style: TextStyle(fontSize: 10)),
-                          selected: !_isSelectingStartOnMap,
-                          selectedColor: Colors.red.shade800,
-                          onSelected: (v) =>
-                              setState(() => _isSelectingStartOnMap = false),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-
-                    // 🔘 BIG "APPLY & CALCULATE ROUTE" BUTTON
-                    SizedBox(
-                      width: double.infinity,
-                      height: 42,
-                      child: ElevatedButton.icon(
-                        onPressed: _isLoading ? null : _handleApply,
-                        icon: _isLoading
-                            ? const SizedBox(
-                                width: 16,
-                                height: 16,
-                                child: CircularProgressIndicator(
-                                    strokeWidth: 2, color: Colors.black))
-                            : const Icon(Icons.alt_route, size: 18),
-                        label: Text(
-                          _isLoading
-                              ? "CALCULATING ROUTE & HAZARDS..."
-                              : "APPLY & CALCULATE ROUTE",
-                          style: const TextStyle(
-                              fontSize: 13, fontWeight: FontWeight.bold),
-                        ),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.cyanAccent,
-                          foregroundColor: Colors.black,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10)),
-                        ),
+                  // 📋 LIVE CLOUD AUTOCOMPLETE DROPDOWN
+                  if (_cloudSuggestions.isNotEmpty)
+                    Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 14),
+                      constraints: const BoxConstraints(maxHeight: 230),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF1E293B),
+                        borderRadius: BorderRadius.circular(14),
+                        boxShadow: const [
+                          BoxShadow(color: Colors.black87, blurRadius: 14)
+                        ],
+                        border: Border.all(
+                            color: Colors.cyanAccent.withOpacity(0.5)),
+                      ),
+                      child: ListView.separated(
+                        shrinkWrap: true,
+                        itemCount: _cloudSuggestions.length,
+                        separatorBuilder: (ctx, i) =>
+                            const Divider(color: Colors.white10, height: 1),
+                        itemBuilder: (ctx, i) {
+                          final item = _cloudSuggestions[i];
+                          return ListTile(
+                            dense: true,
+                            leading: const Icon(Icons.public,
+                                color: Colors.cyanAccent, size: 22),
+                            title: Text(
+                              item['title'],
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 13),
+                            ),
+                            subtitle: Text(
+                              item['subtitle'],
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                  color: Colors.white60, fontSize: 11),
+                            ),
+                            trailing: const Icon(Icons.arrow_forward_ios,
+                                color: Colors.white30, size: 12),
+                            onTap: () => _selectPlace(item),
+                          );
+                        },
                       ),
                     ),
-                  ],
-                ),
+                ],
               ),
             ),
           ),
 
-          // 🛡️ BOTTOM REAL-TIME SAFETY BAR
+          // 🛡️ BOTTOM REAL-TIME SAFETY & ROUTE SUMMARY
           Positioned(
             bottom: 16,
             left: 16,
@@ -434,7 +440,7 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
                               color: Colors.cyanAccent),
                           const SizedBox(width: 8),
                           Text(
-                            "${_routeDistanceKm.toStringAsFixed(1)} km  •  $_routeDurationMin min",
+                            "$_routeDistanceKm km  •  $_routeDurationMin min",
                             style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
@@ -485,7 +491,7 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
                         Expanded(
                           child: Text(
                             _hazardCountOnRoute > 0
-                                ? "Caution: $_hazardCountOnRoute Hazards on this selected path!"
+                                ? "Caution: $_hazardCountOnRoute Hazard on this selected path!"
                                 : "Safe Route: No critical road hazards reported ahead.",
                             style: const TextStyle(
                                 color: Colors.white70, fontSize: 11),
