@@ -497,6 +497,10 @@
       }
     }
   },
+  "myReportsSearchHint": "Search by report ID, hazard type, or location",
+  "myReportsFilterAll": "All",
+  "myReportsNoResults": "No reports match your search or status filter.",
+  "clearSearch": "Clear search",
   "myReportsEmpty": "You haven't reported any hazards yet.",
   "justSubmitted": "✓ Just submitted",
   "reopenedYouSaid": "Reopened ×{n} — you said it wasn't fixed",
