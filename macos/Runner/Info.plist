@@ -26,6 +26,8 @@
 	<string>$(PRODUCT_COPYRIGHT)</string>
 	<key>NSMainNibFile</key>
 	<string>MainMenu</string>
+	<key>NSLocationUsageDescription</key>
+	<string>We need your location to tag hazard reports.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

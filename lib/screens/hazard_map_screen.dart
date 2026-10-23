@@ -4,7 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:http/http.dart' as http;
-import '../models/hazard_model.dart';
+import '../state/hazard_store.dart';
+import 'report_details_screen.dart';
+import '../config/network_config.dart';
+import '../l10n/l10n.dart';
+import '../config/app_theme.dart';
 
 class HazardMapScreen extends StatefulWidget {
   const HazardMapScreen({super.key});
@@ -17,9 +21,9 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
   final MapController _mapController = MapController();
 
   final TextEditingController _startController =
-      TextEditingController(text: "Dhaka, Bangladesh");
+      TextEditingController(text: tr.mapDefaultStart);
   final TextEditingController _destController =
-      TextEditingController(text: "Chittagong, Bangladesh");
+      TextEditingController(text: tr.mapDefaultDest);
 
   LatLng _startPoint = const LatLng(23.8103, 90.4125); // Default Center (Dhaka)
   LatLng _destPoint =
@@ -40,7 +44,28 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
   @override
   void initState() {
     super.initState();
+    hazardStore.addListener(_onHazardsChanged);
     _fetchLiveRouteFromCloud(_startPoint, _destPoint);
+  }
+
+  @override
+  void dispose() {
+    hazardStore.removeListener(_onHazardsChanged);
+    _debounceTimer?.cancel();
+    _startController.dispose();
+    _destController.dispose();
+    super.dispose();
+  }
+
+  // Officer কোনো হ্যাজার্ড Repaired করলে ম্যাপ পিন ও রুট সেফটি স্কোর রিফ্রেশ
+  void _onHazardsChanged() {
+    if (!mounted) return;
+    if (_dynamicRoute.isNotEmpty) {
+      _calculateLiveHazards(_dynamicRoute, _routeDistanceKm, _routeDurationMin,
+          recenter: false);
+    } else {
+      setState(() {});
+    }
   }
 
   // 🌐 ১০০% পিওর লাইভ ক্লাউড সার্চ (কোনো স্ট্যাটিক ডেটা নেই - সম্পূর্ণ ওপেনস্ট্রিটম্যাপ লাইভ এপিআই)
@@ -56,6 +81,7 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
       return;
     }
 
+    if (!AppNetwork.enabled) return;
     _debounceTimer = Timer(const Duration(milliseconds: 400), () async {
       setState(() {
         _isSearchingStart = isStart;
@@ -123,6 +149,7 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
 
   // 🛣️ ১০০% পিওর লাইভ ওএসআরএম স্যাটেলাইট রাউটিং ইঞ্জিন
   Future<void> _fetchLiveRouteFromCloud(LatLng start, LatLng dest) async {
+    if (!AppNetwork.enabled) return;
     setState(() => _isLoadingRoute = true);
 
     final url = Uri.parse(
@@ -158,10 +185,11 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
   }
 
   // 🛡️ লাইভ রুটের উপর অন-রোড হ্যাজার্ড বিশ্লেষণ
-  void _calculateLiveHazards(List<LatLng> points, double distKm, int durMin) {
+  void _calculateLiveHazards(List<LatLng> points, double distKm, int durMin,
+      {bool recenter = true}) {
     int detected = 0;
 
-    for (var hazard in dummyHazards) {
+    for (var hazard in hazardStore.activeHazards) {
       for (var pt in points) {
         if ((hazard.latitude - pt.latitude).abs() +
                 (hazard.longitude - pt.longitude).abs() <
@@ -184,6 +212,7 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
         _safetyScore = score;
       });
 
+      if (!recenter) return;
       _mapController.move(
         LatLng((_startPoint.latitude + _destPoint.latitude) / 2,
             (_startPoint.longitude + _destPoint.longitude) / 2),
@@ -195,11 +224,9 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A),
       appBar: AppBar(
-        title: const Text("100% Dynamic Cloud Navigation",
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-        backgroundColor: const Color(0xFF1E293B),
+        title: Text(tr.mapTitle,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
       ),
       body: Stack(
         children: [
@@ -212,18 +239,16 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
               onTap: (pos, latLng) {
                 setState(() {
                   _destPoint = latLng;
-                  _destController.text =
-                      "GPS (${latLng.latitude.toStringAsFixed(3)}, ${latLng.longitude.toStringAsFixed(3)})";
+                  _destController.text = tr.mapGpsPoint(
+                      latLng.latitude.toStringAsFixed(3),
+                      latLng.longitude.toStringAsFixed(3));
                   _cloudSuggestions = [];
                 });
                 _fetchLiveRouteFromCloud(_startPoint, latLng);
               },
             ),
             children: [
-              TileLayer(
-                urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                userAgentPackageName: 'com.roadhazard.app',
-              ),
+              osmTileLayer(),
 
               // 🛣️ REAL DYNAMIC BLUE POLYLINE
               if (_dynamicRoute.isNotEmpty)
@@ -232,7 +257,7 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
                     Polyline(
                         points: _dynamicRoute,
                         strokeWidth: 8.0,
-                        color: Colors.blue.shade900.withOpacity(0.5)),
+                        color: Colors.blue.shade900.withValues(alpha: 0.5)),
                     Polyline(
                         points: _dynamicRoute,
                         strokeWidth: 5.0,
@@ -247,28 +272,31 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
                       point: _startPoint,
                       width: 42,
                       height: 42,
-                      child: const Icon(Icons.trip_origin,
-                          color: Colors.greenAccent, size: 30)),
+                      child: Icon(Icons.trip_origin,
+                          color: pal.success, size: 30)),
                   Marker(
                       point: _destPoint,
                       width: 45,
                       height: 45,
-                      child: const Icon(Icons.location_on,
-                          color: Colors.redAccent, size: 40)),
-                  ...dummyHazards.map((h) => Marker(
+                      child:
+                          Icon(Icons.location_on, color: pal.danger, size: 40)),
+                  ...hazardStore.activeHazards.map((h) => Marker(
                         point: LatLng(h.latitude, h.longitude),
                         width: 36,
                         height: 36,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: h.severity >= 4
-                                ? Colors.redAccent
-                                : Colors.orangeAccent,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: Colors.white, width: 2),
+                        child: GestureDetector(
+                          onTap: () => ReportDetailsScreen.open(context, h.id),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: h.severity >= 4
+                                  ? AppPalette.strongDanger
+                                  : AppPalette.strongWarning,
+                              shape: BoxShape.circle,
+                              border: Border.all(color: pal.onStrong, width: 2),
+                            ),
+                            child: Icon(Icons.warning,
+                                color: pal.onStrong, size: 18),
                           ),
-                          child: const Icon(Icons.warning,
-                              color: Colors.white, size: 18),
                         ),
                       )),
                 ],
@@ -288,13 +316,13 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
                         const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF1E293B).withOpacity(0.97),
+                      color: pal.surface.withValues(alpha: 0.97),
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: const [
                         BoxShadow(color: Colors.black54, blurRadius: 10)
                       ],
                       border:
-                          Border.all(color: Colors.cyanAccent.withOpacity(0.3)),
+                          Border.all(color: pal.primary.withValues(alpha: 0.3)),
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -302,57 +330,54 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
                         // Start Field
                         Row(
                           children: [
-                            const Icon(Icons.radio_button_checked,
-                                color: Colors.greenAccent, size: 18),
+                            Icon(Icons.radio_button_checked,
+                                color: pal.success, size: 18),
                             const SizedBox(width: 10),
                             Expanded(
                               child: TextField(
                                 controller: _startController,
-                                style: const TextStyle(
-                                    color: Colors.white, fontSize: 13),
-                                decoration: const InputDecoration(
+                                style: TextStyle(color: pal.text, fontSize: 13),
+                                decoration: InputDecoration(
                                   isDense: true,
                                   border: InputBorder.none,
-                                  hintText:
-                                      "Start Place (Live Global Search)...",
-                                  hintStyle: TextStyle(color: Colors.white38),
+                                  hintText: tr.mapStartHint,
+                                  hintStyle: TextStyle(color: pal.textMuted),
                                 ),
                                 onChanged: (val) => _onSearchLive(val, true),
                               ),
                             ),
                           ],
                         ),
-                        const Divider(color: Colors.white12, height: 10),
+                        Divider(color: pal.outline, height: 10),
 
                         // Destination Field
                         Row(
                           children: [
-                            const Icon(Icons.location_on,
-                                color: Colors.redAccent, size: 18),
+                            Icon(Icons.location_on,
+                                color: pal.danger, size: 18),
                             const SizedBox(width: 10),
                             Expanded(
                               child: TextField(
                                 controller: _destController,
-                                style: const TextStyle(
-                                    color: Colors.white,
+                                style: TextStyle(
+                                    color: pal.text,
                                     fontSize: 13,
                                     fontWeight: FontWeight.bold),
-                                decoration: const InputDecoration(
+                                decoration: InputDecoration(
                                   isDense: true,
                                   border: InputBorder.none,
-                                  hintText:
-                                      "Destination (Live Global Search)...",
-                                  hintStyle: TextStyle(color: Colors.white38),
+                                  hintText: tr.mapDestHint,
+                                  hintStyle: TextStyle(color: pal.textMuted),
                                 ),
                                 onChanged: (val) => _onSearchLive(val, false),
                               ),
                             ),
                             if (_isSearching || _isLoadingRoute)
-                              const SizedBox(
+                              SizedBox(
                                   width: 18,
                                   height: 18,
                                   child: CircularProgressIndicator(
-                                      strokeWidth: 2, color: Colors.cyanAccent))
+                                      strokeWidth: 2, color: pal.primary))
                           ],
                         ),
                       ],
@@ -365,29 +390,29 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
                       margin: const EdgeInsets.symmetric(horizontal: 14),
                       constraints: const BoxConstraints(maxHeight: 230),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1E293B),
+                        color: pal.surface,
                         borderRadius: BorderRadius.circular(14),
                         boxShadow: const [
                           BoxShadow(color: Colors.black87, blurRadius: 14)
                         ],
                         border: Border.all(
-                            color: Colors.cyanAccent.withOpacity(0.5)),
+                            color: pal.primary.withValues(alpha: 0.5)),
                       ),
                       child: ListView.separated(
                         shrinkWrap: true,
                         itemCount: _cloudSuggestions.length,
                         separatorBuilder: (ctx, i) =>
-                            const Divider(color: Colors.white10, height: 1),
+                            Divider(color: pal.outline, height: 1),
                         itemBuilder: (ctx, i) {
                           final item = _cloudSuggestions[i];
                           return ListTile(
                             dense: true,
-                            leading: const Icon(Icons.public,
-                                color: Colors.cyanAccent, size: 22),
+                            leading: Icon(Icons.public,
+                                color: pal.primary, size: 22),
                             title: Text(
                               item['title'],
-                              style: const TextStyle(
-                                  color: Colors.white,
+                              style: TextStyle(
+                                  color: pal.text,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 13),
                             ),
@@ -395,11 +420,11 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
                               item['subtitle'],
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                  color: Colors.white60, fontSize: 11),
+                              style:
+                                  TextStyle(color: pal.textMuted, fontSize: 12),
                             ),
-                            trailing: const Icon(Icons.arrow_forward_ios,
-                                color: Colors.white30, size: 12),
+                            trailing: Icon(Icons.arrow_forward_ios,
+                                color: pal.textMuted, size: 12),
                             onTap: () => _selectPlace(item),
                           );
                         },
@@ -418,12 +443,12 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
             child: Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFF1E293B).withOpacity(0.96),
+                color: pal.surface.withValues(alpha: 0.96),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
                     color: _safetyScore > 75
-                        ? Colors.greenAccent.withOpacity(0.5)
-                        : Colors.orangeAccent.withOpacity(0.6)),
+                        ? pal.success.withValues(alpha: 0.5)
+                        : pal.warning.withValues(alpha: 0.6)),
                 boxShadow: const [
                   BoxShadow(color: Colors.black54, blurRadius: 12)
                 ],
@@ -436,13 +461,14 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
                     children: [
                       Row(
                         children: [
-                          const Icon(Icons.directions_car_filled,
-                              color: Colors.cyanAccent),
+                          Icon(Icons.directions_car_filled, color: pal.primary),
                           const SizedBox(width: 8),
                           Text(
-                            "$_routeDistanceKm km  •  $_routeDurationMin min",
-                            style: const TextStyle(
-                                color: Colors.white,
+                            tr.mapRouteSummary(
+                                _routeDistanceKm.toStringAsFixed(1),
+                                num0(_routeDurationMin)),
+                            style: TextStyle(
+                                color: pal.text,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 16),
                           ),
@@ -453,14 +479,14 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
                             horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
                           color: _safetyScore > 75
-                              ? Colors.green.shade800
-                              : Colors.amber.shade900,
+                              ? AppPalette.strongSuccess
+                              : AppPalette.strongWarning,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
-                          "🛡️ Safety: $_safetyScore%",
-                          style: const TextStyle(
-                              color: Colors.white,
+                          tr.mapSafety(num0(_safetyScore)),
+                          style: TextStyle(
+                              color: pal.text,
                               fontWeight: FontWeight.bold,
                               fontSize: 12),
                         ),
@@ -472,8 +498,8 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
                       color: _hazardCountOnRoute > 0
-                          ? Colors.red.shade900.withOpacity(0.3)
-                          : Colors.green.shade900.withOpacity(0.3),
+                          ? AppPalette.strongDanger.withValues(alpha: 0.3)
+                          : AppPalette.strongSuccess.withValues(alpha: 0.3),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Row(
@@ -483,18 +509,19 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
                               ? Icons.warning_amber_rounded
                               : Icons.check_circle_outline,
                           color: _hazardCountOnRoute > 0
-                              ? Colors.redAccent
-                              : Colors.greenAccent,
+                              ? pal.danger
+                              : pal.success,
                           size: 18,
                         ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             _hazardCountOnRoute > 0
-                                ? "Caution: $_hazardCountOnRoute Hazard on this selected path!"
-                                : "Safe Route: No critical road hazards reported ahead.",
-                            style: const TextStyle(
-                                color: Colors.white70, fontSize: 11),
+                                ? tr.mapCaution(_hazardCountOnRoute,
+                                    num0(_hazardCountOnRoute))
+                                : tr.mapSafe,
+                            style:
+                                TextStyle(color: pal.textMuted, fontSize: 12),
                           ),
                         ),
                       ],

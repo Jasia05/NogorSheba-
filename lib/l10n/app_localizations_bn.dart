@@ -1,0 +1,2439 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Bengali Bangla (`bn`).
+class AppLocalizationsBn extends AppLocalizations {
+  AppLocalizationsBn([String locale = 'bn']) : super(locale);
+
+  @override
+  String get appTitle => 'নগরসেবা';
+
+  @override
+  String get typeSeverePothole => 'বড় গর্ত';
+
+  @override
+  String get typeOpenManhole => 'খোলা ম্যানহোল';
+
+  @override
+  String get typeWaterlogging => 'জলাবদ্ধতা';
+
+  @override
+  String get typeRoadCrack => 'রাস্তায় ফাটল';
+
+  @override
+  String get typeUnknown => 'অজানা (হাতে যাচাই)';
+
+  @override
+  String get statusPendingOfficer => 'অপেক্ষমাণ / পর্যালোচনাধীন';
+
+  @override
+  String get statusInProgressOfficer => 'কার্যাদেশ দেওয়া হয়েছে / মেরামত চলছে';
+
+  @override
+  String get statusRepairedOfficer => 'মেরামত সম্পন্ন / সমাধান হয়েছে';
+
+  @override
+  String get statusPendingShort => 'অপেক্ষমাণ';
+
+  @override
+  String get statusInProgressShort => 'চলমান';
+
+  @override
+  String get statusRepairedShort => 'মেরামত হয়েছে';
+
+  @override
+  String get statusPendingCitizen => 'পর্যালোচনার অপেক্ষায়';
+
+  @override
+  String get statusInProgressCitizen => 'মেরামত চলছে';
+
+  @override
+  String get statusRepairedCitizen => 'সমাধান হয়েছে';
+
+  @override
+  String get sevUnrated => 'রেটিং নেই';
+
+  @override
+  String get sevVeryLow => 'খুব কম';
+
+  @override
+  String get sevLow => 'কম';
+
+  @override
+  String get sevMedium => 'মাঝারি';
+
+  @override
+  String get sevHigh => 'বেশি';
+
+  @override
+  String get sevCritical => 'অতি গুরুতর';
+
+  @override
+  String get sevNotRated => 'রেটিং নেই — কর্মকর্তা ঠিক করবেন';
+
+  @override
+  String sevBase(String type, String base) {
+    return '$type (ভিত্তি $base)';
+  }
+
+  @override
+  String sevCovers(String pct, String pts) {
+    return 'ছবির $pct% জুড়ে (+$pts)';
+  }
+
+  @override
+  String sevClose(String pts) {
+    return 'ক্যামেরার কাছে (+$pts)';
+  }
+
+  @override
+  String get sevFar => 'ক্যামেরা থেকে দূরে (+০)';
+
+  @override
+  String get authorityDncc => 'ঢাকা উত্তর সিটি কর্পোরেশন (DNCC)';
+
+  @override
+  String get authorityDscc => 'ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC)';
+
+  @override
+  String get authorityCcc => 'চট্টগ্রাম সিটি কর্পোরেশন (CCC)';
+
+  @override
+  String get authorityRhd => 'সড়ক ও জনপথ অধিদপ্তর (RHD)';
+
+  @override
+  String get integrityTakeOnSite => 'ঘটনাস্থলে ক্যামেরা দিয়ে ছবি তুলুন।';
+
+  @override
+  String integrityPhotoOld(String age, String max) {
+    return 'ছবিটি $age মিনিট পুরোনো — রিপোর্টের জন্য গত $max মিনিটের মধ্যে তোলা ছবি লাগবে। ঘটনাস্থলে আবার তুলুন।';
+  }
+
+  @override
+  String get integrityPhotoFuture =>
+      'ছবির সময় ভবিষ্যতের — ফোনের ঘড়ি ঠিক করুন।';
+
+  @override
+  String get gpsUnknown =>
+      'GPS-এর নির্ভুলতা জানা নেই — GPS পাওয়া পর্যন্ত অপেক্ষা করুন।';
+
+  @override
+  String gpsTooWeak(String acc, String max) {
+    return 'GPS ±$acc মিটার — দরকার ≤ $max মিটার।';
+  }
+
+  @override
+  String duplicatePhoto(String id) {
+    return 'এই ছবি দিয়ে আগেই রিপোর্ট $id করা হয়েছে। হ্যাজার্ডের নতুন ছবি তুলুন।';
+  }
+
+  @override
+  String dailyLimit(String max) {
+    return 'দৈনিক সীমা শেষ: ২৪ ঘণ্টায় সর্বোচ্চ $maxটি রিপোর্ট। পরে আবার চেষ্টা করুন।';
+  }
+
+  @override
+  String get seeLoginFirst => 'আগে লগইন করুন।';
+
+  @override
+  String get seeOnlyOpen => 'শুধু খোলা রিপোর্ট নিশ্চিত করা যায়।';
+
+  @override
+  String get seeOwnReport => 'এই হ্যাজার্ড আপনি নিজেই রিপোর্ট করেছেন।';
+
+  @override
+  String get seeAlreadyConfirmed => 'আপনি আগেই নিশ্চিত করেছেন।';
+
+  @override
+  String get waitingForGps => 'GPS-এর অপেক্ষা…';
+
+  @override
+  String seeTooFar(String d, String max) {
+    return 'আপনি $d মিটার দূরে — নিশ্চিত করতে $max মিটারের মধ্যে যান।';
+  }
+
+  @override
+  String get evSubmitted => 'রিপোর্ট করা হয়েছে';
+
+  @override
+  String get evAccepted => 'কর্তৃপক্ষ গ্রহণ করেছে';
+
+  @override
+  String get evSentBack => 'আবার পর্যালোচনায় পাঠানো হয়েছে';
+
+  @override
+  String get evRepaired => 'মেরামত সম্পন্ন ঘোষণা';
+
+  @override
+  String get evReopened => 'রিপোর্টকারী বলেছেন ঠিক হয়নি — আবার খোলা';
+
+  @override
+  String get evFixConfirmed => 'রিপোর্টকারী মেরামত নিশ্চিত করেছেন';
+
+  @override
+  String get proofTakePhoto => 'ঘটনাস্থলে মেরামতের পরের ছবি তুলুন।';
+
+  @override
+  String get proofNoGps => 'ছবির GPS নেই — GPS-এর অপেক্ষা করে আবার তুলুন।';
+
+  @override
+  String proofTooFar(String d, String max) {
+    return 'আপনি রিপোর্টের জায়গা থেকে $d মিটার দূরে — প্রমাণের ছবি $max মিটারের মধ্যে তুলতে হবে।';
+  }
+
+  @override
+  String get weakCracks =>
+      'রাস্তার ফাটল প্রায়ই ধরা পড়ে না — ৪১৬ পিক্সেলে সরু ফাটল দেখা কঠিন।';
+
+  @override
+  String get weakCurtains =>
+      'পর্দা, গাঢ় কাপড় বা চকচকে মেঝে পানির মতো দেখাতে পারে।';
+
+  @override
+  String get weakNight =>
+      'রাত, লেন্সে বৃষ্টির পানি ও ঝাঁকুনিতে নির্ভুলতা কমে যায়।';
+
+  @override
+  String get weakTypes =>
+      'শুধু ৪ ধরনের হ্যাজার্ড চেনে; অন্য কিছু হলে “হ্যাজার্ড নেই”।';
+
+  @override
+  String get weakTestSet =>
+      'আমাদের ছোট টেস্ট সেটে (৩৯টি ছবি, সতর্কতার সীমা ৬০%): ১১টির মধ্যে ৫টি হ্যাজার্ড সঠিক ধরনসহ ধরা পড়েছে, ১টি ভুল ধরন, হ্যাজার্ডহীন ২৮টি ছবিতে ১টি ভুল সতর্কতা।';
+
+  @override
+  String get syncTimeout => 'সার্ভার সাড়া দেয়নি — আবার চেষ্টা হবে';
+
+  @override
+  String get syncDenied => 'সার্ভার পরিবর্তনটি গ্রহণ করেনি (অনুমতি নেই)';
+
+  @override
+  String get syncNoConnection => 'সার্ভারের সাথে সংযোগ নেই — আবার চেষ্টা হবে';
+
+  @override
+  String get syncNotMine => 'রিপোর্টটি অন্য অ্যাকাউন্টের';
+
+  @override
+  String syncVerdictRefused(String id, String days) {
+    return '$id-এর জন্য আপনার উত্তর সার্ভার গ্রহণ করেনি ($days দিনের সময় শেষ, অথবা আগেই উত্তর দেওয়া হয়েছে)।';
+  }
+
+  @override
+  String syncWitnessRefused(String id) {
+    return '$id-এর জন্য আপনার “আমিও দেখেছি” সার্ভার গ্রহণ করেনি (আগেই নিশ্চিত করা, অনেক দূরে, অথবা রিপোর্ট বন্ধ)।';
+  }
+
+  @override
+  String syncDailyLimit(String max) {
+    return 'সার্ভার রিপোর্টটি নেয়নি: ২৪ ঘণ্টায় $maxটির দৈনিক সীমা শেষ, অথবা কোনো দরকারি তথ্য নেই।';
+  }
+
+  @override
+  String authInvalidAuthority(String value) {
+    return 'কর্মকর্তার রেকর্ডে ভুল কর্তৃপক্ষ “$value”। প্রশাসককে ঠিক করতে বলুন।';
+  }
+
+  @override
+  String authOfficerDefaultName(String authority) {
+    return '$authority কর্মকর্তা';
+  }
+
+  @override
+  String get authInvalidCredentials =>
+      'ইমেইল বা পাসওয়ার্ড ভুল। নতুন? আগে সাইন আপ করুন।';
+
+  @override
+  String get authEmailInUse => 'এই ইমেইলে আগেই অ্যাকাউন্ট আছে। লগইন করুন।';
+
+  @override
+  String get authWeakPassword => 'পাসওয়ার্ড দুর্বল — অন্তত ৬ অক্ষর দিন।';
+
+  @override
+  String get authDisabled => 'এই অ্যাকাউন্ট বন্ধ করা হয়েছে।';
+
+  @override
+  String get authTooMany =>
+      'অনেকবার চেষ্টা হয়েছে। কয়েক মিনিট পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get authNoInternet =>
+      'ইন্টারনেট সংযোগ নেই। প্রথমবার লগইনে ইন্টারনেট লাগে।';
+
+  @override
+  String authFailedCode(String code) {
+    return 'সাইন-ইন ব্যর্থ ($code)।';
+  }
+
+  @override
+  String authVerifyFailed(String code) {
+    return 'অ্যাকাউন্ট যাচাই করা যায়নি ($code)।';
+  }
+
+  @override
+  String get authUnavailable =>
+      'অনলাইন সেবা পাওয়া যাচ্ছে না। সংযোগ দেখে অ্যাপ আবার চালু করুন।';
+
+  @override
+  String get vEnterEmail => 'আপনার ইমেইল দিন';
+
+  @override
+  String get vValidEmail => 'সঠিক ইমেইল দিন';
+
+  @override
+  String get vOfficialEmail => 'আপনার অফিসিয়াল ইমেইল দিন';
+
+  @override
+  String get vGovEmail => 'আপনার অফিসিয়াল .gov.bd ইমেইল ব্যবহার করুন';
+
+  @override
+  String get vPasswordShort => 'পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে';
+
+  @override
+  String get authUseOfficerTab =>
+      'এটি অফিসিয়াল অ্যাকাউন্ট — “পৌর কর্মকর্তা” ট্যাব ব্যবহার করুন।';
+
+  @override
+  String get defaultCitizenName => 'নাগরিক';
+
+  @override
+  String get authNotOfficer =>
+      'এই অ্যাকাউন্ট পৌর কর্মকর্তা হিসেবে নিবন্ধিত নয়।';
+
+  @override
+  String authNotAuthorised(String authority) {
+    return 'এই অ্যাকাউন্টের $authority-এর অনুমতি নেই।';
+  }
+
+  @override
+  String get modelCantRun => 'এই ফোনে মডেল চালানো যায়নি।';
+
+  @override
+  String modelLoadError(String error) {
+    return 'মডেল লোডে সমস্যা: $error';
+  }
+
+  @override
+  String get obSkipLanguage => 'ভাষা';
+
+  @override
+  String get obPage1Title => 'রাস্তার বিপদ জানান';
+
+  @override
+  String get obPage1Body =>
+      'গর্ত, খোলা ম্যানহোল, জলাবদ্ধতা ও ফাটলের ছবি তুলুন। রিপোর্ট সরাসরি আপনার সিটি কর্পোরেশনে যায়, আর মেরামত শেষ হওয়া পর্যন্ত আপনি খোঁজ রাখতে পারেন।';
+
+  @override
+  String get obPage2Title => 'রিপোর্ট যেভাবে হয়';
+
+  @override
+  String get obPage2Body =>
+      '১. ঘটনাস্থলে ছবি তুলুন — শুধু ক্যামেরা।\n২. ফোনের AI ধরন ও গুরুত্ব প্রস্তাব করে।\n৩. GPS থেকে ঠিকানা ও সঠিক সিটি কর্পোরেশন আসে।\n৪. একজন কর্মকর্তা যাচাই করেন; গৃহীত হ্যাজার্ড ম্যাপে ওঠে।\n৫. মেরামতের পর আপনি জানান সত্যিই ঠিক হয়েছে কি না।';
+
+  @override
+  String get obPage3Title => 'ড্যাশক্যাম শুধু সতর্ক করে';
+
+  @override
+  String get obPage3Body =>
+      'গাড়ি চালানোর সময় ড্যাশক্যাম ও যাত্রা মোড সামনের হ্যাজার্ডে সতর্ক করে। এগুলো নিজে থেকে কখনো রিপোর্ট পাঠায় না — নিরাপদে থামার পর “রিপোর্ট করুন” চেপে আপনিই ঠিক করেন।';
+
+  @override
+  String get obPage4Title => 'আপনার গোপনীয়তা';
+
+  @override
+  String get obPage4Body =>
+      'রিপোর্ট করলে আমরা ছবি, তার GPS অবস্থান, আপনার অভিযোগের লেখা ও অ্যাকাউন্টের ইমেইল সংগ্রহ করি।\n\nমেরামতের জন্য সিটি কর্পোরেশনের কর্মকর্তারা আপনার রিপোর্ট দেখেন। গৃহীত হ্যাজার্ড আপনার নাম ছাড়া পাবলিক ম্যাপে দেখায়।\n\nAI আপনার ফোনেই চলে; আপনি রাজি না হলে ছবি দিয়ে AI শেখানো হয় না। যেকোনো সময় আপনার রিপোর্ট ও অ্যাকাউন্ট মুছে ফেলতে পারেন।';
+
+  @override
+  String get obConsent => 'আমি বুঝেছি ও রাজি';
+
+  @override
+  String get obNext => 'পরের ধাপ';
+
+  @override
+  String get obBack => 'আগের ধাপ';
+
+  @override
+  String get obStart => 'শুরু করুন';
+
+  @override
+  String get obConsentNeeded => 'এগিয়ে যেতে “আমি বুঝেছি ও রাজি” টিক দিন।';
+
+  @override
+  String obPageOf(String n, String total) {
+    return '$totalটির মধ্যে $n নম্বর পাতা';
+  }
+
+  @override
+  String get settingsTitle => 'সেটিংস';
+
+  @override
+  String get settingsLanguage => 'ভাষা';
+
+  @override
+  String get langSystem => 'ফোনের ভাষা';
+
+  @override
+  String get langBangla => 'বাংলা';
+
+  @override
+  String get langEnglish => 'English';
+
+  @override
+  String get settingsLanguageNote =>
+      'ভয়েস সতর্কতাও একই ভাষায় (বাংলা ভয়েস না থাকলে ইংরেজিতে)।';
+
+  @override
+  String get settingsNotifications => 'নোটিফিকেশন';
+
+  @override
+  String get notifyMine => 'আমার রিপোর্ট';
+
+  @override
+  String get notifyMineSub =>
+      'আমার কোনো রিপোর্ট গৃহীত, মেরামত বা আবার খোলা হলে';
+
+  @override
+  String get notifyNearby => 'আমার কাছের রিপোর্ট';
+
+  @override
+  String get notifyNearbySub =>
+      'আমার কাছের কোনো হ্যাজার্ড অন্যরা নিশ্চিত করলে বা মেরামত হলে';
+
+  @override
+  String get notifyNote =>
+      'অ্যাপ sync করলে নোটিফিকেশন আসে (খোলা থাকলে বা পরের বার খুললে)। কোনো সার্ভার ব্যবহার হয় না।';
+
+  @override
+  String get settingsAbout => 'পরিচিতি';
+
+  @override
+  String get aboutAiTitle => 'AI সম্পর্কে';
+
+  @override
+  String get replayIntro => 'পরিচিতি আবার দেখুন';
+
+  @override
+  String get credits => 'পরিচিতি ও কৃতজ্ঞতা';
+
+  @override
+  String get notifChannel => 'রিপোর্টের খবর';
+
+  @override
+  String get notifChannelDesc =>
+      'আপনার রিপোর্ট ও কাছের হ্যাজার্ডের অবস্থার পরিবর্তন';
+
+  @override
+  String get notifAcceptedTitle => 'আপনার রিপোর্ট গৃহীত হয়েছে';
+
+  @override
+  String notifAcceptedBody(String type, String place, String authority) {
+    return '$place-এ $type — $authority মেরামত করবে।';
+  }
+
+  @override
+  String get notifRepairedTitle =>
+      'মেরামত হয়েছে বলা হচ্ছে — সত্যিই ঠিক হয়েছে?';
+
+  @override
+  String notifRepairedBody(String type, String place, String days) {
+    return '$place-এ $type। $days দিনের মধ্যে উত্তর দিন।';
+  }
+
+  @override
+  String get notifSentBackTitle => 'আপনার রিপোর্ট আবার পর্যালোচনায়';
+
+  @override
+  String notifReportBody(String type, String place) {
+    return '$place-এ $type';
+  }
+
+  @override
+  String get notifNearbyRepairedTitle =>
+      'আপনার কাছের একটি হ্যাজার্ড মেরামত হয়েছে';
+
+  @override
+  String get notifNearbyConfirmedTitle =>
+      'আপনার কাছের একটি হ্যাজার্ড নিশ্চিত হয়েছে';
+
+  @override
+  String notifNearbyConfirmedBody(String type, String place, String n) {
+    return '$place-এ $type — এখন $n জন নিশ্চিত করেছেন।';
+  }
+
+  @override
+  String get syncUnavailable => 'Sync চালু নেই — রিপোর্ট এই ফোনে সংরক্ষিত';
+
+  @override
+  String syncCounts(String pending, String synced) {
+    return '$pendingটি বাকি · $syncedটি পাঠানো হয়েছে';
+  }
+
+  @override
+  String syncFailedCount(String n) {
+    return '$nটি ব্যর্থ';
+  }
+
+  @override
+  String get syncOnline => 'অনলাইন';
+
+  @override
+  String get syncOffline => 'অফলাইন';
+
+  @override
+  String syncLastSync(String time) {
+    return 'শেষ sync $time';
+  }
+
+  @override
+  String get syncNever => 'কখনো হয়নি';
+
+  @override
+  String get syncComplete => 'Sync সম্পন্ন';
+
+  @override
+  String get syncFailedRetry => 'Sync ব্যর্থ — আবার চেষ্টা হবে';
+
+  @override
+  String get syncNow => 'এখন sync করুন';
+
+  @override
+  String syncNowPending(String n) {
+    return 'এখন sync করুন ($nটি বাকি)';
+  }
+
+  @override
+  String syncOfflinePending(String n) {
+    return 'অফলাইন — $nটি বাকি';
+  }
+
+  @override
+  String get syncStatusSynced => 'পাঠানো হয়েছে';
+
+  @override
+  String get syncStatusWaiting => 'পাঠানোর অপেক্ষায়';
+
+  @override
+  String bannerOffline(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'অফলাইন — $nটি রিপোর্ট পাঠানোর অপেক্ষায়',
+      zero: 'অফলাইন — সব কিছু এই ফোনে সংরক্ষিত',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bannerSending(String n) {
+    return '$nটি রিপোর্ট পাঠানো হচ্ছে…';
+  }
+
+  @override
+  String bannerWaiting(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$nটি রিপোর্ট পাঠানোর অপেক্ষায়',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get navHome => 'হোম';
+
+  @override
+  String get navDashcam => 'ড্যাশক্যাম';
+
+  @override
+  String get navMap => 'ম্যাপ';
+
+  @override
+  String get navReport => 'রিপোর্ট';
+
+  @override
+  String get navMyReports => 'আমার রিপোর্ট';
+
+  @override
+  String get logOut => 'লগ আউট';
+
+  @override
+  String homeGreeting(String name) {
+    return 'হ্যালো, $name 👋';
+  }
+
+  @override
+  String get homeAiTitle => 'ফোনেই AI';
+
+  @override
+  String get homeAiReady => 'প্রস্তুত — হ্যাজার্ড শনাক্তকরণ অফলাইনেও চলে।';
+
+  @override
+  String get homeAiLoading => 'মডেল লোড হচ্ছে…';
+
+  @override
+  String get homeAiFailed => 'মডেল লোড হয়নি — “AI সম্পর্কে” দেখুন।';
+
+  @override
+  String get homeDashcam => 'লাইভ ড্যাশক্যাম চালু করুন';
+
+  @override
+  String get homeReport => 'ছবি তুলে সিটি কর্পোরেশনে রিপোর্ট করুন';
+
+  @override
+  String homeRecent(String n) {
+    return 'সাম্প্রতিক ডিটেকশন ($n)';
+  }
+
+  @override
+  String get homeNearby => 'কাছের রিপোর্ট';
+
+  @override
+  String get homeScorecard => 'সিটি স্কোরকার্ড';
+
+  @override
+  String get homeStatsTitle => 'আপনার কার্যক্রম';
+
+  @override
+  String get homeStatMyReports => 'আপনার রিপোর্ট';
+
+  @override
+  String get homeStatFixed => 'এর মধ্যে মেরামত হয়েছে';
+
+  @override
+  String get homeStatInference => 'এই ফোনে AI-র গতি';
+
+  @override
+  String msValue(String ms) {
+    return '$ms মি.সে.';
+  }
+
+  @override
+  String get rideTitle => 'যাত্রা মোড';
+
+  @override
+  String get rideToggleSub =>
+      'ক্যামেরা ছাড়াই সামনের হ্যাজার্ডে ভয়েস সতর্কতা — অফলাইনেও চলে।';
+
+  @override
+  String get authTagline => 'সবাই মিলে নিরাপদ রাস্তা।';
+
+  @override
+  String get authTabCitizen => 'নাগরিক / সাধারণ ব্যবহারকারী';
+
+  @override
+  String get authTabOfficer => 'পৌর কর্মকর্তা';
+
+  @override
+  String get authCreateCitizen => 'নাগরিক অ্যাকাউন্ট খুলুন';
+
+  @override
+  String get authCitizenLogin => 'নাগরিক লগইন';
+
+  @override
+  String get fieldFullName => 'পুরো নাম';
+
+  @override
+  String get fieldEmail => 'ইমেইল';
+
+  @override
+  String get fieldPassword => 'পাসওয়ার্ড';
+
+  @override
+  String get signUp => 'সাইন আপ';
+
+  @override
+  String get logIn => 'লগ ইন';
+
+  @override
+  String get authHaveAccount => 'আগেই অ্যাকাউন্ট আছে? লগ ইন করুন';
+
+  @override
+  String get authNewUser => 'নতুন? অ্যাকাউন্ট খুলুন';
+
+  @override
+  String get authSignupNeedsNet =>
+      'সাইন আপে ইন্টারনেট লাগে। এরপর শনাক্তকরণ ও রিপোর্ট অফলাইনেও চলে।';
+
+  @override
+  String get authLoginNeedsNet => 'এই ফোনে প্রথমবার লগইনে ইন্টারনেট লাগে।';
+
+  @override
+  String get authOfficerLoginTitle => 'পৌর কর্তৃপক্ষ লগইন';
+
+  @override
+  String get fieldAuthority => 'পৌর কর্তৃপক্ষ';
+
+  @override
+  String get vSelectAuthority => 'আপনার কর্তৃপক্ষ বাছুন';
+
+  @override
+  String get fieldOfficialEmail => 'অফিসিয়াল ইমেইল';
+
+  @override
+  String get officerLoginButton => 'কর্মকর্তা ড্যাশবোর্ডে লগ ইন';
+
+  @override
+  String get officerAccountsNote =>
+      'কর্মকর্তার অ্যাকাউন্ট আপনার সিটি কর্পোরেশনের প্রশাসক তৈরি করেন। লগইন করতে না পারলে তাঁর সাথে যোগাযোগ করুন।';
+
+  @override
+  String get showPassword => 'পাসওয়ার্ড দেখান';
+
+  @override
+  String get hidePassword => 'পাসওয়ার্ড লুকান';
+
+  @override
+  String get myReportsTitle => 'আমার জমা দেওয়া রিপোর্ট';
+
+  @override
+  String myReportsSummary(int count, String resolved, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$nটি রিপোর্ট',
+    );
+    return '$_temp0 · $resolvedটি সমাধান হয়েছে';
+  }
+
+  @override
+  String get myReportsEmpty => 'আপনি এখনও কোনো হ্যাজার্ড রিপোর্ট করেননি।';
+
+  @override
+  String get justSubmitted => '✓ এইমাত্র জমা দেওয়া হয়েছে';
+
+  @override
+  String reopenedYouSaid(String n) {
+    return '$n বার আবার খোলা — আপনি বলেছেন ঠিক হয়নি';
+  }
+
+  @override
+  String estimatedCompletion(String date) {
+    return 'সম্ভাব্য শেষের তারিখ: $date';
+  }
+
+  @override
+  String resolvedOnThanks(String date) {
+    return '$date-এ সমাধান হয়েছে। রিপোর্ট করার জন্য ধন্যবাদ!';
+  }
+
+  @override
+  String get gettingGps => 'আপনার GPS নেওয়া হচ্ছে…';
+
+  @override
+  String waitingForGpsAcc(String acc) {
+    return 'GPS-এর অপেক্ষা (±$acc মিটার)…';
+  }
+
+  @override
+  String get locationUnavailable =>
+      'আপনার অবস্থান পাওয়া যায়নি — লোকেশন চালু করুন।';
+
+  @override
+  String get seeSent => 'ধন্যবাদ — আপনার নিশ্চিতকরণ পাঠানো হয়েছে।';
+
+  @override
+  String get seeSaved => 'ধন্যবাদ — সংরক্ষিত, অনলাইনে এলে পাঠানো হবে।';
+
+  @override
+  String get reportDetailsTitle => 'রিপোর্টের বিবরণ';
+
+  @override
+  String get reportNotFound => 'রিপোর্ট পাওয়া যায়নি';
+
+  @override
+  String get correctedByOfficer => 'ধরন/গুরুত্ব কর্মকর্তা সংশোধন করেছেন';
+
+  @override
+  String reportedAt(String date) {
+    return 'রিপোর্ট করা হয়েছে $date';
+  }
+
+  @override
+  String severityLine(String sev, String level) {
+    return 'গুরুত্ব $sev/৫ · $level';
+  }
+
+  @override
+  String get noOneConfirmed => 'এখনও আর কেউ নিশ্চিত করেননি';
+
+  @override
+  String seenByOthers(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'আরও $n জন দেখেছেন',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youConfirmed => 'আপনি নিশ্চিত করেছেন';
+
+  @override
+  String get seeItTooButton => 'আমিও দেখেছি';
+
+  @override
+  String get thankYou => 'ধন্যবাদ!';
+
+  @override
+  String seeHint(String m) {
+    return 'হ্যাজার্ডের $m মিটারের মধ্যে দাঁড়ান। আপনার GPS সংরক্ষিত হবে।';
+  }
+
+  @override
+  String get refreshLocation => 'অবস্থান আবার নিন';
+
+  @override
+  String get nearbyNoLocation =>
+      'আপনার অবস্থান পাওয়া যায়নি। লোকেশন চালু করে ⌖ চাপুন।';
+
+  @override
+  String nearbyEmpty(String m) {
+    return '$m মিটারের মধ্যে কোনো খোলা রিপোর্ট নেই।';
+  }
+
+  @override
+  String metersAway(String m) {
+    return '$m মিটার দূরে';
+  }
+
+  @override
+  String get youCanConfirm => 'আপনি নিশ্চিত করতে পারেন';
+
+  @override
+  String get scorecardIntro =>
+      'প্রতিটি সিটি কর্পোরেশন নাগরিকের অভিযোগ কীভাবে সমাধান করে — এই ফোনে sync হওয়া রিপোর্টের ভিত্তিতে।';
+
+  @override
+  String get mAvgDays => 'গড় মেরামতের দিন';
+
+  @override
+  String get mReopened => 'আবার খোলা';
+
+  @override
+  String get mFixesHeld => 'টেকসই মেরামত';
+
+  @override
+  String get mOpenRepaired => 'খোলা / মেরামত';
+
+  @override
+  String get oldestOpen => 'সবচেয়ে পুরোনো খোলা অভিযোগ';
+
+  @override
+  String get noneParty => 'নেই 🎉';
+
+  @override
+  String daysShort(String n) {
+    return '$n দিন';
+  }
+
+  @override
+  String get accountabilityTitle => 'জবাবদিহি';
+
+  @override
+  String get allCities => 'সব সিটি';
+
+  @override
+  String fixedInDays(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n দিনে মেরামত',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String openForDays(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n দিন ধরে খোলা',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reopenedTimes(String n) {
+    return '🔁 $n বার আবার খোলা';
+  }
+
+  @override
+  String autoConfirmed(String days) {
+    return '$days দিনে কোনো আপত্তি নেই — মেরামত হয়েছে ধরা হয়েছে।';
+  }
+
+  @override
+  String get beforeLabel => 'আগে';
+
+  @override
+  String get afterLabel => 'পরে';
+
+  @override
+  String get reopenedSnack =>
+      'আবার খোলা হয়েছে — কর্তৃপক্ষ দেখবে যে এটি ঠিক হয়নি।';
+
+  @override
+  String get fixQuestion => 'সত্যিই ঠিক হয়েছে?';
+
+  @override
+  String fixQuestionBody(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'কর্তৃপক্ষ এটি মেরামত হয়েছে বলেছে। $n দিনের মধ্যে উত্তর না দিলে ঠিক হয়েছে ধরা হবে।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get thanksConfirming => 'নিশ্চিত করার জন্য ধন্যবাদ!';
+
+  @override
+  String get yes => 'হ্যাঁ';
+
+  @override
+  String get no => 'না';
+
+  @override
+  String cameraError(String error) {
+    return 'ক্যামেরায় সমস্যা: $error';
+  }
+
+  @override
+  String get notFixedTitle => 'ঠিক হয়নি?';
+
+  @override
+  String get notFixedHint => 'কী সমস্যা রয়ে গেছে? (ঐচ্ছিক)';
+
+  @override
+  String get addPhotoOptional => 'ছবি যোগ করুন (ঐচ্ছিক)';
+
+  @override
+  String get retakePhoto => 'আবার ছবি তুলুন';
+
+  @override
+  String get cancel => 'বাতিল';
+
+  @override
+  String get reopen => 'আবার খুলুন';
+
+  @override
+  String get unknownModel => 'অজানা মডেল';
+
+  @override
+  String get aiNoHazard => 'AI: কোনো হ্যাজার্ড পায়নি';
+
+  @override
+  String aiConfidence(String pct) {
+    return 'AI-র নিশ্চয়তা $pct%';
+  }
+
+  @override
+  String modelLabel(String v) {
+    return 'মডেল $v';
+  }
+
+  @override
+  String aiVerified(String pct) {
+    return 'AI যাচাইকৃত $pct%';
+  }
+
+  @override
+  String get manualReview => 'হাতে যাচাই';
+
+  @override
+  String severityOutOf(String n) {
+    return '$n/৫';
+  }
+
+  @override
+  String get creditBoundaryTitle => 'সিটি কর্পোরেশনের সীমানা';
+
+  @override
+  String get creditBoundaryText =>
+      'বাংলাদেশের প্রশাসনিক সীমানা (COD-AB v03, ২১ মে ২০২৩ থেকে বৈধ) — OCHA ও বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS), Humanitarian Data Exchange-এর মাধ্যমে। লাইসেন্স: CC BY-IGO 3.0। অ্যাপে অফলাইনে ব্যবহারের জন্য সরল করা (~২০ মিটার)।';
+
+  @override
+  String get creditMapTitle => 'ম্যাপের ডেটা ও টাইল';
+
+  @override
+  String get creditMapText =>
+      '© OpenStreetMap অবদানকারীরা। ম্যাপের ডেটা Open Database Licence (ODbL)-এর অধীনে।';
+
+  @override
+  String get creditModelTitle => 'হ্যাজার্ড শনাক্তকরণ মডেল';
+
+  @override
+  String creditModelText(String version) {
+    return 'Ultralytics YOLOv8 দিয়ে প্রশিক্ষিত ($version)। Ultralytics-এর লাইসেন্স AGPL-3.0।';
+  }
+
+  @override
+  String get creditPhotoTitle => 'সেলফ-টেস্টের ছবি';
+
+  @override
+  String get creditPhotoText =>
+      '“Potholes in Bengaluru road” — Mallikarjunasj, Wikimedia Commons, CC0 1.0।';
+
+  @override
+  String get modelNotLoaded => 'মডেল লোড হয়নি';
+
+  @override
+  String get aiOfficerChecksTitle => 'একজন কর্মকর্তা সবসময় যাচাই করেন';
+
+  @override
+  String get aiOfficerChecksBody =>
+      'AI শুধু হ্যাজার্ডের ধরন ও গুরুত্ব প্রস্তাব করে। পাবলিক ম্যাপে ওঠার আগে সিটি কর্পোরেশনের একজন কর্মকর্তা প্রতিটি রিপোর্ট যাচাই করেন ও দরকার হলে সংশোধন করেন।';
+
+  @override
+  String get aiModelTitle => 'মডেল';
+
+  @override
+  String get aiRowType => 'ধরন';
+
+  @override
+  String get aiTypeValue => 'YOLOv8n অবজেক্ট ডিটেক্টর';
+
+  @override
+  String get aiRowPrecision => 'সংখ্যার ধরন';
+
+  @override
+  String get aiInt8 => 'int8 (কোয়ান্টাইজড)';
+
+  @override
+  String get aiRowInput => 'ইনপুটের মাপ';
+
+  @override
+  String aiInputValue(String n) {
+    return '$n × $n পিক্সেল';
+  }
+
+  @override
+  String get aiRowVersion => 'সংস্করণ';
+
+  @override
+  String get aiRowClasses => 'শ্রেণি';
+
+  @override
+  String get aiRowRunsOn => 'কোথায় চলে';
+
+  @override
+  String aiRunsOnValue(String delegate) {
+    return 'শুধু এই ফোনে ($delegate) — AI-র জন্য কোনো ছবি কোথাও পাঠানো হয় না';
+  }
+
+  @override
+  String get aiRowVerified => '“AI যাচাইকৃত” দেখায়';
+
+  @override
+  String aiVerifiedValue(String pct) {
+    return '≥ $pct% নিশ্চয়তায়';
+  }
+
+  @override
+  String get aiRowDashcam => 'ড্যাশক্যাম সতর্কতা';
+
+  @override
+  String aiDashcamValue(String pct, String hits, String frames) {
+    return '$framesটি ফ্রেমের $hitsটিতে ≥ $pct%';
+  }
+
+  @override
+  String get aiWeaknessesTitle => 'জানা দুর্বলতা';
+
+  @override
+  String get aiSpeedTitle => 'এই ফোনে গতি';
+
+  @override
+  String get aiNotMeasured =>
+      'এই সেশনে এখনও মাপা হয়নি — “এখন মাপুন” চাপুন, অথবা ড্যাশক্যাম ব্যবহার করুন।';
+
+  @override
+  String get aiAverage => 'গড়';
+
+  @override
+  String get aiP95 => '৯৫তম পার্সেন্টাইল';
+
+  @override
+  String get aiFastSlow => 'দ্রুততম / ধীরতম';
+
+  @override
+  String get aiFps => '≈ প্রতি সেকেন্ডে ফ্রেম';
+
+  @override
+  String get aiMeasuredOn => 'যার ভিত্তিতে';
+
+  @override
+  String aiLastInferences(String n) {
+    return 'শেষ $nটি inference';
+  }
+
+  @override
+  String aiCouldntMeasure(String error) {
+    return 'মাপা যায়নি: $error';
+  }
+
+  @override
+  String get aiMeasuring => 'মাপা হচ্ছে…';
+
+  @override
+  String aiMeasureNow(String n) {
+    return 'এখন মাপুন ($n বার)';
+  }
+
+  @override
+  String get aiAccuracyTitle => 'ট্রেনিংয়ে নির্ভুলতা';
+
+  @override
+  String get aiTrainingMissing =>
+      'ট্রেনিংয়ের ফলাফল এখনও যোগ করা হয়নি। tools/metrics_to_json.py চালালে এখানে দেখা যাবে।';
+
+  @override
+  String get aiColClass => 'শ্রেণি';
+
+  @override
+  String get aiColPrecision => 'Precision';
+
+  @override
+  String get aiColRecall => 'Recall';
+
+  @override
+  String get aiAllClasses => 'সব শ্রেণি';
+
+  @override
+  String get aiPrecisionExplain =>
+      'Precision: AI যতগুলো হ্যাজার্ড বলে, তার কতগুলো আসল। Recall: আসল হ্যাজার্ডের কতগুলো AI খুঁজে পায়। ভ্যালিডেশন ছবিতে মাপা, ঢাকার রাস্তায় নয়।';
+
+  @override
+  String aiSource(String source) {
+    return 'উৎস: $source';
+  }
+
+  @override
+  String get locationOffNotAllowed => 'লোকেশন বন্ধ বা অনুমতি নেই।';
+
+  @override
+  String gpsError(String error) {
+    return 'GPS-এ সমস্যা: $error';
+  }
+
+  @override
+  String get unmute => 'শব্দ চালু করুন';
+
+  @override
+  String get muteVoice => 'ভয়েস বন্ধ করুন';
+
+  @override
+  String get endRide => 'যাত্রা শেষ';
+
+  @override
+  String get kmh => 'কিমি/ঘণ্টা';
+
+  @override
+  String get gpsMoving => 'GPS: চলমান (নির্ভুল)';
+
+  @override
+  String get gpsStopped => 'GPS: থেমে আছেন (ব্যাটারি বাঁচছে)';
+
+  @override
+  String plusMinusMeters(String m) {
+    return '±$m মিটার';
+  }
+
+  @override
+  String rideExplain(String m) {
+    return 'এই গতিতে সামনে $m মিটারের মধ্যে গৃহীত হ্যাজার্ডে সতর্ক করে — প্রতি যাত্রায় প্রতিটি একবার। অফলাইনেও চলে।';
+  }
+
+  @override
+  String severityShort(String n) {
+    return 'গুরুত্ব $n/৫';
+  }
+
+  @override
+  String get hazardsAhead => 'সামনের হ্যাজার্ড';
+
+  @override
+  String noHazardsAhead(String m) {
+    return 'সামনে $m মিটারের মধ্যে কোনো গৃহীত হ্যাজার্ড নেই।';
+  }
+
+  @override
+  String metersShort(String m) {
+    return '$m মিটার';
+  }
+
+  @override
+  String rideSavedCount(String saved, String warned) {
+    return 'এই ফোনে $savedটি গৃহীত হ্যাজার্ড · এই যাত্রায় $warnedটিতে সতর্ক করা হয়েছে';
+  }
+
+  @override
+  String get batteryUnavailable => 'এই ফোনে ব্যাটারির মাত্রা পাওয়া যাচ্ছে না।';
+
+  @override
+  String batteryLine(String start, String now, String mins, String rate) {
+    return 'ব্যাটারি $start% → $now%, $mins মিনিটে · $rate';
+  }
+
+  @override
+  String get batteryEstimating => 'হিসাব হচ্ছে (৫ মিনিট লাগে)…';
+
+  @override
+  String batteryRate(String rate) {
+    return '≈ ঘণ্টায় $rate%';
+  }
+
+  @override
+  String batteryNote(String n) {
+    return 'স্ক্রিন চালু + GPS; থামলে GPS ধীর হয় ($n বার বদলেছে)।';
+  }
+
+  @override
+  String get recentNoPhoto =>
+      'এই ডিটেকশনের ছবি নেই — “রিপোর্ট” থেকে ছবি তুলুন।';
+
+  @override
+  String get recentClearTitle => 'সব সাম্প্রতিক ডিটেকশন মুছবেন?';
+
+  @override
+  String get recentClearBody =>
+      'এগুলো শুধু মনে করিয়ে দেওয়া — কোনো রিপোর্ট মুছবে না।';
+
+  @override
+  String get clearAll => 'সব মুছুন';
+
+  @override
+  String get recentTitle => 'সাম্প্রতিক ডিটেকশন';
+
+  @override
+  String recentExplain(String days) {
+    return 'ড্যাশক্যাম যেসব হ্যাজার্ডে সতর্ক করেছে। এগুলো রিপোর্ট নয় — “রিপোর্ট করুন” চেপে জমা না দেওয়া পর্যন্ত কিছু পাঠানো হয় না। $days দিন পরে মুছে যায়।';
+  }
+
+  @override
+  String get recentEmpty => 'কোনো সাম্প্রতিক ডিটেকশন নেই';
+
+  @override
+  String get noGpsThen => 'তখন GPS ছিল না';
+
+  @override
+  String get dismiss => 'বাদ দিন';
+
+  @override
+  String get reportThis => 'রিপোর্ট করুন';
+
+  @override
+  String get mapDefaultStart => 'ঢাকা, বাংলাদেশ';
+
+  @override
+  String get mapDefaultDest => 'চট্টগ্রাম, বাংলাদেশ';
+
+  @override
+  String get mapTitle => 'নিরাপদ রুট পরিকল্পনা';
+
+  @override
+  String mapGpsPoint(String lat, String lng) {
+    return 'GPS ($lat, $lng)';
+  }
+
+  @override
+  String get mapStartHint => 'শুরুর জায়গা (খুঁজুন)…';
+
+  @override
+  String get mapDestHint => 'গন্তব্য (খুঁজুন)…';
+
+  @override
+  String mapRouteSummary(String km, String min) {
+    return '$km কিমি  •  $min মিনিট';
+  }
+
+  @override
+  String mapSafety(String pct) {
+    return '🛡️ নিরাপত্তা: $pct%';
+  }
+
+  @override
+  String mapCaution(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'সাবধান: এই রুটে $nটি হ্যাজার্ড!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mapSafe => 'নিরাপদ রুট: সামনে কোনো গৃহীত হ্যাজার্ড নেই।';
+
+  @override
+  String get logOutQuestion => 'লগ আউট করবেন?';
+
+  @override
+  String get officerOverview => 'কর্মকর্তার সারসংক্ষেপ';
+
+  @override
+  String get complaintFeed => 'অভিযোগের তালিকা';
+
+  @override
+  String get hazardHeatmap => 'হ্যাজার্ড হিটম্যাপ';
+
+  @override
+  String get tabOverview => 'সারসংক্ষেপ';
+
+  @override
+  String get tabComplaints => 'অভিযোগ';
+
+  @override
+  String get tabHeatmap => 'হিটম্যাপ';
+
+  @override
+  String welcomeName(String name) {
+    return 'স্বাগতম, $name';
+  }
+
+  @override
+  String get statTotal => 'মোট রিপোর্ট';
+
+  @override
+  String get statPending => 'যাচাই বাকি';
+
+  @override
+  String get statInProgress => 'মেরামত চলছে';
+
+  @override
+  String get statResolved => 'সমাধান হয়েছে';
+
+  @override
+  String get activeByType => 'ধরন অনুযায়ী সক্রিয় হ্যাজার্ড';
+
+  @override
+  String get urgentPending => 'জরুরি: বেশি গুরুতর, যাচাই বাকি';
+
+  @override
+  String get viewAll => 'সব দেখুন';
+
+  @override
+  String get noUrgent => 'কোনো জরুরি অভিযোগ বাকি নেই। 🎉';
+
+  @override
+  String get sevFilterAll => 'সব গুরুত্ব';
+
+  @override
+  String get sevFilterCritical => 'অতি গুরুতর (৫)';
+
+  @override
+  String get sevFilterHigh => 'বেশি (৪+)';
+
+  @override
+  String get sevFilterModerate => 'মাঝারি (৩)';
+
+  @override
+  String get sevFilterLow => 'কম (১-২)';
+
+  @override
+  String get searchComplaints => 'আইডি, রাস্তা, ওয়ার্ড বা ধরন দিয়ে খুঁজুন';
+
+  @override
+  String get sortPriority => 'সাজান: অগ্রাধিকার';
+
+  @override
+  String get sortNewest => 'সাজান: নতুন আগে';
+
+  @override
+  String get allWards => 'সব জোন/ওয়ার্ড';
+
+  @override
+  String get allStatus => 'সব অবস্থা';
+
+  @override
+  String get clear => 'মুছুন';
+
+  @override
+  String showingCount(String shown, String total) {
+    return '$totalটির মধ্যে $shownটি অভিযোগ দেখানো হচ্ছে';
+  }
+
+  @override
+  String get noFilterMatch => 'ফিল্টারের সাথে কোনো অভিযোগ মেলেনি।';
+
+  @override
+  String peopleConfirmed(String n) {
+    return '👥 $n জন নিশ্চিত';
+  }
+
+  @override
+  String get reusedPhoto => '⚠️ পুরোনো ছবি';
+
+  @override
+  String cameraOpenFailed(String error) {
+    return 'ক্যামেরা খোলা যায়নি: $error';
+  }
+
+  @override
+  String gpsAccProgress(String m) {
+    return 'GPS ±$m মিটার…';
+  }
+
+  @override
+  String get setTypeSeverityFirst => 'আগে হ্যাজার্ডের ধরন ও গুরুত্ব ঠিক করুন।';
+
+  @override
+  String get setEstimatedDate => 'সম্ভাব্য শেষের তারিখ দিন।';
+
+  @override
+  String get stillGettingGps => 'ছবির GPS এখনও নেওয়া হচ্ছে…';
+
+  @override
+  String resolvedSnack(String id) {
+    return '$id সমাধান হয়েছে — চালকদের ম্যাপ থেকে সরানো হয়েছে; রিপোর্টকারীকে নিশ্চিত করতে বলা হবে।';
+  }
+
+  @override
+  String updatedSnack(String id, String status) {
+    return '$id-এর অবস্থা এখন “$status”।';
+  }
+
+  @override
+  String inspectionTitle(String id) {
+    return 'অভিযোগ যাচাই • $id';
+  }
+
+  @override
+  String get rowLocation => 'অবস্থান';
+
+  @override
+  String get rowGps => 'GPS';
+
+  @override
+  String get rowReported => 'রিপোর্টের সময়';
+
+  @override
+  String get rowJurisdiction => 'এখতিয়ার';
+
+  @override
+  String get rowComplaint => 'অভিযোগ';
+
+  @override
+  String get updateRepairStatus => 'মেরামতের অবস্থা হালনাগাদ';
+
+  @override
+  String get saveStatusUpdate => 'অবস্থা সংরক্ষণ করুন';
+
+  @override
+  String get aiManualReviewNote =>
+      'AI কিছু পায়নি — হাতে যাচাইয়ের জন্য পাঠানো হয়েছে। নিচে ধরন ও গুরুত্ব ঠিক করুন।';
+
+  @override
+  String aiSummaryLine(String type, String pct, String sev) {
+    return 'AI: $type $pct% · গুরুত্ব $sev/৫';
+  }
+
+  @override
+  String aiDetectionsCount(String n) {
+    return '$nটি ডিটেকশন';
+  }
+
+  @override
+  String modelLine(String v) {
+    return 'মডেল: $v';
+  }
+
+  @override
+  String photoTakenLine(String time, String min) {
+    return 'ছবি তোলা $time (জমা $min মিনিট পরে)';
+  }
+
+  @override
+  String gpsAccLine(String m) {
+    return 'GPS ±$m মিটার';
+  }
+
+  @override
+  String witnessesLine(String n) {
+    return '👥 $n জন ঘটনাস্থলে নিশ্চিত করেছেন';
+  }
+
+  @override
+  String mergedLine(String n) {
+    return '$nটি একই রিপোর্ট একত্র করা হয়েছে';
+  }
+
+  @override
+  String samePhotoLine(String id) {
+    return '⚠️ রিপোর্ট $id-এর একই ছবি — ভুয়া হতে পারে';
+  }
+
+  @override
+  String get offlineCheckLine => 'একই-ছবি যাচাই শুধু অফলাইনে হয়েছে';
+
+  @override
+  String get hazardType => 'হ্যাজার্ডের ধরন';
+
+  @override
+  String get selectType => 'ধরন বাছুন';
+
+  @override
+  String get severityWord => 'গুরুত্ব';
+
+  @override
+  String get correctionNote =>
+      'কর্মকর্তার সংশোধন হিসেবে সংরক্ষিত হবে (AI-র ফল রাখা থাকবে)।';
+
+  @override
+  String correctedOn(String date) {
+    return '$date-এ কর্মকর্তা সংশোধন করেছেন';
+  }
+
+  @override
+  String reopenedByReporter(String n) {
+    return '🔁 রিপোর্টকারী $n বার আবার খুলেছেন';
+  }
+
+  @override
+  String lastAt(String date) {
+    return 'সর্বশেষ $date';
+  }
+
+  @override
+  String get estimatedDate => 'সম্ভাব্য শেষের তারিখ';
+
+  @override
+  String get tapToSelect => 'বাছতে চাপুন';
+
+  @override
+  String get contractorNote => 'ঠিকাদার / কার্যাদেশের নোট';
+
+  @override
+  String get contractorHint => 'যেমন মেসার্স রহমান বিল্ডার্স, WO-2291';
+
+  @override
+  String repairedAtLine(String date) {
+    return 'মেরামত $date';
+  }
+
+  @override
+  String proofGpsLine(String m) {
+    return 'প্রমাণের GPS ±$m মিটার';
+  }
+
+  @override
+  String get retake => 'আবার তুলুন';
+
+  @override
+  String proofRequired(String m) {
+    return 'আবশ্যক: ঘটনাস্থলে তোলা মেরামতের পরের ছবি (শুধু ক্যামেরা, রিপোর্টের $m মিটারের মধ্যে)।';
+  }
+
+  @override
+  String get takeProofPhoto => 'প্রমাণের ছবি তুলুন';
+
+  @override
+  String proofOk(String time, String acc, String dist) {
+    return '✓ প্রমাণ ঠিক আছে: $time · GPS ±$acc মিটার, রিপোর্ট থেকে $dist মিটার';
+  }
+
+  @override
+  String get proofExplain =>
+      'মেরামতের সময় = প্রমাণের ছবির সময়। “মেরামত হয়েছে” সংরক্ষণ করলে হ্যাজার্ডটি চালকদের ম্যাপ-সতর্কতা থেকে সরে যায়; রিপোর্টকারীকে মেরামত নিশ্চিত করতে বলা হয়।';
+
+  @override
+  String get authAuto => 'আপনার অবস্থান থেকে নিজে থেকে নির্ধারিত';
+
+  @override
+  String get authFromAddress => 'ঠিকানা থেকে (সংরক্ষিত সীমানার বাইরে)';
+
+  @override
+  String get authOutside => 'সিটি কর্পোরেশনের বাইরে';
+
+  @override
+  String photoMissing(String error) {
+    return 'তোলা ছবিটি পাওয়া যাচ্ছে না: $error';
+  }
+
+  @override
+  String cantReadPhoto(String error) {
+    return 'ছবিটি পড়া যায়নি: $error';
+  }
+
+  @override
+  String aiFailed(String error) {
+    return 'AI বিশ্লেষণ ব্যর্থ: $error';
+  }
+
+  @override
+  String aiFailedModel(String error) {
+    return 'AI বিশ্লেষণ ব্যর্থ: মডেল লোড হয়নি ($error)।';
+  }
+
+  @override
+  String get aiFailedDecode => 'AI বিশ্লেষণ ব্যর্থ: ছবিটি পড়া যায়নি।';
+
+  @override
+  String get photoTooDark => 'ছবিটি খুব অন্ধকার বা ফাঁকা।';
+
+  @override
+  String get locationOffSettings =>
+      'লোকেশন বন্ধ বা অনুমতি নেই। রিপোর্ট করতে সেটিংসে নগরসেবার জন্য লোকেশন চালু করুন।';
+
+  @override
+  String get noGpsFix =>
+      'GPS পাওয়া যায়নি — খোলা জায়গায় গিয়ে “ভালো GPS-এর অপেক্ষা” চাপুন।';
+
+  @override
+  String gpsOnly(String acc, String max) {
+    return 'GPS মাত্র ±$acc মিটার (দরকার ≤ $max মিটার)।';
+  }
+
+  @override
+  String get boundariesNotLoaded =>
+      'সীমানা লোড হয়নি — আনুমানিক এলাকা ব্যবহার হচ্ছে';
+
+  @override
+  String authorityFailed(String error) {
+    return 'সিটি কর্পোরেশন নির্ধারণ করা যায়নি ($error)';
+  }
+
+  @override
+  String get addressFailed => 'ঠিকানা পাওয়া যায়নি, স্থানাঙ্ক ব্যবহার হচ্ছে';
+
+  @override
+  String get blockTakePhoto => 'আগে হ্যাজার্ডের ছবি তুলুন।';
+
+  @override
+  String get blockCheckingPhoto => 'ছবি যাচাই হচ্ছে…';
+
+  @override
+  String get blockAnalysing => 'অপেক্ষা করুন — ছবি এখনও বিশ্লেষণ হচ্ছে।';
+
+  @override
+  String get blockNoAiResult =>
+      'AI-র কোনো ফল নেই — আবার ছবি তুলুন, অথবা “হাতে যাচাইয়ের জন্য পাঠান” টিক দিন।';
+
+  @override
+  String get blockNotAnalysed => 'ছবিটি বিশ্লেষণ হয়নি — আবার তুলুন।';
+
+  @override
+  String get blockLocationNeeded => 'রিপোর্ট করতে অবস্থান লাগবে।';
+
+  @override
+  String blockWaitingGpsNeed(String acc, String max) {
+    return 'GPS-এর অপেক্ষা (±$acc মিটার, দরকার ≤ $max মিটার)…';
+  }
+
+  @override
+  String blockGpsWeak(String acc, String max) {
+    return 'GPS ±$acc মিটার — ভালো GPS-এর অপেক্ষা করুন (≤ $max মিটার)।';
+  }
+
+  @override
+  String get blockAuthority => 'আপনার অবস্থান থেকে কর্তৃপক্ষ নির্ধারণ হচ্ছে…';
+
+  @override
+  String get confirmReport => 'আপনার রিপোর্ট নিশ্চিত করুন';
+
+  @override
+  String get sumType => 'ধরন';
+
+  @override
+  String get sumSeverity => 'গুরুত্ব';
+
+  @override
+  String get sumAddress => 'ঠিকানা';
+
+  @override
+  String get sumAuthority => 'কর্তৃপক্ষ';
+
+  @override
+  String get sumComplaint => 'অভিযোগ';
+
+  @override
+  String get noneDash => '— (নেই)';
+
+  @override
+  String get edit => 'সম্পাদনা';
+
+  @override
+  String get submit => 'জমা দিন';
+
+  @override
+  String get notLoggedIn => 'আপনি লগইন করা নেই — রিপোর্ট করতে আবার লগইন করুন।';
+
+  @override
+  String ownDuplicate(String id) {
+    return 'আপনি এই হ্যাজার্ড আগেই রিপোর্ট করেছেন ($id)।';
+  }
+
+  @override
+  String get saveFailedTitle => 'রিপোর্ট সংরক্ষণ করা যায়নি';
+
+  @override
+  String errorDetail(String error) {
+    return 'সমস্যা: $error';
+  }
+
+  @override
+  String get savedNoSync => 'ফোনে সংরক্ষিত। (অনলাইন sync চালু নেই।)';
+
+  @override
+  String get savedOffline => 'ফোনে সংরক্ষিত — অনলাইনে এলে পাঠানো হবে।';
+
+  @override
+  String uploadedTo(String authority) {
+    return '$authority-এ পাঠানো হয়েছে।';
+  }
+
+  @override
+  String uploadFailed(String error) {
+    return 'ফোনে সংরক্ষিত, পাঠানো যায়নি: $error (নিজে থেকে আবার চেষ্টা হবে)।';
+  }
+
+  @override
+  String get uploadFailedUnknown => 'সার্ভারে সাইন-ইন নেই, অথবা সময় শেষ';
+
+  @override
+  String mergedBody(String id, String n) {
+    return 'এই হ্যাজার্ড কাছেই আগে রিপোর্ট হয়েছে ($id)। আপনার রিপোর্ট নিশ্চিতকরণ হিসেবে যোগ হয়েছে — এখন $nটি রিপোর্টে নিশ্চিত।';
+  }
+
+  @override
+  String manualSentBody(String authority) {
+    return 'হাতে যাচাইয়ের জন্য $authority-এ পাঠানো হয়েছে। একজন কর্মকর্তা ধরন ও গুরুত্ব ঠিক করবেন।';
+  }
+
+  @override
+  String sentBody(String authority) {
+    return '$authority-এ পাঠানো হয়েছে। অবস্থা: পর্যালোচনার অপেক্ষায়। কর্মকর্তা গ্রহণ করলে হ্যাজার্ড ম্যাপে দেখাবে।';
+  }
+
+  @override
+  String get notPersisted =>
+      '⚠️ ফোনের স্টোরেজে লেখা হয়েছে কি না নিশ্চিত করা যায়নি — পাঠানো পর্যন্ত অ্যাপ খোলা রাখুন।';
+
+  @override
+  String get reportSubmitted => 'রিপোর্ট জমা হয়েছে';
+
+  @override
+  String get viewInMyReports => 'আমার রিপোর্টে দেখুন';
+
+  @override
+  String get ok => 'ঠিক আছে';
+
+  @override
+  String get unknownManual => 'অজানা — হাতে যাচাই';
+
+  @override
+  String lookingUpAddress(String coords) {
+    return '$coords (ঠিকানা খোঁজা হচ্ছে…)';
+  }
+
+  @override
+  String get reportTitle => 'রাস্তার হ্যাজার্ড রিপোর্ট';
+
+  @override
+  String get reportIntro =>
+      'ঘটনাস্থলে হ্যাজার্ডের পরিষ্কার ছবি তুলুন — শুধু ক্যামেরা, গ্যালারি থেকে নয়। AI ধরন ও গুরুত্ব ঠিক করে; আপনার অবস্থান নিজে থেকে যোগ হয়।';
+
+  @override
+  String get takePhoto => 'ছবি তুলুন';
+
+  @override
+  String photoValidFor(String time, String min) {
+    return '📷 $time · $min মিনিট বৈধ';
+  }
+
+  @override
+  String get analyzingPhoto => 'ছবি বিশ্লেষণ হচ্ছে…';
+
+  @override
+  String get hazardCategoryAi => 'হ্যাজার্ডের ধরন (AI)';
+
+  @override
+  String hazardsFoundMostSevere(String n) {
+    return '$nটি হ্যাজার্ড পাওয়া গেছে — সবচেয়ে গুরুতরটি নেওয়া হয়েছে।';
+  }
+
+  @override
+  String get severityAi => 'গুরুত্ব (AI)';
+
+  @override
+  String why(String text) {
+    return 'কেন: $text';
+  }
+
+  @override
+  String get aiFailedTitle => 'AI বিশ্লেষণ ব্যর্থ';
+
+  @override
+  String get noHazardDetected => 'কোনো হ্যাজার্ড পাওয়া যায়নি';
+
+  @override
+  String get retakeOrManual =>
+      'আবার ছবি তুলুন, অথবা হাতে যাচাইয়ের জন্য পাঠান।';
+
+  @override
+  String get retakeCloser => 'আরও কাছ থেকে ও ভালো আলোয় আবার ছবি তুলুন।';
+
+  @override
+  String get sendManualReview => 'হাতে যাচাইয়ের জন্য পাঠান';
+
+  @override
+  String get manualReviewSub =>
+      'একজন কর্মকর্তা ছবি দেখে ধরন ও গুরুত্ব ঠিক করবেন।';
+
+  @override
+  String get locationWord => 'অবস্থান';
+
+  @override
+  String get whereSeen => 'যেখানে হ্যাজার্ড দেখা গেছে';
+
+  @override
+  String yourLocationAcc(String acc) {
+    return 'আপনার অবস্থান · ±$acc মিটার';
+  }
+
+  @override
+  String get useCurrentLocation =>
+      'তখন GPS দুর্বল ছিল — আমার এখনকার অবস্থান নিন';
+
+  @override
+  String waitBetterGps(String max) {
+    return 'ভালো GPS-এর অপেক্ষা (দরকার ≤ $max মিটার)';
+  }
+
+  @override
+  String get authorityWord => 'কর্তৃপক্ষ';
+
+  @override
+  String get detectedFromLocation => 'আপনার অবস্থান থেকে নির্ধারণ হচ্ছে…';
+
+  @override
+  String get complaintLabel => 'অভিযোগ (ঐচ্ছিক, তবে কর্মকর্তার কাজে লাগে)';
+
+  @override
+  String get complaintHint =>
+      'সমস্যাটি সংক্ষেপে লিখুন — কতদিন ধরে, কাদের সমস্যা হচ্ছে…';
+
+  @override
+  String get submitting => 'জমা হচ্ছে…';
+
+  @override
+  String get reviewAndSubmit => 'দেখে জমা দিন';
+
+  @override
+  String savedToRecent(String type) {
+    return '$type সাম্প্রতিক ডিটেকশনে সংরক্ষিত';
+  }
+
+  @override
+  String get stopVehicleFirst =>
+      'আগে গাড়ি থামান — তারপর সাম্প্রতিক ডিটেকশন থেকে রিপোর্ট করুন';
+
+  @override
+  String get couldntCapture => 'ছবি তোলা যায়নি';
+
+  @override
+  String get reportSubmittedTick => '✓ রিপোর্ট জমা হয়েছে';
+
+  @override
+  String voiceAlertsLang(String lang) {
+    return 'ভয়েস সতর্কতা: $lang (এই সেশনে)';
+  }
+
+  @override
+  String get banglaVoiceMissing =>
+      'এই ফোনে বাংলা ভয়েস নেই — ইংরেজি ব্যবহার হচ্ছে। সেটিংস › Text-to-speech থেকে ইনস্টল করুন।';
+
+  @override
+  String get modelFailedDetectionOff => 'AI মডেল লোড হয়নি — শনাক্তকরণ বন্ধ';
+
+  @override
+  String get retry => 'আবার চেষ্টা';
+
+  @override
+  String modelFailedShort(String error) {
+    return 'মডেল ব্যর্থ: $error';
+  }
+
+  @override
+  String get loadingModel => 'মডেল লোড হচ্ছে…';
+
+  @override
+  String get startingDashcam => 'ড্যাশক্যাম চালু হচ্ছে…';
+
+  @override
+  String sensitivity(String pct) {
+    return 'সংবেদনশীলতা $pct%';
+  }
+
+  @override
+  String get stopToReport => 'রিপোর্টে থামুন';
+
+  @override
+  String warningAhead(String type) {
+    return 'সতর্কতা: সামনে $type!';
+  }
+
+  @override
+  String dashcamCardDetail(String sev, String pct, String model) {
+    return 'গুরুত্ব $sev/৫ • AI $pct% • মডেল $model • নিরাপদ দূরত্ব রাখুন';
+  }
+
+  @override
+  String get savedReportWhenStop =>
+      'সাম্প্রতিক ডিটেকশনে সংরক্ষিত — থামার পর রিপোর্ট করুন';
+
+  @override
+  String get frameTooDark => 'খুব অন্ধকার / ক্যামেরা ঢাকা';
+
+  @override
+  String get frameUniform => 'দৃশ্য একরঙা / ক্যামেরা ঢাকা';
+
+  @override
+  String get blurTitle => 'মুখ ও নম্বর প্লেট ঝাপসা করুন';
+
+  @override
+  String get blurUndo => 'ফিরিয়ে নিন';
+
+  @override
+  String get blurHint =>
+      'নম্বর প্লেট বা ব্যক্তিগত কিছুর উপর আঙুল টেনে ঝাপসা করুন, অথবা ট্যাপ করে বক্স যোগ করুন। ফোন যেসব মুখ খুঁজে পায় সেগুলো নিজে থেকেই ঝাপসা হয়।';
+
+  @override
+  String get blurFaceLocked => 'মুখ — সবসময় ঝাপসা';
+
+  @override
+  String get blurRemove => 'এই ঝাপসা সরান';
+
+  @override
+  String blurCounts(String faces, String areas) {
+    return '$facesটি মুখ · $areasটি জায়গা ঝাপসা';
+  }
+
+  @override
+  String get blurDone => 'হয়ে গেছে';
+
+  @override
+  String get blurAreasButton => 'মুখ / নম্বর প্লেট ঝাপসা করুন';
+
+  @override
+  String facesBlurredNote(String n) {
+    return '$nটি মুখ নিজে থেকে ঝাপসা করা হয়েছে';
+  }
+
+  @override
+  String get noFacesFound =>
+      'কোনো মুখ পাওয়া যায়নি — নম্বর প্লেট দেখা গেলে নিজে ঝাপসা করুন';
+
+  @override
+  String get faceCheckFailed =>
+      'মুখ খোঁজা যায়নি — মানুষ দেখা গেলে নিজে ঝাপসা করুন';
+
+  @override
+  String get privacyOnlyBlurredUploaded =>
+      'শুধু ঝাপসা করা ছবিই পাঠানো হয়। মূল ছবি এই ফোনে থাকে এবং পাঠানোর পর মুছে যায়।';
+
+  @override
+  String get officerBlurButton => 'একটি জায়গা ঝাপসা করুন';
+
+  @override
+  String get officerBlurSaved =>
+      'ঝাপসা ছবি সংরক্ষিত — আপলোডের পর পুরোনো ছবি সার্ভার থেকে মুছে যাবে।';
+
+  @override
+  String get photoNotAvailable => 'ছবিটি এখনও এই ফোনে নেই।';
+
+  @override
+  String get privacyTitle => 'গোপনীয়তা';
+
+  @override
+  String get privCollectTitle => 'আমরা কী সংগ্রহ করি';
+
+  @override
+  String get privCollectBody =>
+      '• হ্যাজার্ডের ছবি — মুখ আপনার ফোনেই ঝাপসা হয়, আর আপনি নম্বর প্লেট ঝাপসা করতে পারেন।\n• হ্যাজার্ডের GPS অবস্থান, তার নির্ভুলতা ও সময়।\n• আপনার অভিযোগের লেখা (লিখলে)।\n• ছবির জন্য AI-র ফলাফল।\n• আপনার অ্যাকাউন্টের ইমেইল ও নাম।\n• “আমিও দেখেছি” চাপলে: তখনকার আপনার GPS অবস্থান।';
+
+  @override
+  String get privWhyTitle => 'কেন';
+
+  @override
+  String get privWhyBody =>
+      'প্রতিটি অভিযোগ সঠিক সিটি কর্পোরেশনে পাঠাতে, কর্মকর্তারা যেন হ্যাজার্ড খুঁজে মেরামত করতে পারেন, ভুয়া বা একই রিপোর্ট ঠেকাতে, এবং গৃহীত হ্যাজার্ড সম্পর্কে অন্যদের সতর্ক করতে।';
+
+  @override
+  String get privWhoTitle => 'কে দেখতে পারে';
+
+  @override
+  String get privWhoBody =>
+      '• দায়িত্বপ্রাপ্ত সিটি কর্পোরেশনের কর্মকর্তারা: পুরো রিপোর্ট।\n• নগরসেবার অন্য ব্যবহারকারীরা: হ্যাজার্ড, তার ঝাপসা ছবি, ঠিকানা ও অবস্থা — কখনো আপনার নাম বা ইমেইল নয়।\n• আর কেউ নয়। আপনার তথ্য বিক্রি বা বিজ্ঞাপনদাতাদের দেওয়া হয় না।\nতথ্য Google Firebase (Firestore)-এ সংরক্ষিত।';
+
+  @override
+  String get privHowLongTitle => 'কতদিন রাখা হয়';
+
+  @override
+  String privHowLongBody(String days) {
+    return '• মূল, ঝাপসা না করা ছবি: শুধু আপনার ফোনে, রিপোর্ট পাঠানোর সাথে সাথে মুছে যায়।\n• ড্যাশক্যামের “সাম্প্রতিক ডিটেকশন”: শুধু আপনার ফোনে, $days দিন পরে মুছে যায়।\n• সার্ভারের রিপোর্ট: যতক্ষণ না আপনি সেগুলো বা আপনার অ্যাকাউন্ট মুছছেন। অ্যাকাউন্ট মুছলে আপনার অপেক্ষমাণ রিপোর্ট মুছে যায়; কর্তৃপক্ষ ইতিমধ্যে যেগুলো গ্রহণ করেছে সেগুলো হ্যাজার্ডের পাবলিক রেকর্ড হিসেবে থাকে, আপনার নাম ও অভিযোগের লেখা বাদ দিয়ে।';
+  }
+
+  @override
+  String get privAiTitle => 'AI উন্নত করা';
+
+  @override
+  String get privAiToggle => 'আমার রিপোর্টের ছবি দিয়ে AI উন্নত করা যাবে';
+
+  @override
+  String get privAiToggleSub =>
+      'ডিফল্টভাবে বন্ধ। এখন থেকে পাঠানো রিপোর্টে প্রযোজ্য; শুধু ঝাপসা করা ছবি ব্যবহার হয়।';
+
+  @override
+  String get privDeleteTitle => 'আমার অ্যাকাউন্ট ও তথ্য মুছুন';
+
+  @override
+  String get privDeleteBody =>
+      'আপনার অ্যাকাউন্ট, অপেক্ষমাণ রিপোর্ট ও তাদের ছবি, আপনার “আমিও দেখেছি” নিশ্চিতকরণ এবং এই ফোনে রাখা সব কিছু মুছে যাবে। গৃহীত রিপোর্টগুলো আপনার নাম ও লেখা ছাড়া হ্যাজার্ডের পাবলিক রেকর্ড হিসেবে থাকবে। এটি আর ফেরানো যাবে না।';
+
+  @override
+  String get privDeleteButton => 'আমার অ্যাকাউন্ট ও তথ্য মুছুন';
+
+  @override
+  String get privDeleteConfirmTitle => 'সব মুছে ফেলবেন?';
+
+  @override
+  String get privDeleteConfirmBody =>
+      'নিশ্চিত করতে আপনার পাসওয়ার্ড দিন। অনলাইনে থাকতে হবে।';
+
+  @override
+  String get privDeleteGo => 'চিরতরে মুছুন';
+
+  @override
+  String get privDeleting => 'মুছে ফেলা হচ্ছে…';
+
+  @override
+  String get privDeleted => 'আপনার অ্যাকাউন্ট ও তথ্য মুছে ফেলা হয়েছে।';
+
+  @override
+  String privDeleteFailed(String error) {
+    return 'মুছে ফেলা যায়নি: $error';
+  }
+
+  @override
+  String get privDeleteOffline =>
+      'আপনি অফলাইনে — অ্যাকাউন্ট মুছতে ইন্টারনেটে যুক্ত হোন।';
+
+  @override
+  String get privOfficerNote =>
+      'কর্মকর্তার অ্যাকাউন্ট আপনার সিটি কর্পোরেশনের প্রশাসক পরিচালনা করেন।';
+
+  @override
+  String get aiConsentLine =>
+      'রিপোর্টকারী এই ছবি দিয়ে AI উন্নত করার অনুমতি দিয়েছেন';
+
+  @override
+  String blurredLine(String faces, String areas) {
+    return '$facesটি মুখ ও $areasটি জায়গা ঝাপসা';
+  }
+
+  @override
+  String get deletedUser => 'মুছে ফেলা ব্যবহারকারী';
+
+  @override
+  String get appVersionRow => 'সংস্করণ';
+
+  @override
+  String get evalUnlockedSnack => 'মূল্যায়নের টুল চালু হয়েছে';
+
+  @override
+  String evalTapsLeft(String n) {
+    return 'মূল্যায়নের টুলের জন্য আরও $n বার চাপুন';
+  }
+
+  @override
+  String get evalToolsTitle => 'মূল্যায়নের টুল';
+
+  @override
+  String get evalToolsSub =>
+      'প্রজেক্ট রিপোর্টের জন্য: মাঠ-পরীক্ষা, বেঞ্চমার্ক, ব্যবহার-জরিপ';
+
+  @override
+  String get evalToolsNote =>
+      'এখানের সব কিছু এই ফোনেই থাকে, যতক্ষণ না আপনি CSV হিসেবে পাঠান।';
+
+  @override
+  String get exportCsv => 'CSV পাঠান';
+
+  @override
+  String get nothingToExport => 'এখনও কিছু রেকর্ড হয়নি।';
+
+  @override
+  String get fieldTestTitle => 'মাঠ-পরীক্ষা';
+
+  @override
+  String get fieldTestSub => 'আসল রাস্তার ছবি তুলে চিহ্নিত করুন আসলে কী আছে';
+
+  @override
+  String get fieldTestIntro =>
+      'ছবি তুলুন, তারপর চাপুন ছবিতে আসলে কী আছে। অ্যাপ AI-র উত্তর, নিশ্চয়তা ও গতি, GPS এবং আলো রেকর্ড করে। ছবি এই ফোনেই থাকে।';
+
+  @override
+  String get ftTakePhoto => 'পরীক্ষার ছবি তুলুন';
+
+  @override
+  String ftAiSays(String answer) {
+    return 'AI বলছে: $answer';
+  }
+
+  @override
+  String get ftNone => 'কোনো হ্যাজার্ড নেই';
+
+  @override
+  String get ftWhatIsThere => 'ছবিতে আসলে কী আছে?';
+
+  @override
+  String get ftLighting => 'আলো';
+
+  @override
+  String get ftDay => 'দিন';
+
+  @override
+  String get ftNight => 'রাত';
+
+  @override
+  String ftSaved(String n) {
+    return 'সংরক্ষিত (এ পর্যন্ত $nটি ছবি)';
+  }
+
+  @override
+  String ftSummary(String n, String pct, String ms) {
+    return '$nটি ছবি · $pct% সঠিক · গড় $ms মি.সে.';
+  }
+
+  @override
+  String get ftCorrect => 'সঠিক';
+
+  @override
+  String get ftWrong => 'ভুল';
+
+  @override
+  String get ftDelete => 'এই পরীক্ষার ছবি মুছুন';
+
+  @override
+  String get ftAnalyzing => 'AI চলছে…';
+
+  @override
+  String get benchTitle => 'পারফরম্যান্স বেঞ্চমার্ক';
+
+  @override
+  String get benchSub =>
+      '১০০ ফ্রেমে মডেলের গতি, গাড়ি চালানোর সময় ব্যাটারি খরচ';
+
+  @override
+  String benchFramesTitle(String n) {
+    return 'গতি: $nটি ফ্রেম';
+  }
+
+  @override
+  String benchFramesBody(String n, String w) {
+    return 'বান্ডেল করা গর্তের ছবিতে মডেল $n বার চালায় ($w বার গরম করার পর) এবং প্রতিটির সময় মাপে।';
+  }
+
+  @override
+  String get benchRun => 'চালান';
+
+  @override
+  String benchRunning(String done, String total) {
+    return 'চলছে… $done/$total';
+  }
+
+  @override
+  String benchResult(String avg, String min, String max, String p95, String fps,
+      String delegate) {
+    return 'গড় $avg মি.সে. · সর্বনিম্ন $min · সর্বোচ্চ $max · p95 $p95 · ≈$fps FPS · $delegate';
+  }
+
+  @override
+  String benchBatteryTitle(String min) {
+    return 'ব্যাটারি: $min মিনিটের ড্যাশক্যাম সেশন';
+  }
+
+  @override
+  String benchBatteryBody(String min) {
+    return '$min মিনিট শনাক্তকরণসহ ড্যাশক্যাম চালিয়ে ব্যাটারি কতটা কমে তা মাপে। আগে চার্জার খুলে নিন। iPhone ১% ধাপে ব্যাটারি জানায়, তাই ছোট সেশনে এটি মোটামুটি হিসাব।';
+  }
+
+  @override
+  String get benchStart => 'শুরু করুন';
+
+  @override
+  String benchBatteryResult(String start, String end, String min, String rate,
+      String avg, String fps) {
+    return 'ব্যাটারি $start% → $end%, $min মিনিটে (≈ঘণ্টায় $rate%) · গড় $avg মি.সে. · $fps FPS';
+  }
+
+  @override
+  String get benchCharging => 'সঠিক ব্যাটারি পরীক্ষার জন্য চার্জার খুলে নিন।';
+
+  @override
+  String get benchHistory => 'আগের পরীক্ষা';
+
+  @override
+  String benchSessionBanner(String left) {
+    return 'ব্যাটারি পরীক্ষা: আর $left';
+  }
+
+  @override
+  String benchSessionStopped(String min) {
+    return 'ব্যাটারি পরীক্ষা আগে থেমেছে — $min মিনিট সংরক্ষিত।';
+  }
+
+  @override
+  String get susTitle => 'ব্যবহার-জরিপ (SUS)';
+
+  @override
+  String get susSub => '১০টি প্রশ্ন · ফোনটি অংশগ্রহণকারীর হাতে দিন';
+
+  @override
+  String get susIntro =>
+      'নগরসেবা ব্যবহার করার পর উত্তর দিন। কোনো উত্তর ঠিক বা ভুল নয়।';
+
+  @override
+  String susParticipant(String id) {
+    return 'অংশগ্রহণকারী $id';
+  }
+
+  @override
+  String get susQ1 => 'আমার মনে হয় আমি এই অ্যাপটি প্রায়ই ব্যবহার করতে চাইব।';
+
+  @override
+  String get susQ2 => 'অ্যাপটি অকারণে জটিল মনে হয়েছে।';
+
+  @override
+  String get susQ3 => 'অ্যাপটি ব্যবহার করা সহজ মনে হয়েছে।';
+
+  @override
+  String get susQ4 =>
+      'এই অ্যাপ ব্যবহার করতে আমার কোনো প্রযুক্তি-জানা মানুষের সাহায্য লাগবে বলে মনে হয়।';
+
+  @override
+  String get susQ5 =>
+      'অ্যাপের বিভিন্ন সুবিধা ভালোভাবে একসাথে কাজ করে বলে মনে হয়েছে।';
+
+  @override
+  String get susQ6 => 'অ্যাপটিতে অনেক অসামঞ্জস্য আছে বলে মনে হয়েছে।';
+
+  @override
+  String get susQ7 =>
+      'আমার ধারণা বেশির ভাগ মানুষ খুব দ্রুত এই অ্যাপ ব্যবহার করা শিখে যাবে।';
+
+  @override
+  String get susQ8 => 'অ্যাপটি ব্যবহার করা খুব ঝামেলার মনে হয়েছে।';
+
+  @override
+  String get susQ9 => 'অ্যাপটি ব্যবহার করার সময় আমি খুব আত্মবিশ্বাসী ছিলাম।';
+
+  @override
+  String get susQ10 =>
+      'এই অ্যাপ ব্যবহার শুরু করার আগে আমাকে অনেক কিছু শিখতে হয়েছে।';
+
+  @override
+  String get susScale1 => 'একদম একমত নই';
+
+  @override
+  String get susScale2 => 'একমত নই';
+
+  @override
+  String get susScale3 => 'নিরপেক্ষ';
+
+  @override
+  String get susScale4 => 'একমত';
+
+  @override
+  String get susScale5 => 'পুরোপুরি একমত';
+
+  @override
+  String get susSubmit => 'উত্তর জমা দিন';
+
+  @override
+  String susAnswerAll(String n) {
+    return 'সব ১০টি প্রশ্নের উত্তর দিন (আর $nটি বাকি)।';
+  }
+
+  @override
+  String susThanks(String score, String adjective) {
+    return 'ধন্যবাদ! স্কোর: $score ($adjective)';
+  }
+
+  @override
+  String get susNext => 'পরের অংশগ্রহণকারী';
+
+  @override
+  String susResults(String n, String mean, String sd) {
+    return '$nটি উত্তর · গড় SUS $mean (SD $sd)';
+  }
+
+  @override
+  String get susStart => 'জরিপ শুরু করুন';
+
+  @override
+  String susQuestionOf(String n) {
+    return '১০টির মধ্যে $n নম্বর প্রশ্ন';
+  }
+
+  @override
+  String get appearance => 'চেহারা';
+
+  @override
+  String get themeSystem => 'ফোনের মতো';
+
+  @override
+  String get themeLight => 'হালকা';
+
+  @override
+  String get themeDark => 'গাঢ়';
+
+  @override
+  String get themeNote =>
+      '“ফোনের মতো” বাছলে ফোনের হালকা/গাঢ় মোড অনুযায়ী বদলায়। ক্যামেরার স্ক্রিন সবসময় গাঢ় থাকে।';
+
+  @override
+  String get banglaDigits => 'বাংলা অঙ্ক (১২৩)';
+
+  @override
+  String get banglaDigitsSub =>
+      'ভাষা বাংলা হলে সংখ্যা, তারিখ ও সময় বাংলা অঙ্কে দেখান';
+
+  @override
+  String get switchLanguage => 'ভাষা বদলান';
+
+  @override
+  String get stNoFrame => 'এখনও কোনো ফ্রেম বিশ্লেষণ হয়নি';
+
+  @override
+  String stSaveFailed(String error) {
+    return 'সংরক্ষণ ব্যর্থ: $error';
+  }
+
+  @override
+  String get stRunning => 'গর্তের ছবিতে সেলফ-টেস্ট চলছে…';
+
+  @override
+  String get stTitle => 'মডেলের সেলফ-টেস্ট';
+
+  @override
+  String get stShareInput => 'ইনপুট PNG শেয়ার করুন';
+
+  @override
+  String get close => 'বন্ধ করুন';
+
+  @override
+  String stFailed(String error) {
+    return 'সেলফ-টেস্ট ব্যর্থ: $error';
+  }
+
+  @override
+  String get chooseLanguageTitle => 'ভাষা বেছে নিন\nChoose your language';
+
+  @override
+  String get chooseLanguageSub =>
+      'আপনি পরে সেটিংসে বদলাতে পারবেন।\nYou can change it later in Settings.';
+
+  @override
+  String get changeLanguageLink => 'ভাষা বদলান / Change language';
+
+  @override
+  String get loadingProfile => 'আপনার প্রোফাইল লোড হচ্ছে…';
+
+  @override
+  String get viewInstructionsAgain => 'নির্দেশনা আবার দেখুন';
+
+  @override
+  String get done => 'শেষ';
+
+  @override
+  String get offPage1Title => 'আপনার শহরের অভিযোগ';
+
+  @override
+  String get offPage1Body =>
+      'আপনার সিটি কর্পোরেশনের নাগরিক রিপোর্টগুলো “অভিযোগ” ট্যাবে আসে, অগ্রাধিকার অনুযায়ী সাজানো: গুরুত্ব, কতজন নিশ্চিত করেছেন, আর কতদিন ধরে খোলা।\n\n“সারসংক্ষেপ”-এ জরুরি রিপোর্ট ও আপনার জবাবদিহির হিসাব দেখা যায়।';
+
+  @override
+  String get offPage2Title => 'যাচাই করে গ্রহণ';
+
+  @override
+  String get offPage2Body =>
+      'রিপোর্ট খুলে ছবি (মুখ আগেই ঝাপসা), AI-র প্রস্তাব ও নিশ্চয়তা, GPS অবস্থান ও নাগরিকের অভিযোগ দেখুন।\n\nAI ধরন বা গুরুত্ব ভুল বললে সংশোধন করুন — আপনার সংশোধন রেকর্ড হয়। গ্রহণ করতে “চলমান” বেছে সম্ভাব্য শেষের তারিখ দিন।';
+
+  @override
+  String get offPage3Title => 'প্রমাণসহ মেরামত';
+
+  @override
+  String offPage3Body(String m) {
+    return 'কাজ শেষ হলে “মেরামত হয়েছে” বেছে ঘটনাস্থলে ছবি তুলুন — রিপোর্টের $m মিটারের মধ্যে। গ্যালারির ছবি নেওয়া হয় না।\n\nএরপর নাগরিককে জিজ্ঞেস করা হয় সত্যিই ঠিক হয়েছে কি না। না হলে আবার খোলে এবং আপনার স্কোরকার্ডে গোনা হয়।';
+  }
+
+  @override
+  String get offPage4Title => 'আসল হ্যাজার্ড নয়?';
+
+  @override
+  String get offPage4Body =>
+      'রিপোর্ট ভুল হলে ধরন সংশোধন করুন, অথবা নোটসহ “অপেক্ষমাণ”-এ ফেরত পাঠান — আলাদা “প্রত্যাখ্যাত” অবস্থা নেই। আগে ব্যবহার করা ছবির রিপোর্টে ⚠️ চিহ্ন থাকে।\n\nছবি ও অবস্থান শুধু মেরামতের কাজের জন্য। মুখ নিজে থেকে ঝাপসা হয়; নম্বর প্লেটের জন্য “একটি জায়গা ঝাপসা করুন” ব্যবহার করুন।';
+
+  @override
+  String get offConsent => 'আমি বুঝেছি';
+
+  @override
+  String get rideLocServiceOff =>
+      'লোকেশন সার্ভিস বন্ধ। সেটিংস › Privacy & Security › Location Services থেকে চালু করুন।';
+
+  @override
+  String get rideLocDenied =>
+      'যাত্রা মোডে নগরসেবার আপনার অবস্থান লাগবে। “অবস্থান চালু করুন” চাপুন।';
+
+  @override
+  String get rideLocDeniedForever =>
+      'নগরসেবার জন্য লোকেশন অনুমতি নেই। সেটিংস › NogorSheba › Location খুলে “While Using the App” বাছুন।';
+
+  @override
+  String get openSettings => 'সেটিংস খুলুন';
+
+  @override
+  String get allowLocation => 'অবস্থান চালু করুন';
+
+  @override
+  String get rideCheckingLocation => 'লোকেশনের অনুমতি দেখা হচ্ছে…';
+
+  @override
+  String get rideNoFixYet =>
+      'এখনও GPS পাওয়া যায়নি — খোলা জায়গায় বা জানালার কাছে যান। যাত্রা মোড চেষ্টা চালিয়ে যাচ্ছে।';
+
+  @override
+  String rideGpsWeak(String m) {
+    return 'GPS দুর্বল (±$m মিটার) — সতর্কতা দেরিতে আসতে পারে।';
+  }
+
+  @override
+  String get rideActive => 'যাত্রা মোড চালু';
+
+  @override
+  String get rideNoCached =>
+      'এখনও কোনো গৃহীত হ্যাজার্ড এই ফোনে নেই — নতুনগুলো sync হলে যাত্রা মোড সতর্ক করবে।';
+
+  @override
+  String rideNearbyCount(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'কাছে $nটি হ্যাজার্ড',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rideOpenFailed(String error) {
+    return 'যাত্রা মোড চালু করা যায়নি: $error';
+  }
+}

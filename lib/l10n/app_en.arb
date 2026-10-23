@@ -1,0 +1,1977 @@
+{
+  "@@locale": "en",
+  "appTitle": "NogorSheba",
+  "typeSeverePothole": "Severe Pothole",
+  "typeOpenManhole": "Open Manhole",
+  "typeWaterlogging": "Waterlogging",
+  "typeRoadCrack": "Road Crack",
+  "typeUnknown": "Unknown (manual review)",
+  "statusPendingOfficer": "Pending / Under Review",
+  "statusInProgressOfficer": "Work Order Assigned / Repair In Progress",
+  "statusRepairedOfficer": "Repaired / Resolved",
+  "statusPendingShort": "Pending",
+  "statusInProgressShort": "In Progress",
+  "statusRepairedShort": "Repaired",
+  "statusPendingCitizen": "Waiting for review",
+  "statusInProgressCitizen": "Repair In Progress",
+  "statusRepairedCitizen": "Resolved",
+  "sevUnrated": "Unrated",
+  "sevVeryLow": "Very low",
+  "sevLow": "Low",
+  "sevMedium": "Medium",
+  "sevHigh": "High",
+  "sevCritical": "Critical",
+  "sevNotRated": "Not rated — an officer will set it",
+  "sevBase": "{type} (base {base})",
+  "@sevBase": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "sevCovers": "covers {pct}% of the photo (+{pts})",
+  "@sevCovers": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "pts": {
+        "type": "String"
+      }
+    }
+  },
+  "sevClose": "close to the camera (+{pts})",
+  "@sevClose": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      }
+    }
+  },
+  "sevFar": "far from the camera (+0)",
+  "authorityDncc": "Dhaka North City Corporation (DNCC)",
+  "authorityDscc": "Dhaka South City Corporation (DSCC)",
+  "authorityCcc": "Chittagong City Corporation (CCC)",
+  "authorityRhd": "Roads and Highways Department (RHD)",
+  "integrityTakeOnSite": "Take the photo with the camera on site.",
+  "integrityPhotoOld": "The photo is {age} min old — reports need a photo taken in the last {max} min. Retake it on site.",
+  "@integrityPhotoOld": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "integrityPhotoFuture": "The photo time is in the future — check the phone's clock.",
+  "gpsUnknown": "GPS accuracy unknown — wait for a GPS fix.",
+  "gpsTooWeak": "GPS is ±{acc} m — need ≤ {max} m.",
+  "@gpsTooWeak": {
+    "placeholders": {
+      "acc": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "duplicatePhoto": "This photo was already used for report {id}. Take a new photo of the hazard.",
+  "@duplicatePhoto": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyLimit": "Daily limit reached: {max} reports per 24 hours. Try again later.",
+  "@dailyLimit": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "seeLoginFirst": "Log in first.",
+  "seeOnlyOpen": "Only open reports can be confirmed.",
+  "seeOwnReport": "You reported this hazard yourself.",
+  "seeAlreadyConfirmed": "You already confirmed this.",
+  "waitingForGps": "Waiting for GPS…",
+  "seeTooFar": "You are {d} m away — go within {max} m to confirm.",
+  "@seeTooFar": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "evSubmitted": "Reported",
+  "evAccepted": "Accepted by the city",
+  "evSentBack": "Sent back to review",
+  "evRepaired": "Marked repaired",
+  "evReopened": "Reporter says not fixed — reopened",
+  "evFixConfirmed": "Reporter confirmed the fix",
+  "proofTakePhoto": "Take an after-repair photo on site.",
+  "proofNoGps": "No GPS for the photo — wait for GPS and retake.",
+  "proofTooFar": "You are {d} m from the reported spot — the proof photo must be taken within {max} m.",
+  "@proofTooFar": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "weakCracks": "Road cracks are often missed — thin cracks are hard to see at 416 px.",
+  "weakCurtains": "Curtains, dark cloth or shiny floors can look like water.",
+  "weakNight": "Night, rain on the lens and motion blur lower accuracy.",
+  "weakTypes": "Only 4 hazard types are known; anything else is “no hazard”.",
+  "weakTestSet": "Our own small test set (39 photos, alert threshold 60%): 5 of 11 hazards found with the right type, 1 wrong type, 1 false alarm on 28 hazard-free photos.",
+  "syncTimeout": "Server didn't respond — will retry",
+  "syncDenied": "Server rejected the change (permission denied)",
+  "syncNoConnection": "No connection to the server — will retry",
+  "syncNotMine": "Report belongs to another account",
+  "syncVerdictRefused": "Server refused your answer for {id} (the {days}-day window ended or it was already answered).",
+  "@syncVerdictRefused": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "syncWitnessRefused": "Server refused your “I see it too” for {id} (already confirmed, too far away, or the report is closed).",
+  "@syncWitnessRefused": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDailyLimit": "Server refused the report: daily limit of {max} reports per 24 h reached, or a required field is missing.",
+  "@syncDailyLimit": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "authInvalidAuthority": "Officer record has an invalid authority “{value}”. Ask your administrator to fix it.",
+  "@authInvalidAuthority": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "authOfficerDefaultName": "{authority} Officer",
+  "@authOfficerDefaultName": {
+    "placeholders": {
+      "authority": {
+        "type": "String"
+      }
+    }
+  },
+  "authInvalidCredentials": "Invalid email or password. New here? Sign up first.",
+  "authEmailInUse": "An account already exists. Please log in.",
+  "authWeakPassword": "Password is too weak — use at least 6 characters.",
+  "authDisabled": "This account has been disabled.",
+  "authTooMany": "Too many attempts. Try again in a few minutes.",
+  "authNoInternet": "No internet connection. Logging in the first time needs internet.",
+  "authFailedCode": "Sign-in failed ({code}).",
+  "@authFailedCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "authVerifyFailed": "Couldn't verify the account ({code}).",
+  "@authVerifyFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "authUnavailable": "Online services are unavailable. Check your connection and restart the app.",
+  "vEnterEmail": "Enter your email",
+  "vValidEmail": "Enter a valid email",
+  "vOfficialEmail": "Enter your official email",
+  "vGovEmail": "Use your official .gov.bd email",
+  "vPasswordShort": "Password must be at least 6 characters",
+  "authUseOfficerTab": "This is an official account — use the Municipality Officer tab.",
+  "defaultCitizenName": "Citizen",
+  "authNotOfficer": "This account is not registered as a municipality officer.",
+  "authNotAuthorised": "This account is not authorised for {authority}.",
+  "@authNotAuthorised": {
+    "placeholders": {
+      "authority": {
+        "type": "String"
+      }
+    }
+  },
+  "modelCantRun": "Model couldn't run on this device.",
+  "modelLoadError": "Model load error: {error}",
+  "@modelLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "obSkipLanguage": "Language",
+  "obPage1Title": "Report road hazards",
+  "obPage1Body": "Photograph potholes, open manholes, waterlogging and cracks. The report goes straight to your city corporation, and you can follow the repair until it is fixed.",
+  "obPage2Title": "How reporting works",
+  "obPage2Body": "1. Take a photo on site — camera only.\n2. The AI on your phone suggests the type and severity.\n3. Your GPS fills in the address and the right city corporation.\n4. An officer reviews it; accepted hazards appear on the map.\n5. When it is repaired, you confirm whether it is really fixed.",
+  "obPage3Title": "The dashcam only warns",
+  "obPage3Body": "While you drive, the dashcam and Ride mode warn you about hazards ahead. They never send a report on their own — you decide, by tapping “Report this” once you have stopped safely.",
+  "obPage4Title": "Your privacy",
+  "obPage4Body": "When you report, we collect the photo, its GPS location, your complaint text and your account email.\n\nCity corporation officers see your reports so they can fix them. Accepted hazards appear on the public map without your name.\n\nThe AI runs on your phone; photos are not used to train it unless you agree. You can delete your reports and your account at any time.",
+  "obConsent": "I understand and agree",
+  "obNext": "Next",
+  "obBack": "Back",
+  "obStart": "Get started",
+  "obConsentNeeded": "Please tick “I understand and agree” to continue.",
+  "obPageOf": "Page {n} of {total}",
+  "@obPageOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "langSystem": "Phone language",
+  "langBangla": "বাংলা",
+  "langEnglish": "English",
+  "settingsLanguageNote": "Voice warnings use the same language (English if no Bangla voice is installed).",
+  "settingsNotifications": "Notifications",
+  "notifyMine": "My reports",
+  "notifyMineSub": "When one of my reports is accepted, repaired or reopened",
+  "notifyNearby": "Reports near me",
+  "notifyNearbySub": "When a hazard near me is confirmed by others or repaired",
+  "notifyNote": "Notifications appear when the app syncs (while it is open or next time you open it). No server is used.",
+  "settingsAbout": "About",
+  "aboutAiTitle": "About the AI",
+  "replayIntro": "Show the introduction again",
+  "credits": "About & credits",
+  "notifChannel": "Report updates",
+  "notifChannelDesc": "Status changes of your reports and hazards near you",
+  "notifAcceptedTitle": "Your report was accepted",
+  "notifAcceptedBody": "{type} at {place} — {authority} will repair it.",
+  "@notifAcceptedBody": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "authority": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRepairedTitle": "Marked repaired — is it really fixed?",
+  "notifRepairedBody": "{type} at {place}. Tap to answer within {days} days.",
+  "@notifRepairedBody": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSentBackTitle": "Your report was sent back for review",
+  "notifReportBody": "{type} at {place}",
+  "@notifReportBody": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNearbyRepairedTitle": "A hazard near you was repaired",
+  "notifNearbyConfirmedTitle": "A hazard near you was confirmed",
+  "notifNearbyConfirmedBody": "{type} at {place} — now confirmed by {n} people.",
+  "@notifNearbyConfirmedBody": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "syncUnavailable": "Sync unavailable — reports are saved on this phone",
+  "syncCounts": "{pending} pending · {synced} synced",
+  "@syncCounts": {
+    "placeholders": {
+      "pending": {
+        "type": "String"
+      },
+      "synced": {
+        "type": "String"
+      }
+    }
+  },
+  "syncFailedCount": "{n} failed",
+  "@syncFailedCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "syncOnline": "Online",
+  "syncOffline": "Offline",
+  "syncLastSync": "Last sync {time}",
+  "@syncLastSync": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncNever": "never",
+  "syncComplete": "Sync complete",
+  "syncFailedRetry": "Sync failed — will retry",
+  "syncNow": "Sync now",
+  "syncNowPending": "Sync now ({n} pending)",
+  "@syncNowPending": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "syncOfflinePending": "Offline — {n} pending",
+  "@syncOfflinePending": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "syncStatusSynced": "Synced",
+  "syncStatusWaiting": "Waiting to sync",
+  "bannerOffline": "{count, plural, =0{Offline — everything is saved on this phone} =1{Offline — 1 report waiting to send} other{Offline — {n} reports waiting to send}}",
+  "@bannerOffline": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "bannerSending": "Sending {n} reports…",
+  "@bannerSending": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "bannerWaiting": "{count, plural, =1{1 report waiting to send} other{{n} reports waiting to send}}",
+  "@bannerWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "navHome": "Home",
+  "navDashcam": "Dashcam",
+  "navMap": "Map",
+  "navReport": "Report",
+  "navMyReports": "My Reports",
+  "logOut": "Log out",
+  "homeGreeting": "Hi, {name} 👋",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAiTitle": "On-device AI",
+  "homeAiReady": "Ready — hazard detection works offline.",
+  "homeAiLoading": "Loading the model…",
+  "homeAiFailed": "The model didn't load — see About the AI.",
+  "homeDashcam": "Start live dashcam",
+  "homeReport": "Take photo & report to the city",
+  "homeRecent": "Recent detections ({n})",
+  "@homeRecent": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNearby": "Reports near me",
+  "homeScorecard": "City scorecard",
+  "homeStatsTitle": "Your activity",
+  "homeStatMyReports": "Reports you made",
+  "homeStatFixed": "Of them repaired",
+  "homeStatInference": "AI speed on this phone",
+  "msValue": "{ms} ms",
+  "@msValue": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "rideTitle": "Ride mode",
+  "rideToggleSub": "Voice warnings for hazards ahead — no camera needed, works offline.",
+  "authTagline": "Safer roads, together.",
+  "authTabCitizen": "Citizen / General User",
+  "authTabOfficer": "Municipality Officer",
+  "authCreateCitizen": "Create Citizen Account",
+  "authCitizenLogin": "Citizen Login",
+  "fieldFullName": "Full Name",
+  "fieldEmail": "Email",
+  "fieldPassword": "Password",
+  "signUp": "SIGN UP",
+  "logIn": "LOG IN",
+  "authHaveAccount": "Already have an account? Log in",
+  "authNewUser": "New user? Create an account",
+  "authSignupNeedsNet": "Signing up needs internet. After that, detection and reporting work offline.",
+  "authLoginNeedsNet": "Logging in needs internet the first time on this phone.",
+  "authOfficerLoginTitle": "Municipality Authority Login",
+  "fieldAuthority": "Municipality Authority",
+  "vSelectAuthority": "Select your authority",
+  "fieldOfficialEmail": "Official Email",
+  "officerLoginButton": "LOG IN TO OFFICER DASHBOARD",
+  "officerAccountsNote": "Officer accounts are created by your city corporation's administrator. Contact them if you can't log in.",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "myReportsTitle": "My Submitted Reports",
+  "myReportsSummary": "{count, plural, =1{1 report} other{{n} reports}} · {resolved} resolved",
+  "@myReportsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "resolved": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "myReportsEmpty": "You haven't reported any hazards yet.",
+  "justSubmitted": "✓ Just submitted",
+  "reopenedYouSaid": "Reopened ×{n} — you said it wasn't fixed",
+  "@reopenedYouSaid": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedCompletion": "Estimated completion: {date}",
+  "@estimatedCompletion": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "resolvedOnThanks": "Resolved on {date}. Thank you for reporting!",
+  "@resolvedOnThanks": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gettingGps": "Getting your GPS…",
+  "waitingForGpsAcc": "Waiting for GPS (±{acc} m)…",
+  "@waitingForGpsAcc": {
+    "placeholders": {
+      "acc": {
+        "type": "String"
+      }
+    }
+  },
+  "locationUnavailable": "Couldn't get your location — turn on Location.",
+  "seeSent": "Thanks — your confirmation was sent.",
+  "seeSaved": "Thanks — saved, it will be sent when you're online.",
+  "reportDetailsTitle": "Report details",
+  "reportNotFound": "Report not found",
+  "correctedByOfficer": "Type/severity corrected by an officer",
+  "reportedAt": "Reported {date}",
+  "@reportedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "severityLine": "Severity {sev}/5 · {level}",
+  "@severityLine": {
+    "placeholders": {
+      "sev": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "noOneConfirmed": "No one else has confirmed yet",
+  "seenByOthers": "{count, plural, =1{Seen by 1 other person} other{Seen by {n} other people}}",
+  "@seenByOthers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "youConfirmed": "You confirmed this",
+  "seeItTooButton": "I see it too",
+  "thankYou": "Thank you!",
+  "seeHint": "Stand within {m} m of the hazard. Your GPS is recorded.",
+  "@seeHint": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "refreshLocation": "Refresh location",
+  "nearbyNoLocation": "Couldn't get your location. Turn on Location and tap ⌖.",
+  "nearbyEmpty": "No open reports within {m} m.",
+  "@nearbyEmpty": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "metersAway": "{m} m away",
+  "@metersAway": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "youCanConfirm": "You can confirm this",
+  "scorecardIntro": "How each city corporation handles citizen reports, based on the reports synced to this phone.",
+  "mAvgDays": "Avg days to repair",
+  "mReopened": "Reopened",
+  "mFixesHeld": "Fixes that held",
+  "mOpenRepaired": "Open / Repaired",
+  "oldestOpen": "Oldest open complaints",
+  "noneParty": "None 🎉",
+  "daysShort": "{n} d",
+  "@daysShort": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "accountabilityTitle": "Accountability",
+  "allCities": "All cities",
+  "fixedInDays": "{count, plural, =1{Fixed in 1 day} other{Fixed in {n} days}}",
+  "@fixedInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "openForDays": "{count, plural, =1{Open for 1 day} other{Open for {n} days}}",
+  "@openForDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "reopenedTimes": "🔁 Reopened ×{n}",
+  "@reopenedTimes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "autoConfirmed": "No objection within {days} days — counted as fixed.",
+  "@autoConfirmed": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "beforeLabel": "Before",
+  "afterLabel": "After",
+  "reopenedSnack": "Reopened — the city will see it is not fixed.",
+  "fixQuestion": "Is it really fixed?",
+  "fixQuestionBody": "{count, plural, =1{The city marked this repaired. If you don't answer within 1 day, it counts as fixed.} other{The city marked this repaired. If you don't answer within {n} days, it counts as fixed.}}",
+  "@fixQuestionBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "thanksConfirming": "Thanks for confirming!",
+  "yes": "Yes",
+  "no": "No",
+  "cameraError": "Camera error: {error}",
+  "@cameraError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "notFixedTitle": "Not fixed?",
+  "notFixedHint": "What is still wrong? (optional)",
+  "addPhotoOptional": "Add a photo (optional)",
+  "retakePhoto": "Retake photo",
+  "cancel": "Cancel",
+  "reopen": "Reopen",
+  "unknownModel": "unknown model",
+  "aiNoHazard": "AI: no hazard found",
+  "aiConfidence": "AI confidence {pct}%",
+  "@aiConfidence": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "modelLabel": "model {v}",
+  "@modelLabel": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "aiVerified": "AI Verified {pct}%",
+  "@aiVerified": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "manualReview": "Manual review",
+  "severityOutOf": "{n}/5",
+  "@severityOutOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "creditBoundaryTitle": "City corporation boundaries",
+  "creditBoundaryText": "Bangladesh – Subnational Administrative Boundaries (COD-AB v03, valid 2023-05-21) by OCHA and the Bangladesh Bureau of Statistics (BBS), via the Humanitarian Data Exchange. Licence: CC BY-IGO 3.0. Simplified (~20 m) for offline use in the app.",
+  "creditMapTitle": "Map data and tiles",
+  "creditMapText": "© OpenStreetMap contributors. Map data available under the Open Database Licence (ODbL).",
+  "creditModelTitle": "Hazard detection model",
+  "creditModelText": "Trained with Ultralytics YOLOv8 ({version}). Ultralytics is licensed under AGPL-3.0.",
+  "@creditModelText": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "creditPhotoTitle": "Self-test photo",
+  "creditPhotoText": "“Potholes in Bengaluru road” by Mallikarjunasj, Wikimedia Commons, CC0 1.0.",
+  "modelNotLoaded": "model not loaded",
+  "aiOfficerChecksTitle": "An officer always checks",
+  "aiOfficerChecksBody": "The AI only suggests the hazard type and severity. Every report is reviewed by a city officer, who can correct it, before it appears on the public map.",
+  "aiModelTitle": "The model",
+  "aiRowType": "Type",
+  "aiTypeValue": "YOLOv8n object detector",
+  "aiRowPrecision": "Precision",
+  "aiInt8": "int8 (quantized)",
+  "aiRowInput": "Input size",
+  "aiInputValue": "{n} × {n} px",
+  "@aiInputValue": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "aiRowVersion": "Version",
+  "aiRowClasses": "Classes",
+  "aiRowRunsOn": "Runs on",
+  "aiRunsOnValue": "This phone only ({delegate}) — no photo is sent anywhere for AI",
+  "@aiRunsOnValue": {
+    "placeholders": {
+      "delegate": {
+        "type": "String"
+      }
+    }
+  },
+  "aiRowVerified": "Shown as “AI Verified”",
+  "aiVerifiedValue": "≥ {pct}% confidence",
+  "@aiVerifiedValue": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "aiRowDashcam": "Dashcam alert",
+  "aiDashcamValue": "≥ {pct}% in {hits} of {frames} frames",
+  "@aiDashcamValue": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "hits": {
+        "type": "String"
+      },
+      "frames": {
+        "type": "String"
+      }
+    }
+  },
+  "aiWeaknessesTitle": "Known weaknesses",
+  "aiSpeedTitle": "Speed on this phone",
+  "aiNotMeasured": "Not measured yet in this session — tap Measure now, or use the dashcam.",
+  "aiAverage": "Average",
+  "aiP95": "95th percentile",
+  "aiFastSlow": "Fastest / slowest",
+  "aiFps": "≈ frames per second",
+  "aiMeasuredOn": "Measured on",
+  "aiLastInferences": "last {n} inferences",
+  "@aiLastInferences": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "aiCouldntMeasure": "Couldn't measure: {error}",
+  "@aiCouldntMeasure": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "aiMeasuring": "Measuring…",
+  "aiMeasureNow": "Measure now ({n} runs)",
+  "@aiMeasureNow": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "aiAccuracyTitle": "Accuracy in training",
+  "aiTrainingMissing": "Training numbers not added yet. They will appear here after tools/metrics_to_json.py is run on the training metrics.",
+  "aiColClass": "Class",
+  "aiColPrecision": "Precision",
+  "aiColRecall": "Recall",
+  "aiAllClasses": "All classes",
+  "aiPrecisionExplain": "Precision: of the hazards the AI reports, how many are real. Recall: of the real hazards, how many it finds. Measured on the validation photos, not on Dhaka streets.",
+  "aiSource": "Source: {source}",
+  "@aiSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "locationOffNotAllowed": "Location is off or not allowed.",
+  "gpsError": "GPS error: {error}",
+  "@gpsError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "unmute": "Unmute",
+  "muteVoice": "Mute voice",
+  "endRide": "End ride",
+  "kmh": "km/h",
+  "gpsMoving": "GPS: moving (precise)",
+  "gpsStopped": "GPS: stopped (saving battery)",
+  "plusMinusMeters": "±{m} m",
+  "@plusMinusMeters": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "rideExplain": "Warns about accepted hazards ahead within {m} m at this speed — once per hazard per ride. Works offline.",
+  "@rideExplain": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "severityShort": "Severity {n}/5",
+  "@severityShort": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "hazardsAhead": "Hazards ahead",
+  "noHazardsAhead": "No accepted hazards within {m} m ahead.",
+  "@noHazardsAhead": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "metersShort": "{m} m",
+  "@metersShort": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "rideSavedCount": "{saved} accepted hazards saved on this phone · {warned} warned this ride",
+  "@rideSavedCount": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "warned": {
+        "type": "String"
+      }
+    }
+  },
+  "batteryUnavailable": "Battery level unavailable on this device.",
+  "batteryLine": "Battery {start}% → {now}% in {mins} min · {rate}",
+  "@batteryLine": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      },
+      "mins": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "batteryEstimating": "estimating (needs 5 min)…",
+  "batteryRate": "≈ {rate}%/hour",
+  "@batteryRate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "batteryNote": "Screen on + GPS; GPS slows down when you stop ({n} switches).",
+  "@batteryNote": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "recentNoPhoto": "This detection has no photo — use Report to take one.",
+  "recentClearTitle": "Clear all recent detections?",
+  "recentClearBody": "They are only reminders — no reports are deleted.",
+  "clearAll": "Clear all",
+  "recentTitle": "Recent detections",
+  "recentExplain": "Hazards the dashcam warned you about. These are NOT reports — nothing is sent until you tap “Report this” and submit. Items are deleted after {days} days.",
+  "@recentExplain": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "recentEmpty": "No recent detections",
+  "noGpsThen": "No GPS at the time",
+  "dismiss": "Dismiss",
+  "reportThis": "Report this",
+  "mapDefaultStart": "Dhaka, Bangladesh",
+  "mapDefaultDest": "Chittagong, Bangladesh",
+  "mapTitle": "Safe route planner",
+  "mapGpsPoint": "GPS ({lat}, {lng})",
+  "@mapGpsPoint": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "mapStartHint": "Start place (search)…",
+  "mapDestHint": "Destination (search)…",
+  "mapRouteSummary": "{km} km  •  {min} min",
+  "@mapRouteSummary": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "mapSafety": "🛡️ Safety: {pct}%",
+  "@mapSafety": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "mapCaution": "{count, plural, =1{Caution: 1 hazard on this route!} other{Caution: {n} hazards on this route!}}",
+  "@mapCaution": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mapSafe": "Safe route: no accepted road hazards reported ahead.",
+  "logOutQuestion": "Log out?",
+  "officerOverview": "Officer Overview",
+  "complaintFeed": "Complaint Feed",
+  "hazardHeatmap": "Hazard Heatmap",
+  "tabOverview": "Overview",
+  "tabComplaints": "Complaints",
+  "tabHeatmap": "Heatmap",
+  "welcomeName": "Welcome, {name}",
+  "@welcomeName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statTotal": "Total Reported",
+  "statPending": "Pending Inspections",
+  "statInProgress": "In-Progress Repairs",
+  "statResolved": "Resolved Hazards",
+  "activeByType": "Active Hazards by Type",
+  "urgentPending": "Urgent: High-Severity Pending",
+  "viewAll": "View all",
+  "noUrgent": "No urgent pending complaints. 🎉",
+  "sevFilterAll": "All Severity",
+  "sevFilterCritical": "Critical (5)",
+  "sevFilterHigh": "High (4+)",
+  "sevFilterModerate": "Moderate (3)",
+  "sevFilterLow": "Low (1-2)",
+  "searchComplaints": "Search by ID, street, ward or hazard type",
+  "sortPriority": "Sort: Priority",
+  "sortNewest": "Sort: Newest",
+  "allWards": "All Zones/Wards",
+  "allStatus": "All Status",
+  "clear": "Clear",
+  "showingCount": "Showing {shown} of {total} complaints",
+  "@showingCount": {
+    "placeholders": {
+      "shown": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "noFilterMatch": "No complaints match the filters.",
+  "peopleConfirmed": "👥 {n} confirmed",
+  "@peopleConfirmed": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "reusedPhoto": "⚠️ Reused photo",
+  "cameraOpenFailed": "Couldn't open the camera: {error}",
+  "@cameraOpenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "gpsAccProgress": "GPS ±{m} m…",
+  "@gpsAccProgress": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "setTypeSeverityFirst": "Set the hazard type and severity first.",
+  "setEstimatedDate": "Please set an estimated completion date.",
+  "stillGettingGps": "Still getting GPS for the photo…",
+  "resolvedSnack": "{id} resolved — removed from the driver hazard map; the reporter will be asked to confirm.",
+  "@resolvedSnack": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "updatedSnack": "{id} updated to “{status}”.",
+  "@updatedSnack": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectionTitle": "Complaint Inspection • {id}",
+  "@inspectionTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "rowLocation": "Location",
+  "rowGps": "GPS",
+  "rowReported": "Reported",
+  "rowJurisdiction": "Jurisdiction",
+  "rowComplaint": "Complaint",
+  "updateRepairStatus": "Update Repair Status",
+  "saveStatusUpdate": "SAVE STATUS UPDATE",
+  "aiManualReviewNote": "No AI detection — sent for manual review. Set the type and severity below.",
+  "aiSummaryLine": "AI: {type} {pct}% · severity {sev}/5",
+  "@aiSummaryLine": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      },
+      "sev": {
+        "type": "String"
+      }
+    }
+  },
+  "aiDetectionsCount": "{n} detections",
+  "@aiDetectionsCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "modelLine": "Model: {v}",
+  "@modelLine": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "photoTakenLine": "Photo taken {time} (submitted {min} min later)",
+  "@photoTakenLine": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "gpsAccLine": "GPS ±{m} m",
+  "@gpsAccLine": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "witnessesLine": "👥 {n} people confirmed on site",
+  "@witnessesLine": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mergedLine": "{n} duplicate report(s) merged",
+  "@mergedLine": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "samePhotoLine": "⚠️ Same photo as report {id} — possible fake",
+  "@samePhotoLine": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineCheckLine": "Duplicate-photo check was offline only",
+  "hazardType": "Hazard Type",
+  "selectType": "Select type",
+  "severityWord": "Severity",
+  "correctionNote": "Will be saved as an officer correction (AI result is kept).",
+  "correctedOn": "Corrected by an officer on {date}",
+  "@correctedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reopenedByReporter": "🔁 Reopened ×{n} by the reporter",
+  "@reopenedByReporter": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "lastAt": "last {date}",
+  "@lastAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedDate": "Estimated Completion Date",
+  "tapToSelect": "Tap to select",
+  "contractorNote": "Contractor / Work Order Note",
+  "contractorHint": "e.g. M/s Rahman Builders, WO-2291",
+  "repairedAtLine": "Repaired {date}",
+  "@repairedAtLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "proofGpsLine": "proof GPS ±{m} m",
+  "@proofGpsLine": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "retake": "Retake",
+  "proofRequired": "Required: after-repair photo taken on site (camera only, within {m} m of the report).",
+  "@proofRequired": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "takeProofPhoto": "Take proof photo",
+  "proofOk": "✓ Proof OK: {time} · GPS ±{acc} m, {dist} m from the report",
+  "@proofOk": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "acc": {
+        "type": "String"
+      },
+      "dist": {
+        "type": "String"
+      }
+    }
+  },
+  "proofExplain": "The repair time is the time of the proof photo. Saving as Repaired removes this hazard from drivers' map warnings; the reporter is asked to confirm the fix.",
+  "authAuto": "auto-detected from your location",
+  "authFromAddress": "from the address (outside the bundled boundaries)",
+  "authOutside": "outside the city corporations",
+  "photoMissing": "The captured photo is missing: {error}",
+  "@photoMissing": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "cantReadPhoto": "Couldn't read the photo: {error}",
+  "@cantReadPhoto": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "aiFailed": "AI analysis failed: {error}",
+  "@aiFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "aiFailedModel": "AI analysis failed: the model couldn't load ({error}).",
+  "@aiFailedModel": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "aiFailedDecode": "AI analysis failed: the photo couldn't be decoded.",
+  "photoTooDark": "The photo is too dark or blank.",
+  "locationOffSettings": "Location is off or not allowed. Turn on Location for NogorSheba in Settings to report.",
+  "noGpsFix": "Couldn't get a GPS fix — move outdoors and tap “Wait for better GPS”.",
+  "gpsOnly": "GPS is only ±{acc} m (need ≤ {max} m).",
+  "@gpsOnly": {
+    "placeholders": {
+      "acc": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "boundariesNotLoaded": "Boundaries not loaded — using approximate areas",
+  "authorityFailed": "Couldn't determine the city corporation ({error})",
+  "@authorityFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "addressFailed": "Couldn't get address, using coordinates",
+  "blockTakePhoto": "Take a photo of the hazard first.",
+  "blockCheckingPhoto": "Checking the photo…",
+  "blockAnalysing": "Wait — the photo is still being analysed.",
+  "blockNoAiResult": "No AI result — retake the photo, or tick “Send for manual review”.",
+  "blockNotAnalysed": "The photo wasn't analysed — retake it.",
+  "blockLocationNeeded": "Location is needed to report.",
+  "blockWaitingGpsNeed": "Waiting for GPS (±{acc} m, need ≤ {max} m)…",
+  "@blockWaitingGpsNeed": {
+    "placeholders": {
+      "acc": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "blockGpsWeak": "GPS is ±{acc} m — wait for better GPS (≤ {max} m).",
+  "@blockGpsWeak": {
+    "placeholders": {
+      "acc": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAuthority": "Still determining the authority from your location…",
+  "confirmReport": "Confirm your report",
+  "sumType": "Type",
+  "sumSeverity": "Severity",
+  "sumAddress": "Address",
+  "sumAuthority": "Authority",
+  "sumComplaint": "Complaint",
+  "noneDash": "— (none)",
+  "edit": "Edit",
+  "submit": "Submit",
+  "notLoggedIn": "You're not logged in — log in again to report.",
+  "ownDuplicate": "You already reported this hazard ({id}).",
+  "@ownDuplicate": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "saveFailedTitle": "Couldn't save the report",
+  "errorDetail": "Error: {error}",
+  "@errorDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "savedNoSync": "Saved on phone. (Online sync is not available.)",
+  "savedOffline": "Saved on phone — will upload when you're online.",
+  "uploadedTo": "Uploaded to {authority}.",
+  "@uploadedTo": {
+    "placeholders": {
+      "authority": {
+        "type": "String"
+      }
+    }
+  },
+  "uploadFailed": "Saved on phone, upload failed: {error} (it will retry automatically).",
+  "@uploadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "uploadFailedUnknown": "not signed in to the server, or timed out",
+  "mergedBody": "This hazard was already reported nearby ({id}). Your report was added as a confirmation — now confirmed by {n} reports.",
+  "@mergedBody": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "manualSentBody": "Sent to {authority} for manual review. An officer will set the hazard type and severity.",
+  "@manualSentBody": {
+    "placeholders": {
+      "authority": {
+        "type": "String"
+      }
+    }
+  },
+  "sentBody": "Sent to {authority}. Status: Waiting for review. It appears on the hazard map once an officer accepts it.",
+  "@sentBody": {
+    "placeholders": {
+      "authority": {
+        "type": "String"
+      }
+    }
+  },
+  "notPersisted": "⚠️ Couldn't confirm it was written to phone storage — keep the app open until it uploads.",
+  "reportSubmitted": "Report submitted",
+  "viewInMyReports": "View in My Reports",
+  "ok": "OK",
+  "unknownManual": "Unknown — manual review",
+  "lookingUpAddress": "{coords} (looking up address…)",
+  "@lookingUpAddress": {
+    "placeholders": {
+      "coords": {
+        "type": "String"
+      }
+    }
+  },
+  "reportTitle": "Report Road Hazard",
+  "reportIntro": "Take a clear photo of the hazard on site — camera only, not from the gallery. The AI decides the type and severity; your location is added automatically.",
+  "takePhoto": "Take photo",
+  "photoValidFor": "📷 {time} · valid for {min} min",
+  "@photoValidFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "analyzingPhoto": "Analyzing photo…",
+  "hazardCategoryAi": "Hazard Category (AI)",
+  "hazardsFoundMostSevere": "{n} hazards found — the most severe is used.",
+  "@hazardsFoundMostSevere": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "severityAi": "Severity (AI)",
+  "why": "Why: {text}",
+  "@why": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "aiFailedTitle": "AI analysis failed",
+  "noHazardDetected": "No hazard detected",
+  "retakeOrManual": "Retake the photo, or send it for manual review.",
+  "retakeCloser": "Retake the photo closer and in good light.",
+  "sendManualReview": "Send for manual review",
+  "manualReviewSub": "An officer will check the photo and set the type and severity.",
+  "locationWord": "Location",
+  "whereSeen": "Where the hazard was seen",
+  "yourLocationAcc": "Your location · ±{acc} m",
+  "@yourLocationAcc": {
+    "placeholders": {
+      "acc": {
+        "type": "String"
+      }
+    }
+  },
+  "useCurrentLocation": "GPS was weak then — use my current location",
+  "waitBetterGps": "Wait for better GPS (need ≤ {max} m)",
+  "@waitBetterGps": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "authorityWord": "Authority",
+  "detectedFromLocation": "Detected from your location…",
+  "complaintLabel": "Complaint (optional, but it helps the officer)",
+  "complaintHint": "Describe the problem — how long, who is affected…",
+  "submitting": "Submitting…",
+  "reviewAndSubmit": "REVIEW & SUBMIT",
+  "savedToRecent": "{type} saved to Recent detections",
+  "@savedToRecent": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "stopVehicleFirst": "Stop the vehicle first — then report from Recent detections",
+  "couldntCapture": "Couldn't capture a photo",
+  "reportSubmittedTick": "✓ Report submitted",
+  "voiceAlertsLang": "Voice alerts: {lang} (this session)",
+  "@voiceAlertsLang": {
+    "placeholders": {
+      "lang": {
+        "type": "String"
+      }
+    }
+  },
+  "banglaVoiceMissing": "Bangla voice isn't installed on this phone — using English. Install it in Settings › Text-to-speech.",
+  "modelFailedDetectionOff": "AI model failed to load — detection is off",
+  "retry": "Retry",
+  "modelFailedShort": "Model failed: {error}",
+  "@modelFailedShort": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "loadingModel": "Loading model…",
+  "startingDashcam": "Starting the dashcam…",
+  "sensitivity": "Sens {pct}%",
+  "@sensitivity": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "stopToReport": "Stop to report",
+  "warningAhead": "WARNING: {type} ahead!",
+  "@warningAhead": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "dashcamCardDetail": "Severity {sev}/5 • AI {pct}% • model {model} • Keep a safe distance",
+  "@dashcamCardDetail": {
+    "placeholders": {
+      "sev": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      },
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "savedReportWhenStop": "Saved to Recent detections — report it when you stop",
+  "frameTooDark": "Too dark / camera covered",
+  "frameUniform": "View too uniform / camera covered",
+  "blurTitle": "Blur faces & number plates",
+  "blurUndo": "Undo",
+  "blurHint": "Drag over a number plate or anything private to blur it, or tap to add a box. Faces found by the phone are blurred automatically.",
+  "blurFaceLocked": "Face — always blurred",
+  "blurRemove": "Remove this blur",
+  "blurCounts": "{faces} faces · {areas} areas blurred",
+  "@blurCounts": {
+    "placeholders": {
+      "faces": {
+        "type": "String"
+      },
+      "areas": {
+        "type": "String"
+      }
+    }
+  },
+  "blurDone": "Done",
+  "blurAreasButton": "Blur faces / number plates",
+  "facesBlurredNote": "{n} face(s) blurred automatically",
+  "@facesBlurredNote": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "noFacesFound": "No faces found — blur number plates yourself if visible",
+  "faceCheckFailed": "Couldn't check for faces — if people are visible, blur them yourself",
+  "privacyOnlyBlurredUploaded": "Only the blurred photo is uploaded. The original stays on this phone and is deleted after sending.",
+  "officerBlurButton": "Blur an area",
+  "officerBlurSaved": "Blurred photo saved — the old photo is deleted from the server after upload.",
+  "photoNotAvailable": "The photo isn't available on this phone yet.",
+  "privacyTitle": "Privacy",
+  "privCollectTitle": "What we collect",
+  "privCollectBody": "• A photo of the hazard — faces are blurred on your phone, and you can blur number plates.\n• The GPS location of the hazard, its accuracy and the time.\n• Your complaint text, if you write one.\n• The AI's result for the photo.\n• Your account email and name.\n• When you tap “I see it too”: your GPS position at that moment.",
+  "privWhyTitle": "Why",
+  "privWhyBody": "To send each complaint to the right city corporation, to let officers find and fix the hazard, to stop fake or duplicate reports, and to warn other road users about accepted hazards.",
+  "privWhoTitle": "Who can see it",
+  "privWhoBody": "• Officers of the responsible city corporation: the full report.\n• Other NogorSheba users: the hazard, its blurred photo, address and status — never your name or email.\n• Nobody else. Your data is not sold or shared with advertisers.\nData is stored in Google Firebase (Firestore).",
+  "privHowLongTitle": "How long it is kept",
+  "privHowLongBody": "• Original, unblurred photos: only on your phone, deleted as soon as the report is sent.\n• Dashcam “Recent detections”: on your phone only, deleted after {days} days.\n• Reports on the server: until you delete them or your account. Deleting your account removes your pending reports; reports the city already accepted stay as a public record of the hazard, with your name and complaint text removed.",
+  "@privHowLongBody": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "privAiTitle": "Improving the AI",
+  "privAiToggle": "Use my report photos to improve the AI",
+  "privAiToggleSub": "Off by default. Applies to reports you send from now on; only the blurred photos are used.",
+  "privDeleteTitle": "Delete my account and data",
+  "privDeleteBody": "Removes your account, your pending reports and their photos, your “I see it too” confirmations and everything stored on this phone. Accepted reports stay as public hazard records without your name or text. This cannot be undone.",
+  "privDeleteButton": "Delete my account and data",
+  "privDeleteConfirmTitle": "Delete everything?",
+  "privDeleteConfirmBody": "Enter your password to confirm. You need to be online.",
+  "privDeleteGo": "Delete permanently",
+  "privDeleting": "Deleting…",
+  "privDeleted": "Your account and data were deleted.",
+  "privDeleteFailed": "Couldn't delete: {error}",
+  "@privDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "privDeleteOffline": "You're offline — connect to the internet to delete your account.",
+  "privOfficerNote": "Officer accounts are managed by your city corporation's administrator.",
+  "aiConsentLine": "Reporter allowed this photo to be used to improve the AI",
+  "blurredLine": "{faces} face(s) and {areas} area(s) blurred",
+  "@blurredLine": {
+    "placeholders": {
+      "faces": {
+        "type": "String"
+      },
+      "areas": {
+        "type": "String"
+      }
+    }
+  },
+  "deletedUser": "Deleted user",
+  "appVersionRow": "Version",
+  "evalUnlockedSnack": "Evaluation tools unlocked",
+  "evalTapsLeft": "{n} more taps for evaluation tools",
+  "@evalTapsLeft": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "evalToolsTitle": "Evaluation tools",
+  "evalToolsSub": "For the project report: field test, benchmark, usability survey",
+  "evalToolsNote": "Everything here stays on this phone until you export it as CSV.",
+  "exportCsv": "Export CSV",
+  "nothingToExport": "Nothing recorded yet.",
+  "fieldTestTitle": "Field test",
+  "fieldTestSub": "Photograph real streets and mark what is really there",
+  "fieldTestIntro": "Take a photo, then tap what is really in it. The app records the AI's answer, its confidence and speed, GPS and lighting. Photos stay on this phone.",
+  "ftTakePhoto": "Take test photo",
+  "ftAiSays": "AI says: {answer}",
+  "@ftAiSays": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "ftNone": "No hazard",
+  "ftWhatIsThere": "What is really in the photo?",
+  "ftLighting": "Lighting",
+  "ftDay": "Day",
+  "ftNight": "Night",
+  "ftSaved": "Saved ({n} photos so far)",
+  "@ftSaved": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ftSummary": "{n} photos · {pct}% correct · avg {ms} ms",
+  "@ftSummary": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      },
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "ftCorrect": "correct",
+  "ftWrong": "wrong",
+  "ftDelete": "Delete this test photo",
+  "ftAnalyzing": "Running the AI…",
+  "benchTitle": "Performance benchmark",
+  "benchSub": "Model speed on 100 frames, battery use while driving",
+  "benchFramesTitle": "Speed: {n} frames",
+  "@benchFramesTitle": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "benchFramesBody": "Runs the model on the bundled pothole photo {n} times (after {w} warm-up runs) and measures each inference.",
+  "@benchFramesBody": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "w": {
+        "type": "String"
+      }
+    }
+  },
+  "benchRun": "Run",
+  "benchRunning": "Running… {done}/{total}",
+  "@benchRunning": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "benchResult": "avg {avg} ms · min {min} · max {max} · p95 {p95} · ≈{fps} FPS · {delegate}",
+  "@benchResult": {
+    "placeholders": {
+      "avg": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      },
+      "p95": {
+        "type": "String"
+      },
+      "fps": {
+        "type": "String"
+      },
+      "delegate": {
+        "type": "String"
+      }
+    }
+  },
+  "benchBatteryTitle": "Battery: {min}-minute dashcam session",
+  "@benchBatteryTitle": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "benchBatteryBody": "Opens the dashcam with detection running for {min} minutes and measures the battery drop. Unplug the charger first. iPhones report battery in 1% steps, so a short session is a rough estimate.",
+  "@benchBatteryBody": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "benchStart": "Start",
+  "benchBatteryResult": "Battery {start}% → {end}% in {min} min (≈{rate}%/hour) · avg {avg} ms · {fps} FPS",
+  "@benchBatteryResult": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "avg": {
+        "type": "String"
+      },
+      "fps": {
+        "type": "String"
+      }
+    }
+  },
+  "benchCharging": "Unplug the charger for a fair battery test.",
+  "benchHistory": "Previous runs",
+  "benchSessionBanner": "Battery test: {left} left",
+  "@benchSessionBanner": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "benchSessionStopped": "Battery test stopped early — saved {min} minutes.",
+  "@benchSessionStopped": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "susTitle": "Usability survey (SUS)",
+  "susSub": "10 questions · hand the phone to the participant",
+  "susIntro": "Please answer after using NogorSheba. There are no right or wrong answers.",
+  "susParticipant": "Participant {id}",
+  "@susParticipant": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "susQ1": "I think that I would like to use this app frequently.",
+  "susQ2": "I found the app unnecessarily complex.",
+  "susQ3": "I thought the app was easy to use.",
+  "susQ4": "I think that I would need the support of a technical person to be able to use this app.",
+  "susQ5": "I found the various functions in this app were well integrated.",
+  "susQ6": "I thought there was too much inconsistency in this app.",
+  "susQ7": "I would imagine that most people would learn to use this app very quickly.",
+  "susQ8": "I found the app very cumbersome to use.",
+  "susQ9": "I felt very confident using the app.",
+  "susQ10": "I needed to learn a lot of things before I could get going with this app.",
+  "susScale1": "Strongly disagree",
+  "susScale2": "Disagree",
+  "susScale3": "Neutral",
+  "susScale4": "Agree",
+  "susScale5": "Strongly agree",
+  "susSubmit": "Submit answers",
+  "susAnswerAll": "Please answer all 10 questions ({n} left).",
+  "@susAnswerAll": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "susThanks": "Thank you! Score: {score} ({adjective})",
+  "@susThanks": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "adjective": {
+        "type": "String"
+      }
+    }
+  },
+  "susNext": "Next participant",
+  "susResults": "{n} responses · mean SUS {mean} (SD {sd})",
+  "@susResults": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "mean": {
+        "type": "String"
+      },
+      "sd": {
+        "type": "String"
+      }
+    }
+  },
+  "susStart": "Start survey",
+  "susQuestionOf": "Question {n} of 10",
+  "@susQuestionOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "appearance": "Appearance",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeNote": "“System” follows your phone's light or dark mode. Camera screens always stay dark.",
+  "banglaDigits": "Bangla digits (১২৩)",
+  "banglaDigitsSub": "Show numbers, dates and times in Bangla digits when the language is Bangla",
+  "switchLanguage": "Switch language",
+  "stNoFrame": "No frame processed yet",
+  "stSaveFailed": "Save failed: {error}",
+  "@stSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "stRunning": "Running self-test on the pothole photo…",
+  "stTitle": "Model self-test",
+  "stShareInput": "Share input PNG",
+  "close": "Close",
+  "stFailed": "Self-test failed: {error}",
+  "@stFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseLanguageTitle": "ভাষা বেছে নিন\nChoose your language",
+  "chooseLanguageSub": "আপনি পরে সেটিংসে বদলাতে পারবেন।\nYou can change it later in Settings.",
+  "changeLanguageLink": "ভাষা বদলান / Change language",
+  "loadingProfile": "Loading your profile…",
+  "viewInstructionsAgain": "View instructions again",
+  "done": "Done",
+  "offPage1Title": "Your city's complaints",
+  "offPage1Body": "Citizens' reports for your city corporation arrive in the Complaints tab, sorted by priority: severity, how many people confirmed it, and how long it has been open.\n\nThe Overview shows urgent reports and your accountability numbers.",
+  "offPage2Title": "Review and accept",
+  "offPage2Body": "Open a report to see the photo (faces already blurred), the AI's suggestion and confidence, the GPS location and the citizen's complaint.\n\nIf the AI got the type or severity wrong, correct it — your correction is recorded. To accept, choose “In Progress” and set an expected completion date.",
+  "offPage3Title": "Repair with proof",
+  "offPage3Body": "When the work is done, choose “Repaired” and take a photo on site — within {m} m of the report. Gallery photos are not accepted.\n\nThe citizen is then asked whether it is really fixed. If not, it reopens and counts on your scorecard.",
+  "@offPage3Body": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "offPage4Title": "Not a real hazard?",
+  "offPage4Body": "If a report is wrong, correct its type, or send it back to “Pending” with a note — there is no separate “Rejected” status. Reports whose photo was used before are marked ⚠️.\n\nPhotos and locations are for repair work only. Faces are blurred automatically; use “Blur an area” for number plates.",
+  "offConsent": "I understand",
+  "rideLocServiceOff": "Location Services are off. Turn them on in Settings › Privacy & Security › Location Services.",
+  "rideLocDenied": "NogorSheba needs your location for Ride mode. Tap “Allow location”.",
+  "rideLocDeniedForever": "Location is not allowed for NogorSheba. Open Settings › NogorSheba › Location and choose “While Using the App”.",
+  "openSettings": "Open Settings",
+  "allowLocation": "Allow location",
+  "rideCheckingLocation": "Checking location permission…",
+  "rideNoFixYet": "No GPS fix yet — go outdoors or near a window. Ride mode keeps trying.",
+  "rideGpsWeak": "GPS is weak (±{m} m) — warnings may come late.",
+  "@rideGpsWeak": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "rideActive": "Ride mode is on",
+  "rideNoCached": "No accepted hazards in the cache yet — Ride mode will still warn when new ones sync.",
+  "rideNearbyCount": "{count, plural, =0{0 hazards nearby} =1{1 hazard nearby} other{{n} hazards nearby}}",
+  "@rideNearbyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rideOpenFailed": "Couldn't start Ride mode: {error}",
+  "@rideOpenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
+}

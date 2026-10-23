@@ -1,0 +1,4 @@
+Severe_Pothole
+Waterlogged_Road
+Road_Crack
+Open_Manhole

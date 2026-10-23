@@ -1,0 +1,10 @@
+{
+  "name": "nogorsheba-rules-test",
+  "private": true,
+  "type": "module",
+  "description": "Firestore security-rules tests (emulator). See README.md.",
+  "dependencies": {
+    "@firebase/rules-unit-testing": "4.0.1",
+    "firebase": "11.10.0"
+  }
+}

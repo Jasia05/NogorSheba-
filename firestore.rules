@@ -1,0 +1,278 @@
+rules_version = '2';
+
+// NogorSheba — Firestore security rules.
+// reports/{id}: শহরের সব হ্যাজার্ড রিপোর্ট। officers/{uid}: অ্যাডমিন Console থেকে তৈরি করে।
+// photos/{id}: ছবি (JPEG blob; Spark প্ল্যানে Storage নেই)। userStats/{uid}: দৈনিক সীমা।
+// reports/{id}/witnesses/{uid}: "আমিও দেখেছি" (প্রতি ব্যবহারকারী একবার)।
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function officerDoc() {
+      return /databases/$(database)/documents/officers/$(request.auth.uid);
+    }
+
+    function isOfficer() {
+      return signedIn() && exists(officerDoc());
+    }
+
+    function officerAuthority() {
+      return get(officerDoc()).data.authority;
+    }
+
+    function changed() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    function validSeverity(s) {
+      return s is int && s >= 1 && s <= 5;
+    }
+
+    function realType(t) {
+      return t in ['severePothole', 'openManhole', 'waterloggedRoad', 'roadCrack'];
+    }
+
+    function statsPath() {
+      return /databases/$(database)/documents/userStats/$(request.auth.uid);
+    }
+
+    // app_constants.dart-এর kMaxReportsPerDay-এর সমান রাখুন
+    function maxReportsPerDay() {
+      return 10;
+    }
+
+    // ইতিহাস শুধু বাড়ে: আগের সব ঘটনা থাকে, নতুন যোগ হয়
+    function historyGrows() {
+      return request.resource.data.history is list
+        && request.resource.data.history.hasAll(resource.data.get('history', []))
+        && request.resource.data.history.size() > resource.data.get('history', []).size();
+    }
+
+    // নতুন করে Repaired: ঘটনাস্থলের প্রমাণ (রিপোর্টের ~৫০ মিটারে, নির্ভুল GPS), সার্ভারের সময়,
+    // নাগরিকের আগের উত্তর মুছে নতুন উত্তরের অপেক্ষা
+    function validNewRepair() {
+      let d = request.resource.data;
+      return d.repairedServerAt == request.time
+        && d.repairPhotoAt is string
+        && d.repairAccuracy is number && d.repairAccuracy <= 50
+        && math.abs(d.repairLatitude - resource.data.latitude) < 0.0005
+        && math.abs(d.repairLongitude - resource.data.longitude) < 0.0005
+        && d.fixVerdict == null;
+    }
+
+    function witnessPath(reportId, uid) {
+      return /databases/$(database)/documents/reports/$(reportId)/witnesses/$(uid);
+    }
+
+    function reportData(reportId) {
+      return get(/databases/$(database)/documents/reports/$(reportId)).data;
+    }
+
+    // ── ব্যবহারকারীর প্রোফাইল: ভাষা ও নির্দেশনা শেষ কি না — শুধু নিজেরটি, নির্দিষ্ট ঘরগুলোই।
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['language', 'onboardingCompleted', 'consentAt', 'updatedAt'])
+        && request.resource.data.language in ['system', 'bangla', 'english']
+        && request.resource.data.onboardingCompleted is bool
+        && (request.resource.data.consentAt == null || request.resource.data.consentAt is string)
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    // ── দৈনিক সীমা: প্রতিটি নতুন রিপোর্ট একই লেখায় এই গণনা বাড়ায় (নিচে reports create দেখুন)।
+    // ২৪ ঘণ্টার window সার্ভারের সময়ে; window শেষ হলে আবার ১ থেকে।
+    match /userStats/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['windowStart', 'count', 'lastReportId'])
+        && request.resource.data.windowStart == request.time
+        && request.resource.data.count == 1
+        && request.resource.data.lastReportId is string;
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['windowStart', 'count', 'lastReportId'])
+        && request.resource.data.lastReportId is string
+        && request.resource.data.lastReportId != resource.data.lastReportId
+        && ((request.time > resource.data.windowStart + duration.value(24, 'h')
+              && request.resource.data.windowStart == request.time
+              && request.resource.data.count == 1)
+            || (request.time <= resource.data.windowStart + duration.value(24, 'h')
+              && request.resource.data.windowStart == resource.data.windowStart
+              && request.resource.data.count == resource.data.count + 1
+              && request.resource.data.count <= maxReportsPerDay()));
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    // ── ছবি: একবার লেখা যায়, বদলানো/মোছা যায় না। ≤ 900 KB (kPhotoBlobMaxBytes)।
+    match /photos/{photoId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['jpeg', 'uid', 'reportId', 'kind', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.jpeg is bytes
+        && request.resource.data.jpeg.size() <= 921600
+        && request.resource.data.reportId is string
+        && request.resource.data.kind in ['report', 'repair', 'reopen']
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      // নিজের ছবি (অ্যাকাউন্ট মোছা), অথবা ওই রিপোর্টের কর্তৃপক্ষের officer (আবার ঝাপসা করার পর পুরোনোটি)
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid
+        || (isOfficer() && reportData(resource.data.reportId).authority == officerAuthority()));
+    }
+
+    // ── Officers: নিজের ডক পড়তে পারে; লেখা শুধু Console/অ্যাডমিন থেকে ──
+    match /officers/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /reports/{reportId} {
+      allow read: if signedIn();
+
+      // "আমিও দেখেছি": প্রতি ব্যবহারকারী একবার (ডকুমেন্ট id = uid, বদলানো/মোছা যায় না),
+      // নিজের রিপোর্টে নয়, খোলা রিপোর্টে, রিপোর্টের ~১৫০ মিটারের মধ্যে, নির্ভুল GPS-এ;
+      // একই লেখায় রিপোর্টের witnessUids-এ নিজের uid যোগ হতে হবে।
+      match /witnesses/{uid} {
+        allow read: if signedIn();
+        allow create: if signedIn() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['uid', 'at', 'deviceAt', 'latitude', 'longitude', 'accuracy'])
+          && request.resource.data.uid == uid
+          && request.resource.data.at == request.time
+          && request.resource.data.latitude is number
+          && request.resource.data.longitude is number
+          && request.resource.data.accuracy is number
+          && request.resource.data.accuracy <= 50
+          && reportData(reportId).reporterUid != uid
+          && reportData(reportId).status in ['pending', 'inProgress']
+          && math.abs(request.resource.data.latitude - reportData(reportId).latitude) < 0.0015
+          && math.abs(request.resource.data.longitude - reportData(reportId).longitude) < 0.0015
+          && getAfter(/databases/$(database)/documents/reports/$(reportId)).data.witnessUids.hasAny([uid]);
+        allow update: if false;
+      // নিজের নিশ্চিতকরণ মুছে ফেলা (অ্যাকাউন্ট মোছা)
+      allow delete: if signedIn() && request.auth.uid == uid;
+      }
+
+      // নতুন রিপোর্ট: নিজের নামে, Pending অবস্থায়, বৈধ ফিল্ডসহ।
+      // ড্যাশক্যাম কখনো নিজে রিপোর্ট বানায় না (পুরোনো অ্যাপ ভার্সনও যেন না পারে)।
+      allow create: if signedIn()
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.get('source', 'citizen') != 'dashcam'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.authority in ['dncc', 'dscc', 'ccc', 'rhd']
+        // AI-র টাইপ ও severity, অথবা manual review: টাইপ 'unknown' ও severity 0 (unrated)
+        && ((realType(request.resource.data.type) && validSeverity(request.resource.data.severity))
+            || (request.resource.data.type == 'unknown' && request.resource.data.severity == 0))
+        && request.resource.data.latitude is number
+        && request.resource.data.longitude is number
+        && request.resource.data.confirmationCount is int
+        && request.resource.data.confirmationCount >= 1
+        && request.resource.data.confirmationCount <= 100
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.createdAt == request.time
+        // ভুয়া ঠেকানো: নির্ভুল GPS, ছবির hash, শুরুতে কোনো witness নয়
+        && request.resource.data.gpsAccuracy is number
+        && request.resource.data.gpsAccuracy <= 50
+        && request.resource.data.photoHash is string
+        && request.resource.data.photoHash.size() == 16
+        && request.resource.data.witnessUids.size() == 0
+        && request.resource.data.get('aiTrainingConsent', false) is bool
+        // দৈনিক সীমা: এই একই লেখায় userStats-এর গণনা এই রিপোর্টের নামে বেড়েছে
+        && getAfter(statsPath()).data.lastReportId == reportId;
+
+      allow update: if signedIn() && request.resource.data.updatedAt == request.time && (
+        // যে কেউ: একই হ্যাজার্ড আবার দেখলে confirmation (কমানো যায় না)
+        (changed().hasOnly(['confirmationCount', 'severity', 'lastSeen', 'updatedAt'])
+          && request.resource.data.confirmationCount > resource.data.confirmationCount
+          && request.resource.data.confirmationCount <= resource.data.confirmationCount + 100
+          && validSeverity(request.resource.data.severity)
+          && request.resource.data.severity >= resource.data.severity)
+        // রিপোর্টকারী: অফলাইনে জমা রিপোর্টের ঠিকানা একবার যোগ (আগে না থাকলে)
+        || (changed().hasOnly(['address', 'updatedAt'])
+          && resource.data.reporterUid == request.auth.uid
+          && resource.data.get('address', null) == null
+          && request.resource.data.address is string)
+        // ছবি না থাকলে প্রথম ছবি যোগ (রিপোর্টকারী বা confirm করা কেউ); পরে বদলানো যায় না
+        || (changed().hasOnly(['photoUrl', 'updatedAt'])
+          && resource.data.get('photoUrl', null) == null
+          && request.resource.data.photoUrl is string
+          && request.resource.data.photoUrl.matches('fsphoto:.+'))
+        // রিপোর্টকারী অ্যাকাউন্ট মুছছেন: নাম ও লেখা বাদ (হ্যাজার্ডের রেকর্ড থাকে)
+        || (changed().hasOnly(['reporterUid', 'description', 'reopenComment', 'updatedAt'])
+          && resource.data.reporterUid == request.auth.uid
+          && request.resource.data.reporterUid == 'deleted'
+          && request.resource.data.get('description', null) == null
+          && request.resource.data.get('reopenComment', null) == null)
+        // নিজের "আমিও দেখেছি" সরানো (witnesses ডকও একই লেখায় মুছতে হবে)
+        || (changed().hasOnly(['witnessUids', 'updatedAt'])
+          && resource.data.get('witnessUids', []).hasAny([request.auth.uid])
+          && request.resource.data.witnessUids == resource.data.witnessUids.removeAll([request.auth.uid])
+          && !existsAfter(witnessPath(reportId, request.auth.uid)))
+        // রিপোর্টকারী: মেরামতের ৭ দিনের মধ্যে একবার "সত্যিই ঠিক হয়েছে?" — হ্যাঁ, অথবা না
+        // (আবার In Progress, reopenCount +১)
+        || (resource.data.reporterUid == request.auth.uid
+          && resource.data.status == 'repaired'
+          && resource.data.get('fixVerdict', null) == null
+          // (এই সংস্করণের আগে মেরামত হওয়া রিপোর্টে সময় নেই — তখন সীমা নেই)
+          && request.time < resource.data.get('repairedServerAt', request.time) + duration.value(7, 'd')
+          && historyGrows()
+          && ((changed().hasOnly(['fixVerdict', 'fixVerdictAt', 'history', 'updatedAt'])
+                && request.resource.data.fixVerdict == 'confirmed')
+              || (changed().hasOnly(['fixVerdict', 'fixVerdictAt', 'history', 'updatedAt',
+                                     'status', 'resolvedAt', 'reopenCount', 'reopenedAt',
+                                     'reopenComment', 'reopenPhotoUrl'])
+                && request.resource.data.fixVerdict == 'reopened'
+                && request.resource.data.status == 'inProgress'
+                && request.resource.data.reopenCount == resource.data.get('reopenCount', 0) + 1
+                && request.resource.data.get('reopenPhotoUrl', null) == null)))
+        // রিপোর্টকারী: আপত্তির ছবি (আবার খোলার পরে আপলোড)
+        || (changed().hasOnly(['reopenPhotoUrl', 'updatedAt'])
+          && resource.data.reporterUid == request.auth.uid
+          && resource.data.get('fixVerdict', null) == 'reopened'
+          && resource.data.get('reopenPhotoUrl', null) == null
+          && request.resource.data.reopenPhotoUrl.matches('fsphoto:.+'))
+        // "আমিও দেখেছি": witnessUids-এ শুধু নিজের uid একবার যোগ (witnesses ডকসহ)
+        || (changed().hasOnly(['witnessUids', 'updatedAt'])
+          && resource.data.reporterUid != request.auth.uid
+          && resource.data.status in ['pending', 'inProgress']
+          && !resource.data.get('witnessUids', []).hasAny([request.auth.uid])
+          && request.resource.data.witnessUids.hasAll(resource.data.get('witnessUids', []))
+          && request.resource.data.witnessUids.size() == resource.data.get('witnessUids', []).size() + 1
+          && request.resource.data.witnessUids.hasAny([request.auth.uid])
+          && existsAfter(witnessPath(reportId, request.auth.uid)))
+        // Officer: শুধু নিজের authority-র রিপোর্টের মেরামত তথ্য ও টাইপ/severity সংশোধন
+        || (isOfficer()
+          && resource.data.authority == officerAuthority()
+          && changed().hasOnly(['status', 'estimatedCompletion', 'contractorNote',
+                                'resolvedAt', 'afterRepairPhotoUrl', 'updatedAt',
+                                'type', 'severity', 'correctedType', 'correctedSeverity',
+                                'correctedBy', 'correctedAt', 'history', 'acceptedAt',
+                                'repairedServerAt', 'repairLatitude', 'repairLongitude',
+                                'repairAccuracy', 'repairPhotoAt', 'fixVerdict', 'fixVerdictAt',
+                                'photoUrl'])
+          && request.resource.data.status in ['pending', 'inProgress', 'repaired']
+          // আবার ঝাপসা করা ছবি: শুধু Firestore-এর ছবি
+          && (!changed().hasAny(['photoUrl']) || request.resource.data.photoUrl.matches('fsphoto:.+'))
+          && (!changed().hasAny(['history']) || historyGrows())
+          // Repaired-এ যাওয়া মানেই প্রমাণসহ; অন্য সময় প্রমাণ/নাগরিকের উত্তর বদলানো যায় না
+          && (request.resource.data.status == 'repaired' && resource.data.status != 'repaired'
+                ? validNewRepair()
+                : !changed().hasAny(['repairedServerAt', 'repairLatitude', 'repairLongitude',
+                                     'repairAccuracy', 'repairPhotoAt', 'fixVerdict', 'fixVerdictAt']))
+          // সংশোধনের পর টাইপ আসল হতে হবে (unknown নয়) ও severity 1–5
+          && (!changed().hasAny(['type', 'severity'])
+              || (realType(request.resource.data.type)
+                  && validSeverity(request.resource.data.severity))))
+      );
+
+      // নিজের অপেক্ষমাণ রিপোর্ট যা আর কেউ নিশ্চিত করেননি (অ্যাকাউন্ট মোছা); বাকিগুলো নাম বাদ দিয়ে থাকে
+      allow delete: if signedIn()
+        && resource.data.reporterUid == request.auth.uid
+        && resource.data.status == 'pending'
+        && resource.data.get('witnessUids', []).size() == 0
+        && resource.data.confirmationCount == 1;
+    }
+  }
+}

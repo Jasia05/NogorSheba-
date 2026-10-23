@@ -1,0 +1,16 @@
+{
+  "placeholder": true,
+  "source": null,
+  "generatedAt": null,
+  "model": null,
+  "overall": null,
+  "classes": {
+    "Severe_Pothole": null,
+    "Waterlogged_Road": null,
+    "Road_Crack": null,
+    "Open_Manhole": null
+  },
+  "notes": [
+    "Placeholder — replace with: python3 tools/metrics_to_json.py metrics.txt"
+  ]
+}

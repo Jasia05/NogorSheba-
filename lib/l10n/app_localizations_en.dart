@@ -1,0 +1,2455 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'NogorSheba';
+
+  @override
+  String get typeSeverePothole => 'Severe Pothole';
+
+  @override
+  String get typeOpenManhole => 'Open Manhole';
+
+  @override
+  String get typeWaterlogging => 'Waterlogging';
+
+  @override
+  String get typeRoadCrack => 'Road Crack';
+
+  @override
+  String get typeUnknown => 'Unknown (manual review)';
+
+  @override
+  String get statusPendingOfficer => 'Pending / Under Review';
+
+  @override
+  String get statusInProgressOfficer =>
+      'Work Order Assigned / Repair In Progress';
+
+  @override
+  String get statusRepairedOfficer => 'Repaired / Resolved';
+
+  @override
+  String get statusPendingShort => 'Pending';
+
+  @override
+  String get statusInProgressShort => 'In Progress';
+
+  @override
+  String get statusRepairedShort => 'Repaired';
+
+  @override
+  String get statusPendingCitizen => 'Waiting for review';
+
+  @override
+  String get statusInProgressCitizen => 'Repair In Progress';
+
+  @override
+  String get statusRepairedCitizen => 'Resolved';
+
+  @override
+  String get sevUnrated => 'Unrated';
+
+  @override
+  String get sevVeryLow => 'Very low';
+
+  @override
+  String get sevLow => 'Low';
+
+  @override
+  String get sevMedium => 'Medium';
+
+  @override
+  String get sevHigh => 'High';
+
+  @override
+  String get sevCritical => 'Critical';
+
+  @override
+  String get sevNotRated => 'Not rated — an officer will set it';
+
+  @override
+  String sevBase(String type, String base) {
+    return '$type (base $base)';
+  }
+
+  @override
+  String sevCovers(String pct, String pts) {
+    return 'covers $pct% of the photo (+$pts)';
+  }
+
+  @override
+  String sevClose(String pts) {
+    return 'close to the camera (+$pts)';
+  }
+
+  @override
+  String get sevFar => 'far from the camera (+0)';
+
+  @override
+  String get authorityDncc => 'Dhaka North City Corporation (DNCC)';
+
+  @override
+  String get authorityDscc => 'Dhaka South City Corporation (DSCC)';
+
+  @override
+  String get authorityCcc => 'Chittagong City Corporation (CCC)';
+
+  @override
+  String get authorityRhd => 'Roads and Highways Department (RHD)';
+
+  @override
+  String get integrityTakeOnSite => 'Take the photo with the camera on site.';
+
+  @override
+  String integrityPhotoOld(String age, String max) {
+    return 'The photo is $age min old — reports need a photo taken in the last $max min. Retake it on site.';
+  }
+
+  @override
+  String get integrityPhotoFuture =>
+      'The photo time is in the future — check the phone\'s clock.';
+
+  @override
+  String get gpsUnknown => 'GPS accuracy unknown — wait for a GPS fix.';
+
+  @override
+  String gpsTooWeak(String acc, String max) {
+    return 'GPS is ±$acc m — need ≤ $max m.';
+  }
+
+  @override
+  String duplicatePhoto(String id) {
+    return 'This photo was already used for report $id. Take a new photo of the hazard.';
+  }
+
+  @override
+  String dailyLimit(String max) {
+    return 'Daily limit reached: $max reports per 24 hours. Try again later.';
+  }
+
+  @override
+  String get seeLoginFirst => 'Log in first.';
+
+  @override
+  String get seeOnlyOpen => 'Only open reports can be confirmed.';
+
+  @override
+  String get seeOwnReport => 'You reported this hazard yourself.';
+
+  @override
+  String get seeAlreadyConfirmed => 'You already confirmed this.';
+
+  @override
+  String get waitingForGps => 'Waiting for GPS…';
+
+  @override
+  String seeTooFar(String d, String max) {
+    return 'You are $d m away — go within $max m to confirm.';
+  }
+
+  @override
+  String get evSubmitted => 'Reported';
+
+  @override
+  String get evAccepted => 'Accepted by the city';
+
+  @override
+  String get evSentBack => 'Sent back to review';
+
+  @override
+  String get evRepaired => 'Marked repaired';
+
+  @override
+  String get evReopened => 'Reporter says not fixed — reopened';
+
+  @override
+  String get evFixConfirmed => 'Reporter confirmed the fix';
+
+  @override
+  String get proofTakePhoto => 'Take an after-repair photo on site.';
+
+  @override
+  String get proofNoGps => 'No GPS for the photo — wait for GPS and retake.';
+
+  @override
+  String proofTooFar(String d, String max) {
+    return 'You are $d m from the reported spot — the proof photo must be taken within $max m.';
+  }
+
+  @override
+  String get weakCracks =>
+      'Road cracks are often missed — thin cracks are hard to see at 416 px.';
+
+  @override
+  String get weakCurtains =>
+      'Curtains, dark cloth or shiny floors can look like water.';
+
+  @override
+  String get weakNight =>
+      'Night, rain on the lens and motion blur lower accuracy.';
+
+  @override
+  String get weakTypes =>
+      'Only 4 hazard types are known; anything else is “no hazard”.';
+
+  @override
+  String get weakTestSet =>
+      'Our own small test set (39 photos, alert threshold 60%): 5 of 11 hazards found with the right type, 1 wrong type, 1 false alarm on 28 hazard-free photos.';
+
+  @override
+  String get syncTimeout => 'Server didn\'t respond — will retry';
+
+  @override
+  String get syncDenied => 'Server rejected the change (permission denied)';
+
+  @override
+  String get syncNoConnection => 'No connection to the server — will retry';
+
+  @override
+  String get syncNotMine => 'Report belongs to another account';
+
+  @override
+  String syncVerdictRefused(String id, String days) {
+    return 'Server refused your answer for $id (the $days-day window ended or it was already answered).';
+  }
+
+  @override
+  String syncWitnessRefused(String id) {
+    return 'Server refused your “I see it too” for $id (already confirmed, too far away, or the report is closed).';
+  }
+
+  @override
+  String syncDailyLimit(String max) {
+    return 'Server refused the report: daily limit of $max reports per 24 h reached, or a required field is missing.';
+  }
+
+  @override
+  String authInvalidAuthority(String value) {
+    return 'Officer record has an invalid authority “$value”. Ask your administrator to fix it.';
+  }
+
+  @override
+  String authOfficerDefaultName(String authority) {
+    return '$authority Officer';
+  }
+
+  @override
+  String get authInvalidCredentials =>
+      'Invalid email or password. New here? Sign up first.';
+
+  @override
+  String get authEmailInUse => 'An account already exists. Please log in.';
+
+  @override
+  String get authWeakPassword =>
+      'Password is too weak — use at least 6 characters.';
+
+  @override
+  String get authDisabled => 'This account has been disabled.';
+
+  @override
+  String get authTooMany => 'Too many attempts. Try again in a few minutes.';
+
+  @override
+  String get authNoInternet =>
+      'No internet connection. Logging in the first time needs internet.';
+
+  @override
+  String authFailedCode(String code) {
+    return 'Sign-in failed ($code).';
+  }
+
+  @override
+  String authVerifyFailed(String code) {
+    return 'Couldn\'t verify the account ($code).';
+  }
+
+  @override
+  String get authUnavailable =>
+      'Online services are unavailable. Check your connection and restart the app.';
+
+  @override
+  String get vEnterEmail => 'Enter your email';
+
+  @override
+  String get vValidEmail => 'Enter a valid email';
+
+  @override
+  String get vOfficialEmail => 'Enter your official email';
+
+  @override
+  String get vGovEmail => 'Use your official .gov.bd email';
+
+  @override
+  String get vPasswordShort => 'Password must be at least 6 characters';
+
+  @override
+  String get authUseOfficerTab =>
+      'This is an official account — use the Municipality Officer tab.';
+
+  @override
+  String get defaultCitizenName => 'Citizen';
+
+  @override
+  String get authNotOfficer =>
+      'This account is not registered as a municipality officer.';
+
+  @override
+  String authNotAuthorised(String authority) {
+    return 'This account is not authorised for $authority.';
+  }
+
+  @override
+  String get modelCantRun => 'Model couldn\'t run on this device.';
+
+  @override
+  String modelLoadError(String error) {
+    return 'Model load error: $error';
+  }
+
+  @override
+  String get obSkipLanguage => 'Language';
+
+  @override
+  String get obPage1Title => 'Report road hazards';
+
+  @override
+  String get obPage1Body =>
+      'Photograph potholes, open manholes, waterlogging and cracks. The report goes straight to your city corporation, and you can follow the repair until it is fixed.';
+
+  @override
+  String get obPage2Title => 'How reporting works';
+
+  @override
+  String get obPage2Body =>
+      '1. Take a photo on site — camera only.\n2. The AI on your phone suggests the type and severity.\n3. Your GPS fills in the address and the right city corporation.\n4. An officer reviews it; accepted hazards appear on the map.\n5. When it is repaired, you confirm whether it is really fixed.';
+
+  @override
+  String get obPage3Title => 'The dashcam only warns';
+
+  @override
+  String get obPage3Body =>
+      'While you drive, the dashcam and Ride mode warn you about hazards ahead. They never send a report on their own — you decide, by tapping “Report this” once you have stopped safely.';
+
+  @override
+  String get obPage4Title => 'Your privacy';
+
+  @override
+  String get obPage4Body =>
+      'When you report, we collect the photo, its GPS location, your complaint text and your account email.\n\nCity corporation officers see your reports so they can fix them. Accepted hazards appear on the public map without your name.\n\nThe AI runs on your phone; photos are not used to train it unless you agree. You can delete your reports and your account at any time.';
+
+  @override
+  String get obConsent => 'I understand and agree';
+
+  @override
+  String get obNext => 'Next';
+
+  @override
+  String get obBack => 'Back';
+
+  @override
+  String get obStart => 'Get started';
+
+  @override
+  String get obConsentNeeded =>
+      'Please tick “I understand and agree” to continue.';
+
+  @override
+  String obPageOf(String n, String total) {
+    return 'Page $n of $total';
+  }
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get langSystem => 'Phone language';
+
+  @override
+  String get langBangla => 'বাংলা';
+
+  @override
+  String get langEnglish => 'English';
+
+  @override
+  String get settingsLanguageNote =>
+      'Voice warnings use the same language (English if no Bangla voice is installed).';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get notifyMine => 'My reports';
+
+  @override
+  String get notifyMineSub =>
+      'When one of my reports is accepted, repaired or reopened';
+
+  @override
+  String get notifyNearby => 'Reports near me';
+
+  @override
+  String get notifyNearbySub =>
+      'When a hazard near me is confirmed by others or repaired';
+
+  @override
+  String get notifyNote =>
+      'Notifications appear when the app syncs (while it is open or next time you open it). No server is used.';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String get aboutAiTitle => 'About the AI';
+
+  @override
+  String get replayIntro => 'Show the introduction again';
+
+  @override
+  String get credits => 'About & credits';
+
+  @override
+  String get notifChannel => 'Report updates';
+
+  @override
+  String get notifChannelDesc =>
+      'Status changes of your reports and hazards near you';
+
+  @override
+  String get notifAcceptedTitle => 'Your report was accepted';
+
+  @override
+  String notifAcceptedBody(String type, String place, String authority) {
+    return '$type at $place — $authority will repair it.';
+  }
+
+  @override
+  String get notifRepairedTitle => 'Marked repaired — is it really fixed?';
+
+  @override
+  String notifRepairedBody(String type, String place, String days) {
+    return '$type at $place. Tap to answer within $days days.';
+  }
+
+  @override
+  String get notifSentBackTitle => 'Your report was sent back for review';
+
+  @override
+  String notifReportBody(String type, String place) {
+    return '$type at $place';
+  }
+
+  @override
+  String get notifNearbyRepairedTitle => 'A hazard near you was repaired';
+
+  @override
+  String get notifNearbyConfirmedTitle => 'A hazard near you was confirmed';
+
+  @override
+  String notifNearbyConfirmedBody(String type, String place, String n) {
+    return '$type at $place — now confirmed by $n people.';
+  }
+
+  @override
+  String get syncUnavailable =>
+      'Sync unavailable — reports are saved on this phone';
+
+  @override
+  String syncCounts(String pending, String synced) {
+    return '$pending pending · $synced synced';
+  }
+
+  @override
+  String syncFailedCount(String n) {
+    return '$n failed';
+  }
+
+  @override
+  String get syncOnline => 'Online';
+
+  @override
+  String get syncOffline => 'Offline';
+
+  @override
+  String syncLastSync(String time) {
+    return 'Last sync $time';
+  }
+
+  @override
+  String get syncNever => 'never';
+
+  @override
+  String get syncComplete => 'Sync complete';
+
+  @override
+  String get syncFailedRetry => 'Sync failed — will retry';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String syncNowPending(String n) {
+    return 'Sync now ($n pending)';
+  }
+
+  @override
+  String syncOfflinePending(String n) {
+    return 'Offline — $n pending';
+  }
+
+  @override
+  String get syncStatusSynced => 'Synced';
+
+  @override
+  String get syncStatusWaiting => 'Waiting to sync';
+
+  @override
+  String bannerOffline(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Offline — $n reports waiting to send',
+      one: 'Offline — 1 report waiting to send',
+      zero: 'Offline — everything is saved on this phone',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bannerSending(String n) {
+    return 'Sending $n reports…';
+  }
+
+  @override
+  String bannerWaiting(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n reports waiting to send',
+      one: '1 report waiting to send',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navDashcam => 'Dashcam';
+
+  @override
+  String get navMap => 'Map';
+
+  @override
+  String get navReport => 'Report';
+
+  @override
+  String get navMyReports => 'My Reports';
+
+  @override
+  String get logOut => 'Log out';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hi, $name 👋';
+  }
+
+  @override
+  String get homeAiTitle => 'On-device AI';
+
+  @override
+  String get homeAiReady => 'Ready — hazard detection works offline.';
+
+  @override
+  String get homeAiLoading => 'Loading the model…';
+
+  @override
+  String get homeAiFailed => 'The model didn\'t load — see About the AI.';
+
+  @override
+  String get homeDashcam => 'Start live dashcam';
+
+  @override
+  String get homeReport => 'Take photo & report to the city';
+
+  @override
+  String homeRecent(String n) {
+    return 'Recent detections ($n)';
+  }
+
+  @override
+  String get homeNearby => 'Reports near me';
+
+  @override
+  String get homeScorecard => 'City scorecard';
+
+  @override
+  String get homeStatsTitle => 'Your activity';
+
+  @override
+  String get homeStatMyReports => 'Reports you made';
+
+  @override
+  String get homeStatFixed => 'Of them repaired';
+
+  @override
+  String get homeStatInference => 'AI speed on this phone';
+
+  @override
+  String msValue(String ms) {
+    return '$ms ms';
+  }
+
+  @override
+  String get rideTitle => 'Ride mode';
+
+  @override
+  String get rideToggleSub =>
+      'Voice warnings for hazards ahead — no camera needed, works offline.';
+
+  @override
+  String get authTagline => 'Safer roads, together.';
+
+  @override
+  String get authTabCitizen => 'Citizen / General User';
+
+  @override
+  String get authTabOfficer => 'Municipality Officer';
+
+  @override
+  String get authCreateCitizen => 'Create Citizen Account';
+
+  @override
+  String get authCitizenLogin => 'Citizen Login';
+
+  @override
+  String get fieldFullName => 'Full Name';
+
+  @override
+  String get fieldEmail => 'Email';
+
+  @override
+  String get fieldPassword => 'Password';
+
+  @override
+  String get signUp => 'SIGN UP';
+
+  @override
+  String get logIn => 'LOG IN';
+
+  @override
+  String get authHaveAccount => 'Already have an account? Log in';
+
+  @override
+  String get authNewUser => 'New user? Create an account';
+
+  @override
+  String get authSignupNeedsNet =>
+      'Signing up needs internet. After that, detection and reporting work offline.';
+
+  @override
+  String get authLoginNeedsNet =>
+      'Logging in needs internet the first time on this phone.';
+
+  @override
+  String get authOfficerLoginTitle => 'Municipality Authority Login';
+
+  @override
+  String get fieldAuthority => 'Municipality Authority';
+
+  @override
+  String get vSelectAuthority => 'Select your authority';
+
+  @override
+  String get fieldOfficialEmail => 'Official Email';
+
+  @override
+  String get officerLoginButton => 'LOG IN TO OFFICER DASHBOARD';
+
+  @override
+  String get officerAccountsNote =>
+      'Officer accounts are created by your city corporation\'s administrator. Contact them if you can\'t log in.';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get myReportsTitle => 'My Submitted Reports';
+
+  @override
+  String myReportsSummary(int count, String resolved, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n reports',
+      one: '1 report',
+    );
+    return '$_temp0 · $resolved resolved';
+  }
+
+  @override
+  String get myReportsEmpty => 'You haven\'t reported any hazards yet.';
+
+  @override
+  String get justSubmitted => '✓ Just submitted';
+
+  @override
+  String reopenedYouSaid(String n) {
+    return 'Reopened ×$n — you said it wasn\'t fixed';
+  }
+
+  @override
+  String estimatedCompletion(String date) {
+    return 'Estimated completion: $date';
+  }
+
+  @override
+  String resolvedOnThanks(String date) {
+    return 'Resolved on $date. Thank you for reporting!';
+  }
+
+  @override
+  String get gettingGps => 'Getting your GPS…';
+
+  @override
+  String waitingForGpsAcc(String acc) {
+    return 'Waiting for GPS (±$acc m)…';
+  }
+
+  @override
+  String get locationUnavailable =>
+      'Couldn\'t get your location — turn on Location.';
+
+  @override
+  String get seeSent => 'Thanks — your confirmation was sent.';
+
+  @override
+  String get seeSaved => 'Thanks — saved, it will be sent when you\'re online.';
+
+  @override
+  String get reportDetailsTitle => 'Report details';
+
+  @override
+  String get reportNotFound => 'Report not found';
+
+  @override
+  String get correctedByOfficer => 'Type/severity corrected by an officer';
+
+  @override
+  String reportedAt(String date) {
+    return 'Reported $date';
+  }
+
+  @override
+  String severityLine(String sev, String level) {
+    return 'Severity $sev/5 · $level';
+  }
+
+  @override
+  String get noOneConfirmed => 'No one else has confirmed yet';
+
+  @override
+  String seenByOthers(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Seen by $n other people',
+      one: 'Seen by 1 other person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youConfirmed => 'You confirmed this';
+
+  @override
+  String get seeItTooButton => 'I see it too';
+
+  @override
+  String get thankYou => 'Thank you!';
+
+  @override
+  String seeHint(String m) {
+    return 'Stand within $m m of the hazard. Your GPS is recorded.';
+  }
+
+  @override
+  String get refreshLocation => 'Refresh location';
+
+  @override
+  String get nearbyNoLocation =>
+      'Couldn\'t get your location. Turn on Location and tap ⌖.';
+
+  @override
+  String nearbyEmpty(String m) {
+    return 'No open reports within $m m.';
+  }
+
+  @override
+  String metersAway(String m) {
+    return '$m m away';
+  }
+
+  @override
+  String get youCanConfirm => 'You can confirm this';
+
+  @override
+  String get scorecardIntro =>
+      'How each city corporation handles citizen reports, based on the reports synced to this phone.';
+
+  @override
+  String get mAvgDays => 'Avg days to repair';
+
+  @override
+  String get mReopened => 'Reopened';
+
+  @override
+  String get mFixesHeld => 'Fixes that held';
+
+  @override
+  String get mOpenRepaired => 'Open / Repaired';
+
+  @override
+  String get oldestOpen => 'Oldest open complaints';
+
+  @override
+  String get noneParty => 'None 🎉';
+
+  @override
+  String daysShort(String n) {
+    return '$n d';
+  }
+
+  @override
+  String get accountabilityTitle => 'Accountability';
+
+  @override
+  String get allCities => 'All cities';
+
+  @override
+  String fixedInDays(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Fixed in $n days',
+      one: 'Fixed in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String openForDays(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Open for $n days',
+      one: 'Open for 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reopenedTimes(String n) {
+    return '🔁 Reopened ×$n';
+  }
+
+  @override
+  String autoConfirmed(String days) {
+    return 'No objection within $days days — counted as fixed.';
+  }
+
+  @override
+  String get beforeLabel => 'Before';
+
+  @override
+  String get afterLabel => 'After';
+
+  @override
+  String get reopenedSnack => 'Reopened — the city will see it is not fixed.';
+
+  @override
+  String get fixQuestion => 'Is it really fixed?';
+
+  @override
+  String fixQuestionBody(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The city marked this repaired. If you don\'t answer within $n days, it counts as fixed.',
+      one:
+          'The city marked this repaired. If you don\'t answer within 1 day, it counts as fixed.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get thanksConfirming => 'Thanks for confirming!';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String cameraError(String error) {
+    return 'Camera error: $error';
+  }
+
+  @override
+  String get notFixedTitle => 'Not fixed?';
+
+  @override
+  String get notFixedHint => 'What is still wrong? (optional)';
+
+  @override
+  String get addPhotoOptional => 'Add a photo (optional)';
+
+  @override
+  String get retakePhoto => 'Retake photo';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get reopen => 'Reopen';
+
+  @override
+  String get unknownModel => 'unknown model';
+
+  @override
+  String get aiNoHazard => 'AI: no hazard found';
+
+  @override
+  String aiConfidence(String pct) {
+    return 'AI confidence $pct%';
+  }
+
+  @override
+  String modelLabel(String v) {
+    return 'model $v';
+  }
+
+  @override
+  String aiVerified(String pct) {
+    return 'AI Verified $pct%';
+  }
+
+  @override
+  String get manualReview => 'Manual review';
+
+  @override
+  String severityOutOf(String n) {
+    return '$n/5';
+  }
+
+  @override
+  String get creditBoundaryTitle => 'City corporation boundaries';
+
+  @override
+  String get creditBoundaryText =>
+      'Bangladesh – Subnational Administrative Boundaries (COD-AB v03, valid 2023-05-21) by OCHA and the Bangladesh Bureau of Statistics (BBS), via the Humanitarian Data Exchange. Licence: CC BY-IGO 3.0. Simplified (~20 m) for offline use in the app.';
+
+  @override
+  String get creditMapTitle => 'Map data and tiles';
+
+  @override
+  String get creditMapText =>
+      '© OpenStreetMap contributors. Map data available under the Open Database Licence (ODbL).';
+
+  @override
+  String get creditModelTitle => 'Hazard detection model';
+
+  @override
+  String creditModelText(String version) {
+    return 'Trained with Ultralytics YOLOv8 ($version). Ultralytics is licensed under AGPL-3.0.';
+  }
+
+  @override
+  String get creditPhotoTitle => 'Self-test photo';
+
+  @override
+  String get creditPhotoText =>
+      '“Potholes in Bengaluru road” by Mallikarjunasj, Wikimedia Commons, CC0 1.0.';
+
+  @override
+  String get modelNotLoaded => 'model not loaded';
+
+  @override
+  String get aiOfficerChecksTitle => 'An officer always checks';
+
+  @override
+  String get aiOfficerChecksBody =>
+      'The AI only suggests the hazard type and severity. Every report is reviewed by a city officer, who can correct it, before it appears on the public map.';
+
+  @override
+  String get aiModelTitle => 'The model';
+
+  @override
+  String get aiRowType => 'Type';
+
+  @override
+  String get aiTypeValue => 'YOLOv8n object detector';
+
+  @override
+  String get aiRowPrecision => 'Precision';
+
+  @override
+  String get aiInt8 => 'int8 (quantized)';
+
+  @override
+  String get aiRowInput => 'Input size';
+
+  @override
+  String aiInputValue(String n) {
+    return '$n × $n px';
+  }
+
+  @override
+  String get aiRowVersion => 'Version';
+
+  @override
+  String get aiRowClasses => 'Classes';
+
+  @override
+  String get aiRowRunsOn => 'Runs on';
+
+  @override
+  String aiRunsOnValue(String delegate) {
+    return 'This phone only ($delegate) — no photo is sent anywhere for AI';
+  }
+
+  @override
+  String get aiRowVerified => 'Shown as “AI Verified”';
+
+  @override
+  String aiVerifiedValue(String pct) {
+    return '≥ $pct% confidence';
+  }
+
+  @override
+  String get aiRowDashcam => 'Dashcam alert';
+
+  @override
+  String aiDashcamValue(String pct, String hits, String frames) {
+    return '≥ $pct% in $hits of $frames frames';
+  }
+
+  @override
+  String get aiWeaknessesTitle => 'Known weaknesses';
+
+  @override
+  String get aiSpeedTitle => 'Speed on this phone';
+
+  @override
+  String get aiNotMeasured =>
+      'Not measured yet in this session — tap Measure now, or use the dashcam.';
+
+  @override
+  String get aiAverage => 'Average';
+
+  @override
+  String get aiP95 => '95th percentile';
+
+  @override
+  String get aiFastSlow => 'Fastest / slowest';
+
+  @override
+  String get aiFps => '≈ frames per second';
+
+  @override
+  String get aiMeasuredOn => 'Measured on';
+
+  @override
+  String aiLastInferences(String n) {
+    return 'last $n inferences';
+  }
+
+  @override
+  String aiCouldntMeasure(String error) {
+    return 'Couldn\'t measure: $error';
+  }
+
+  @override
+  String get aiMeasuring => 'Measuring…';
+
+  @override
+  String aiMeasureNow(String n) {
+    return 'Measure now ($n runs)';
+  }
+
+  @override
+  String get aiAccuracyTitle => 'Accuracy in training';
+
+  @override
+  String get aiTrainingMissing =>
+      'Training numbers not added yet. They will appear here after tools/metrics_to_json.py is run on the training metrics.';
+
+  @override
+  String get aiColClass => 'Class';
+
+  @override
+  String get aiColPrecision => 'Precision';
+
+  @override
+  String get aiColRecall => 'Recall';
+
+  @override
+  String get aiAllClasses => 'All classes';
+
+  @override
+  String get aiPrecisionExplain =>
+      'Precision: of the hazards the AI reports, how many are real. Recall: of the real hazards, how many it finds. Measured on the validation photos, not on Dhaka streets.';
+
+  @override
+  String aiSource(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get locationOffNotAllowed => 'Location is off or not allowed.';
+
+  @override
+  String gpsError(String error) {
+    return 'GPS error: $error';
+  }
+
+  @override
+  String get unmute => 'Unmute';
+
+  @override
+  String get muteVoice => 'Mute voice';
+
+  @override
+  String get endRide => 'End ride';
+
+  @override
+  String get kmh => 'km/h';
+
+  @override
+  String get gpsMoving => 'GPS: moving (precise)';
+
+  @override
+  String get gpsStopped => 'GPS: stopped (saving battery)';
+
+  @override
+  String plusMinusMeters(String m) {
+    return '±$m m';
+  }
+
+  @override
+  String rideExplain(String m) {
+    return 'Warns about accepted hazards ahead within $m m at this speed — once per hazard per ride. Works offline.';
+  }
+
+  @override
+  String severityShort(String n) {
+    return 'Severity $n/5';
+  }
+
+  @override
+  String get hazardsAhead => 'Hazards ahead';
+
+  @override
+  String noHazardsAhead(String m) {
+    return 'No accepted hazards within $m m ahead.';
+  }
+
+  @override
+  String metersShort(String m) {
+    return '$m m';
+  }
+
+  @override
+  String rideSavedCount(String saved, String warned) {
+    return '$saved accepted hazards saved on this phone · $warned warned this ride';
+  }
+
+  @override
+  String get batteryUnavailable => 'Battery level unavailable on this device.';
+
+  @override
+  String batteryLine(String start, String now, String mins, String rate) {
+    return 'Battery $start% → $now% in $mins min · $rate';
+  }
+
+  @override
+  String get batteryEstimating => 'estimating (needs 5 min)…';
+
+  @override
+  String batteryRate(String rate) {
+    return '≈ $rate%/hour';
+  }
+
+  @override
+  String batteryNote(String n) {
+    return 'Screen on + GPS; GPS slows down when you stop ($n switches).';
+  }
+
+  @override
+  String get recentNoPhoto =>
+      'This detection has no photo — use Report to take one.';
+
+  @override
+  String get recentClearTitle => 'Clear all recent detections?';
+
+  @override
+  String get recentClearBody =>
+      'They are only reminders — no reports are deleted.';
+
+  @override
+  String get clearAll => 'Clear all';
+
+  @override
+  String get recentTitle => 'Recent detections';
+
+  @override
+  String recentExplain(String days) {
+    return 'Hazards the dashcam warned you about. These are NOT reports — nothing is sent until you tap “Report this” and submit. Items are deleted after $days days.';
+  }
+
+  @override
+  String get recentEmpty => 'No recent detections';
+
+  @override
+  String get noGpsThen => 'No GPS at the time';
+
+  @override
+  String get dismiss => 'Dismiss';
+
+  @override
+  String get reportThis => 'Report this';
+
+  @override
+  String get mapDefaultStart => 'Dhaka, Bangladesh';
+
+  @override
+  String get mapDefaultDest => 'Chittagong, Bangladesh';
+
+  @override
+  String get mapTitle => 'Safe route planner';
+
+  @override
+  String mapGpsPoint(String lat, String lng) {
+    return 'GPS ($lat, $lng)';
+  }
+
+  @override
+  String get mapStartHint => 'Start place (search)…';
+
+  @override
+  String get mapDestHint => 'Destination (search)…';
+
+  @override
+  String mapRouteSummary(String km, String min) {
+    return '$km km  •  $min min';
+  }
+
+  @override
+  String mapSafety(String pct) {
+    return '🛡️ Safety: $pct%';
+  }
+
+  @override
+  String mapCaution(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Caution: $n hazards on this route!',
+      one: 'Caution: 1 hazard on this route!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mapSafe => 'Safe route: no accepted road hazards reported ahead.';
+
+  @override
+  String get logOutQuestion => 'Log out?';
+
+  @override
+  String get officerOverview => 'Officer Overview';
+
+  @override
+  String get complaintFeed => 'Complaint Feed';
+
+  @override
+  String get hazardHeatmap => 'Hazard Heatmap';
+
+  @override
+  String get tabOverview => 'Overview';
+
+  @override
+  String get tabComplaints => 'Complaints';
+
+  @override
+  String get tabHeatmap => 'Heatmap';
+
+  @override
+  String welcomeName(String name) {
+    return 'Welcome, $name';
+  }
+
+  @override
+  String get statTotal => 'Total Reported';
+
+  @override
+  String get statPending => 'Pending Inspections';
+
+  @override
+  String get statInProgress => 'In-Progress Repairs';
+
+  @override
+  String get statResolved => 'Resolved Hazards';
+
+  @override
+  String get activeByType => 'Active Hazards by Type';
+
+  @override
+  String get urgentPending => 'Urgent: High-Severity Pending';
+
+  @override
+  String get viewAll => 'View all';
+
+  @override
+  String get noUrgent => 'No urgent pending complaints. 🎉';
+
+  @override
+  String get sevFilterAll => 'All Severity';
+
+  @override
+  String get sevFilterCritical => 'Critical (5)';
+
+  @override
+  String get sevFilterHigh => 'High (4+)';
+
+  @override
+  String get sevFilterModerate => 'Moderate (3)';
+
+  @override
+  String get sevFilterLow => 'Low (1-2)';
+
+  @override
+  String get searchComplaints => 'Search by ID, street, ward or hazard type';
+
+  @override
+  String get sortPriority => 'Sort: Priority';
+
+  @override
+  String get sortNewest => 'Sort: Newest';
+
+  @override
+  String get allWards => 'All Zones/Wards';
+
+  @override
+  String get allStatus => 'All Status';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String showingCount(String shown, String total) {
+    return 'Showing $shown of $total complaints';
+  }
+
+  @override
+  String get noFilterMatch => 'No complaints match the filters.';
+
+  @override
+  String peopleConfirmed(String n) {
+    return '👥 $n confirmed';
+  }
+
+  @override
+  String get reusedPhoto => '⚠️ Reused photo';
+
+  @override
+  String cameraOpenFailed(String error) {
+    return 'Couldn\'t open the camera: $error';
+  }
+
+  @override
+  String gpsAccProgress(String m) {
+    return 'GPS ±$m m…';
+  }
+
+  @override
+  String get setTypeSeverityFirst => 'Set the hazard type and severity first.';
+
+  @override
+  String get setEstimatedDate => 'Please set an estimated completion date.';
+
+  @override
+  String get stillGettingGps => 'Still getting GPS for the photo…';
+
+  @override
+  String resolvedSnack(String id) {
+    return '$id resolved — removed from the driver hazard map; the reporter will be asked to confirm.';
+  }
+
+  @override
+  String updatedSnack(String id, String status) {
+    return '$id updated to “$status”.';
+  }
+
+  @override
+  String inspectionTitle(String id) {
+    return 'Complaint Inspection • $id';
+  }
+
+  @override
+  String get rowLocation => 'Location';
+
+  @override
+  String get rowGps => 'GPS';
+
+  @override
+  String get rowReported => 'Reported';
+
+  @override
+  String get rowJurisdiction => 'Jurisdiction';
+
+  @override
+  String get rowComplaint => 'Complaint';
+
+  @override
+  String get updateRepairStatus => 'Update Repair Status';
+
+  @override
+  String get saveStatusUpdate => 'SAVE STATUS UPDATE';
+
+  @override
+  String get aiManualReviewNote =>
+      'No AI detection — sent for manual review. Set the type and severity below.';
+
+  @override
+  String aiSummaryLine(String type, String pct, String sev) {
+    return 'AI: $type $pct% · severity $sev/5';
+  }
+
+  @override
+  String aiDetectionsCount(String n) {
+    return '$n detections';
+  }
+
+  @override
+  String modelLine(String v) {
+    return 'Model: $v';
+  }
+
+  @override
+  String photoTakenLine(String time, String min) {
+    return 'Photo taken $time (submitted $min min later)';
+  }
+
+  @override
+  String gpsAccLine(String m) {
+    return 'GPS ±$m m';
+  }
+
+  @override
+  String witnessesLine(String n) {
+    return '👥 $n people confirmed on site';
+  }
+
+  @override
+  String mergedLine(String n) {
+    return '$n duplicate report(s) merged';
+  }
+
+  @override
+  String samePhotoLine(String id) {
+    return '⚠️ Same photo as report $id — possible fake';
+  }
+
+  @override
+  String get offlineCheckLine => 'Duplicate-photo check was offline only';
+
+  @override
+  String get hazardType => 'Hazard Type';
+
+  @override
+  String get selectType => 'Select type';
+
+  @override
+  String get severityWord => 'Severity';
+
+  @override
+  String get correctionNote =>
+      'Will be saved as an officer correction (AI result is kept).';
+
+  @override
+  String correctedOn(String date) {
+    return 'Corrected by an officer on $date';
+  }
+
+  @override
+  String reopenedByReporter(String n) {
+    return '🔁 Reopened ×$n by the reporter';
+  }
+
+  @override
+  String lastAt(String date) {
+    return 'last $date';
+  }
+
+  @override
+  String get estimatedDate => 'Estimated Completion Date';
+
+  @override
+  String get tapToSelect => 'Tap to select';
+
+  @override
+  String get contractorNote => 'Contractor / Work Order Note';
+
+  @override
+  String get contractorHint => 'e.g. M/s Rahman Builders, WO-2291';
+
+  @override
+  String repairedAtLine(String date) {
+    return 'Repaired $date';
+  }
+
+  @override
+  String proofGpsLine(String m) {
+    return 'proof GPS ±$m m';
+  }
+
+  @override
+  String get retake => 'Retake';
+
+  @override
+  String proofRequired(String m) {
+    return 'Required: after-repair photo taken on site (camera only, within $m m of the report).';
+  }
+
+  @override
+  String get takeProofPhoto => 'Take proof photo';
+
+  @override
+  String proofOk(String time, String acc, String dist) {
+    return '✓ Proof OK: $time · GPS ±$acc m, $dist m from the report';
+  }
+
+  @override
+  String get proofExplain =>
+      'The repair time is the time of the proof photo. Saving as Repaired removes this hazard from drivers\' map warnings; the reporter is asked to confirm the fix.';
+
+  @override
+  String get authAuto => 'auto-detected from your location';
+
+  @override
+  String get authFromAddress =>
+      'from the address (outside the bundled boundaries)';
+
+  @override
+  String get authOutside => 'outside the city corporations';
+
+  @override
+  String photoMissing(String error) {
+    return 'The captured photo is missing: $error';
+  }
+
+  @override
+  String cantReadPhoto(String error) {
+    return 'Couldn\'t read the photo: $error';
+  }
+
+  @override
+  String aiFailed(String error) {
+    return 'AI analysis failed: $error';
+  }
+
+  @override
+  String aiFailedModel(String error) {
+    return 'AI analysis failed: the model couldn\'t load ($error).';
+  }
+
+  @override
+  String get aiFailedDecode =>
+      'AI analysis failed: the photo couldn\'t be decoded.';
+
+  @override
+  String get photoTooDark => 'The photo is too dark or blank.';
+
+  @override
+  String get locationOffSettings =>
+      'Location is off or not allowed. Turn on Location for NogorSheba in Settings to report.';
+
+  @override
+  String get noGpsFix =>
+      'Couldn\'t get a GPS fix — move outdoors and tap “Wait for better GPS”.';
+
+  @override
+  String gpsOnly(String acc, String max) {
+    return 'GPS is only ±$acc m (need ≤ $max m).';
+  }
+
+  @override
+  String get boundariesNotLoaded =>
+      'Boundaries not loaded — using approximate areas';
+
+  @override
+  String authorityFailed(String error) {
+    return 'Couldn\'t determine the city corporation ($error)';
+  }
+
+  @override
+  String get addressFailed => 'Couldn\'t get address, using coordinates';
+
+  @override
+  String get blockTakePhoto => 'Take a photo of the hazard first.';
+
+  @override
+  String get blockCheckingPhoto => 'Checking the photo…';
+
+  @override
+  String get blockAnalysing => 'Wait — the photo is still being analysed.';
+
+  @override
+  String get blockNoAiResult =>
+      'No AI result — retake the photo, or tick “Send for manual review”.';
+
+  @override
+  String get blockNotAnalysed => 'The photo wasn\'t analysed — retake it.';
+
+  @override
+  String get blockLocationNeeded => 'Location is needed to report.';
+
+  @override
+  String blockWaitingGpsNeed(String acc, String max) {
+    return 'Waiting for GPS (±$acc m, need ≤ $max m)…';
+  }
+
+  @override
+  String blockGpsWeak(String acc, String max) {
+    return 'GPS is ±$acc m — wait for better GPS (≤ $max m).';
+  }
+
+  @override
+  String get blockAuthority =>
+      'Still determining the authority from your location…';
+
+  @override
+  String get confirmReport => 'Confirm your report';
+
+  @override
+  String get sumType => 'Type';
+
+  @override
+  String get sumSeverity => 'Severity';
+
+  @override
+  String get sumAddress => 'Address';
+
+  @override
+  String get sumAuthority => 'Authority';
+
+  @override
+  String get sumComplaint => 'Complaint';
+
+  @override
+  String get noneDash => '— (none)';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get notLoggedIn => 'You\'re not logged in — log in again to report.';
+
+  @override
+  String ownDuplicate(String id) {
+    return 'You already reported this hazard ($id).';
+  }
+
+  @override
+  String get saveFailedTitle => 'Couldn\'t save the report';
+
+  @override
+  String errorDetail(String error) {
+    return 'Error: $error';
+  }
+
+  @override
+  String get savedNoSync => 'Saved on phone. (Online sync is not available.)';
+
+  @override
+  String get savedOffline =>
+      'Saved on phone — will upload when you\'re online.';
+
+  @override
+  String uploadedTo(String authority) {
+    return 'Uploaded to $authority.';
+  }
+
+  @override
+  String uploadFailed(String error) {
+    return 'Saved on phone, upload failed: $error (it will retry automatically).';
+  }
+
+  @override
+  String get uploadFailedUnknown => 'not signed in to the server, or timed out';
+
+  @override
+  String mergedBody(String id, String n) {
+    return 'This hazard was already reported nearby ($id). Your report was added as a confirmation — now confirmed by $n reports.';
+  }
+
+  @override
+  String manualSentBody(String authority) {
+    return 'Sent to $authority for manual review. An officer will set the hazard type and severity.';
+  }
+
+  @override
+  String sentBody(String authority) {
+    return 'Sent to $authority. Status: Waiting for review. It appears on the hazard map once an officer accepts it.';
+  }
+
+  @override
+  String get notPersisted =>
+      '⚠️ Couldn\'t confirm it was written to phone storage — keep the app open until it uploads.';
+
+  @override
+  String get reportSubmitted => 'Report submitted';
+
+  @override
+  String get viewInMyReports => 'View in My Reports';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get unknownManual => 'Unknown — manual review';
+
+  @override
+  String lookingUpAddress(String coords) {
+    return '$coords (looking up address…)';
+  }
+
+  @override
+  String get reportTitle => 'Report Road Hazard';
+
+  @override
+  String get reportIntro =>
+      'Take a clear photo of the hazard on site — camera only, not from the gallery. The AI decides the type and severity; your location is added automatically.';
+
+  @override
+  String get takePhoto => 'Take photo';
+
+  @override
+  String photoValidFor(String time, String min) {
+    return '📷 $time · valid for $min min';
+  }
+
+  @override
+  String get analyzingPhoto => 'Analyzing photo…';
+
+  @override
+  String get hazardCategoryAi => 'Hazard Category (AI)';
+
+  @override
+  String hazardsFoundMostSevere(String n) {
+    return '$n hazards found — the most severe is used.';
+  }
+
+  @override
+  String get severityAi => 'Severity (AI)';
+
+  @override
+  String why(String text) {
+    return 'Why: $text';
+  }
+
+  @override
+  String get aiFailedTitle => 'AI analysis failed';
+
+  @override
+  String get noHazardDetected => 'No hazard detected';
+
+  @override
+  String get retakeOrManual =>
+      'Retake the photo, or send it for manual review.';
+
+  @override
+  String get retakeCloser => 'Retake the photo closer and in good light.';
+
+  @override
+  String get sendManualReview => 'Send for manual review';
+
+  @override
+  String get manualReviewSub =>
+      'An officer will check the photo and set the type and severity.';
+
+  @override
+  String get locationWord => 'Location';
+
+  @override
+  String get whereSeen => 'Where the hazard was seen';
+
+  @override
+  String yourLocationAcc(String acc) {
+    return 'Your location · ±$acc m';
+  }
+
+  @override
+  String get useCurrentLocation =>
+      'GPS was weak then — use my current location';
+
+  @override
+  String waitBetterGps(String max) {
+    return 'Wait for better GPS (need ≤ $max m)';
+  }
+
+  @override
+  String get authorityWord => 'Authority';
+
+  @override
+  String get detectedFromLocation => 'Detected from your location…';
+
+  @override
+  String get complaintLabel => 'Complaint (optional, but it helps the officer)';
+
+  @override
+  String get complaintHint =>
+      'Describe the problem — how long, who is affected…';
+
+  @override
+  String get submitting => 'Submitting…';
+
+  @override
+  String get reviewAndSubmit => 'REVIEW & SUBMIT';
+
+  @override
+  String savedToRecent(String type) {
+    return '$type saved to Recent detections';
+  }
+
+  @override
+  String get stopVehicleFirst =>
+      'Stop the vehicle first — then report from Recent detections';
+
+  @override
+  String get couldntCapture => 'Couldn\'t capture a photo';
+
+  @override
+  String get reportSubmittedTick => '✓ Report submitted';
+
+  @override
+  String voiceAlertsLang(String lang) {
+    return 'Voice alerts: $lang (this session)';
+  }
+
+  @override
+  String get banglaVoiceMissing =>
+      'Bangla voice isn\'t installed on this phone — using English. Install it in Settings › Text-to-speech.';
+
+  @override
+  String get modelFailedDetectionOff =>
+      'AI model failed to load — detection is off';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String modelFailedShort(String error) {
+    return 'Model failed: $error';
+  }
+
+  @override
+  String get loadingModel => 'Loading model…';
+
+  @override
+  String get startingDashcam => 'Starting the dashcam…';
+
+  @override
+  String sensitivity(String pct) {
+    return 'Sens $pct%';
+  }
+
+  @override
+  String get stopToReport => 'Stop to report';
+
+  @override
+  String warningAhead(String type) {
+    return 'WARNING: $type ahead!';
+  }
+
+  @override
+  String dashcamCardDetail(String sev, String pct, String model) {
+    return 'Severity $sev/5 • AI $pct% • model $model • Keep a safe distance';
+  }
+
+  @override
+  String get savedReportWhenStop =>
+      'Saved to Recent detections — report it when you stop';
+
+  @override
+  String get frameTooDark => 'Too dark / camera covered';
+
+  @override
+  String get frameUniform => 'View too uniform / camera covered';
+
+  @override
+  String get blurTitle => 'Blur faces & number plates';
+
+  @override
+  String get blurUndo => 'Undo';
+
+  @override
+  String get blurHint =>
+      'Drag over a number plate or anything private to blur it, or tap to add a box. Faces found by the phone are blurred automatically.';
+
+  @override
+  String get blurFaceLocked => 'Face — always blurred';
+
+  @override
+  String get blurRemove => 'Remove this blur';
+
+  @override
+  String blurCounts(String faces, String areas) {
+    return '$faces faces · $areas areas blurred';
+  }
+
+  @override
+  String get blurDone => 'Done';
+
+  @override
+  String get blurAreasButton => 'Blur faces / number plates';
+
+  @override
+  String facesBlurredNote(String n) {
+    return '$n face(s) blurred automatically';
+  }
+
+  @override
+  String get noFacesFound =>
+      'No faces found — blur number plates yourself if visible';
+
+  @override
+  String get faceCheckFailed =>
+      'Couldn\'t check for faces — if people are visible, blur them yourself';
+
+  @override
+  String get privacyOnlyBlurredUploaded =>
+      'Only the blurred photo is uploaded. The original stays on this phone and is deleted after sending.';
+
+  @override
+  String get officerBlurButton => 'Blur an area';
+
+  @override
+  String get officerBlurSaved =>
+      'Blurred photo saved — the old photo is deleted from the server after upload.';
+
+  @override
+  String get photoNotAvailable =>
+      'The photo isn\'t available on this phone yet.';
+
+  @override
+  String get privacyTitle => 'Privacy';
+
+  @override
+  String get privCollectTitle => 'What we collect';
+
+  @override
+  String get privCollectBody =>
+      '• A photo of the hazard — faces are blurred on your phone, and you can blur number plates.\n• The GPS location of the hazard, its accuracy and the time.\n• Your complaint text, if you write one.\n• The AI\'s result for the photo.\n• Your account email and name.\n• When you tap “I see it too”: your GPS position at that moment.';
+
+  @override
+  String get privWhyTitle => 'Why';
+
+  @override
+  String get privWhyBody =>
+      'To send each complaint to the right city corporation, to let officers find and fix the hazard, to stop fake or duplicate reports, and to warn other road users about accepted hazards.';
+
+  @override
+  String get privWhoTitle => 'Who can see it';
+
+  @override
+  String get privWhoBody =>
+      '• Officers of the responsible city corporation: the full report.\n• Other NogorSheba users: the hazard, its blurred photo, address and status — never your name or email.\n• Nobody else. Your data is not sold or shared with advertisers.\nData is stored in Google Firebase (Firestore).';
+
+  @override
+  String get privHowLongTitle => 'How long it is kept';
+
+  @override
+  String privHowLongBody(String days) {
+    return '• Original, unblurred photos: only on your phone, deleted as soon as the report is sent.\n• Dashcam “Recent detections”: on your phone only, deleted after $days days.\n• Reports on the server: until you delete them or your account. Deleting your account removes your pending reports; reports the city already accepted stay as a public record of the hazard, with your name and complaint text removed.';
+  }
+
+  @override
+  String get privAiTitle => 'Improving the AI';
+
+  @override
+  String get privAiToggle => 'Use my report photos to improve the AI';
+
+  @override
+  String get privAiToggleSub =>
+      'Off by default. Applies to reports you send from now on; only the blurred photos are used.';
+
+  @override
+  String get privDeleteTitle => 'Delete my account and data';
+
+  @override
+  String get privDeleteBody =>
+      'Removes your account, your pending reports and their photos, your “I see it too” confirmations and everything stored on this phone. Accepted reports stay as public hazard records without your name or text. This cannot be undone.';
+
+  @override
+  String get privDeleteButton => 'Delete my account and data';
+
+  @override
+  String get privDeleteConfirmTitle => 'Delete everything?';
+
+  @override
+  String get privDeleteConfirmBody =>
+      'Enter your password to confirm. You need to be online.';
+
+  @override
+  String get privDeleteGo => 'Delete permanently';
+
+  @override
+  String get privDeleting => 'Deleting…';
+
+  @override
+  String get privDeleted => 'Your account and data were deleted.';
+
+  @override
+  String privDeleteFailed(String error) {
+    return 'Couldn\'t delete: $error';
+  }
+
+  @override
+  String get privDeleteOffline =>
+      'You\'re offline — connect to the internet to delete your account.';
+
+  @override
+  String get privOfficerNote =>
+      'Officer accounts are managed by your city corporation\'s administrator.';
+
+  @override
+  String get aiConsentLine =>
+      'Reporter allowed this photo to be used to improve the AI';
+
+  @override
+  String blurredLine(String faces, String areas) {
+    return '$faces face(s) and $areas area(s) blurred';
+  }
+
+  @override
+  String get deletedUser => 'Deleted user';
+
+  @override
+  String get appVersionRow => 'Version';
+
+  @override
+  String get evalUnlockedSnack => 'Evaluation tools unlocked';
+
+  @override
+  String evalTapsLeft(String n) {
+    return '$n more taps for evaluation tools';
+  }
+
+  @override
+  String get evalToolsTitle => 'Evaluation tools';
+
+  @override
+  String get evalToolsSub =>
+      'For the project report: field test, benchmark, usability survey';
+
+  @override
+  String get evalToolsNote =>
+      'Everything here stays on this phone until you export it as CSV.';
+
+  @override
+  String get exportCsv => 'Export CSV';
+
+  @override
+  String get nothingToExport => 'Nothing recorded yet.';
+
+  @override
+  String get fieldTestTitle => 'Field test';
+
+  @override
+  String get fieldTestSub =>
+      'Photograph real streets and mark what is really there';
+
+  @override
+  String get fieldTestIntro =>
+      'Take a photo, then tap what is really in it. The app records the AI\'s answer, its confidence and speed, GPS and lighting. Photos stay on this phone.';
+
+  @override
+  String get ftTakePhoto => 'Take test photo';
+
+  @override
+  String ftAiSays(String answer) {
+    return 'AI says: $answer';
+  }
+
+  @override
+  String get ftNone => 'No hazard';
+
+  @override
+  String get ftWhatIsThere => 'What is really in the photo?';
+
+  @override
+  String get ftLighting => 'Lighting';
+
+  @override
+  String get ftDay => 'Day';
+
+  @override
+  String get ftNight => 'Night';
+
+  @override
+  String ftSaved(String n) {
+    return 'Saved ($n photos so far)';
+  }
+
+  @override
+  String ftSummary(String n, String pct, String ms) {
+    return '$n photos · $pct% correct · avg $ms ms';
+  }
+
+  @override
+  String get ftCorrect => 'correct';
+
+  @override
+  String get ftWrong => 'wrong';
+
+  @override
+  String get ftDelete => 'Delete this test photo';
+
+  @override
+  String get ftAnalyzing => 'Running the AI…';
+
+  @override
+  String get benchTitle => 'Performance benchmark';
+
+  @override
+  String get benchSub => 'Model speed on 100 frames, battery use while driving';
+
+  @override
+  String benchFramesTitle(String n) {
+    return 'Speed: $n frames';
+  }
+
+  @override
+  String benchFramesBody(String n, String w) {
+    return 'Runs the model on the bundled pothole photo $n times (after $w warm-up runs) and measures each inference.';
+  }
+
+  @override
+  String get benchRun => 'Run';
+
+  @override
+  String benchRunning(String done, String total) {
+    return 'Running… $done/$total';
+  }
+
+  @override
+  String benchResult(String avg, String min, String max, String p95, String fps,
+      String delegate) {
+    return 'avg $avg ms · min $min · max $max · p95 $p95 · ≈$fps FPS · $delegate';
+  }
+
+  @override
+  String benchBatteryTitle(String min) {
+    return 'Battery: $min-minute dashcam session';
+  }
+
+  @override
+  String benchBatteryBody(String min) {
+    return 'Opens the dashcam with detection running for $min minutes and measures the battery drop. Unplug the charger first. iPhones report battery in 1% steps, so a short session is a rough estimate.';
+  }
+
+  @override
+  String get benchStart => 'Start';
+
+  @override
+  String benchBatteryResult(String start, String end, String min, String rate,
+      String avg, String fps) {
+    return 'Battery $start% → $end% in $min min (≈$rate%/hour) · avg $avg ms · $fps FPS';
+  }
+
+  @override
+  String get benchCharging => 'Unplug the charger for a fair battery test.';
+
+  @override
+  String get benchHistory => 'Previous runs';
+
+  @override
+  String benchSessionBanner(String left) {
+    return 'Battery test: $left left';
+  }
+
+  @override
+  String benchSessionStopped(String min) {
+    return 'Battery test stopped early — saved $min minutes.';
+  }
+
+  @override
+  String get susTitle => 'Usability survey (SUS)';
+
+  @override
+  String get susSub => '10 questions · hand the phone to the participant';
+
+  @override
+  String get susIntro =>
+      'Please answer after using NogorSheba. There are no right or wrong answers.';
+
+  @override
+  String susParticipant(String id) {
+    return 'Participant $id';
+  }
+
+  @override
+  String get susQ1 => 'I think that I would like to use this app frequently.';
+
+  @override
+  String get susQ2 => 'I found the app unnecessarily complex.';
+
+  @override
+  String get susQ3 => 'I thought the app was easy to use.';
+
+  @override
+  String get susQ4 =>
+      'I think that I would need the support of a technical person to be able to use this app.';
+
+  @override
+  String get susQ5 =>
+      'I found the various functions in this app were well integrated.';
+
+  @override
+  String get susQ6 => 'I thought there was too much inconsistency in this app.';
+
+  @override
+  String get susQ7 =>
+      'I would imagine that most people would learn to use this app very quickly.';
+
+  @override
+  String get susQ8 => 'I found the app very cumbersome to use.';
+
+  @override
+  String get susQ9 => 'I felt very confident using the app.';
+
+  @override
+  String get susQ10 =>
+      'I needed to learn a lot of things before I could get going with this app.';
+
+  @override
+  String get susScale1 => 'Strongly disagree';
+
+  @override
+  String get susScale2 => 'Disagree';
+
+  @override
+  String get susScale3 => 'Neutral';
+
+  @override
+  String get susScale4 => 'Agree';
+
+  @override
+  String get susScale5 => 'Strongly agree';
+
+  @override
+  String get susSubmit => 'Submit answers';
+
+  @override
+  String susAnswerAll(String n) {
+    return 'Please answer all 10 questions ($n left).';
+  }
+
+  @override
+  String susThanks(String score, String adjective) {
+    return 'Thank you! Score: $score ($adjective)';
+  }
+
+  @override
+  String get susNext => 'Next participant';
+
+  @override
+  String susResults(String n, String mean, String sd) {
+    return '$n responses · mean SUS $mean (SD $sd)';
+  }
+
+  @override
+  String get susStart => 'Start survey';
+
+  @override
+  String susQuestionOf(String n) {
+    return 'Question $n of 10';
+  }
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeNote =>
+      '“System” follows your phone\'s light or dark mode. Camera screens always stay dark.';
+
+  @override
+  String get banglaDigits => 'Bangla digits (১২৩)';
+
+  @override
+  String get banglaDigitsSub =>
+      'Show numbers, dates and times in Bangla digits when the language is Bangla';
+
+  @override
+  String get switchLanguage => 'Switch language';
+
+  @override
+  String get stNoFrame => 'No frame processed yet';
+
+  @override
+  String stSaveFailed(String error) {
+    return 'Save failed: $error';
+  }
+
+  @override
+  String get stRunning => 'Running self-test on the pothole photo…';
+
+  @override
+  String get stTitle => 'Model self-test';
+
+  @override
+  String get stShareInput => 'Share input PNG';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String stFailed(String error) {
+    return 'Self-test failed: $error';
+  }
+
+  @override
+  String get chooseLanguageTitle => 'ভাষা বেছে নিন\nChoose your language';
+
+  @override
+  String get chooseLanguageSub =>
+      'আপনি পরে সেটিংসে বদলাতে পারবেন।\nYou can change it later in Settings.';
+
+  @override
+  String get changeLanguageLink => 'ভাষা বদলান / Change language';
+
+  @override
+  String get loadingProfile => 'Loading your profile…';
+
+  @override
+  String get viewInstructionsAgain => 'View instructions again';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get offPage1Title => 'Your city\'s complaints';
+
+  @override
+  String get offPage1Body =>
+      'Citizens\' reports for your city corporation arrive in the Complaints tab, sorted by priority: severity, how many people confirmed it, and how long it has been open.\n\nThe Overview shows urgent reports and your accountability numbers.';
+
+  @override
+  String get offPage2Title => 'Review and accept';
+
+  @override
+  String get offPage2Body =>
+      'Open a report to see the photo (faces already blurred), the AI\'s suggestion and confidence, the GPS location and the citizen\'s complaint.\n\nIf the AI got the type or severity wrong, correct it — your correction is recorded. To accept, choose “In Progress” and set an expected completion date.';
+
+  @override
+  String get offPage3Title => 'Repair with proof';
+
+  @override
+  String offPage3Body(String m) {
+    return 'When the work is done, choose “Repaired” and take a photo on site — within $m m of the report. Gallery photos are not accepted.\n\nThe citizen is then asked whether it is really fixed. If not, it reopens and counts on your scorecard.';
+  }
+
+  @override
+  String get offPage4Title => 'Not a real hazard?';
+
+  @override
+  String get offPage4Body =>
+      'If a report is wrong, correct its type, or send it back to “Pending” with a note — there is no separate “Rejected” status. Reports whose photo was used before are marked ⚠️.\n\nPhotos and locations are for repair work only. Faces are blurred automatically; use “Blur an area” for number plates.';
+
+  @override
+  String get offConsent => 'I understand';
+
+  @override
+  String get rideLocServiceOff =>
+      'Location Services are off. Turn them on in Settings › Privacy & Security › Location Services.';
+
+  @override
+  String get rideLocDenied =>
+      'NogorSheba needs your location for Ride mode. Tap “Allow location”.';
+
+  @override
+  String get rideLocDeniedForever =>
+      'Location is not allowed for NogorSheba. Open Settings › NogorSheba › Location and choose “While Using the App”.';
+
+  @override
+  String get openSettings => 'Open Settings';
+
+  @override
+  String get allowLocation => 'Allow location';
+
+  @override
+  String get rideCheckingLocation => 'Checking location permission…';
+
+  @override
+  String get rideNoFixYet =>
+      'No GPS fix yet — go outdoors or near a window. Ride mode keeps trying.';
+
+  @override
+  String rideGpsWeak(String m) {
+    return 'GPS is weak (±$m m) — warnings may come late.';
+  }
+
+  @override
+  String get rideActive => 'Ride mode is on';
+
+  @override
+  String get rideNoCached =>
+      'No accepted hazards in the cache yet — Ride mode will still warn when new ones sync.';
+
+  @override
+  String rideNearbyCount(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n hazards nearby',
+      one: '1 hazard nearby',
+      zero: '0 hazards nearby',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rideOpenFailed(String error) {
+    return 'Couldn\'t start Ride mode: $error';
+  }
+}

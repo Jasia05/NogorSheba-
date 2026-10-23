@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "53013977321",
+    "project_id": "nogorsheba-b17ee",
+    "storage_bucket": "nogorsheba-b17ee.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:53013977321:android:389d25d32dd5a601dcf878",
+        "android_client_info": {
+          "package_name": "bd.nogorsheba.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCGSnoonwKrkXrWL_QaqLB8mNBhmGEgfbQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
