@@ -699,6 +699,20 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get myReportsSearchHint =>
+      'রিপোর্ট আইডি, হ্যাজার্ডের ধরন বা জায়গা দিয়ে খুঁজুন';
+
+  @override
+  String get myReportsFilterAll => 'সব';
+
+  @override
+  String get myReportsNoResults =>
+      'আপনার খোঁজ বা বাছাইয়ের সঙ্গে মেলে এমন রিপোর্ট নেই।';
+
+  @override
+  String get clearSearch => 'খোঁজা মুছুন';
+
+  @override
   String get myReportsEmpty => 'আপনি এখনও কোনো হ্যাজার্ড রিপোর্ট করেননি।';
 
   @override

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'test_app.dart';
@@ -134,6 +135,51 @@ void main() {
     expect(appNavigation.takeTabRequest(), AppNavigation.myReportsTab);
 
     hazardStore.removeReports(['CITIZEN-NEW']);
+    await tester.runAsync(authController.logout);
+  });
+
+  testWidgets('My Reports searches and filters statuses together',
+      (tester) async {
+    authController.attachBackend(FakeAuthBackend());
+    await tester.runAsync(() =>
+        authController.signupCitizen('Me', 'filters@example.com', '123456'));
+    final uid = authController.currentUser!.id;
+    for (final (id, status) in [
+      ('FILTER-PENDING', ComplaintStatus.pending),
+      ('FILTER-WORKING', ComplaintStatus.inProgress),
+      ('FILTER-DONE', ComplaintStatus.repaired),
+    ]) {
+      hazardStore.addOrMerge(
+        citizenReport(id, uid, status: status),
+        allowMerge: false,
+      );
+    }
+
+    await tester.pumpWidget(testApp(const MyReportsScreen()));
+    await tester.pump();
+
+    await tester.enterText(
+        find.byKey(const Key('my-reports-search')), 'FILTER-');
+    await tester.pump();
+    final repairedFilter =
+        find.byKey(const ValueKey('my-reports-filter-repaired'));
+    await tester.ensureVisible(repairedFilter);
+    await tester.tap(repairedFilter);
+    await tester.pump();
+    expect(find.textContaining('FILTER-DONE'), findsOneWidget);
+    expect(find.textContaining('FILTER-PENDING'), findsNothing);
+    expect(find.textContaining('FILTER-WORKING'), findsNothing);
+
+    await tester.enterText(
+        find.byKey(const Key('my-reports-search')), 'FILTER-WORKING');
+    await tester.pump();
+    expect(find.textContaining('No reports match'), findsOneWidget);
+
+    final allFilter = find.byKey(const ValueKey('my-reports-filter-all'));
+    await tester.ensureVisible(allFilter);
+    await tester.tap(allFilter);
+    await tester.pump();
+    expect(find.textContaining('FILTER-WORKING'), findsWidgets);
     await tester.runAsync(authController.logout);
   });
 

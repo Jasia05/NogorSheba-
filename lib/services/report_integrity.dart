@@ -59,11 +59,15 @@ HazardReport? findDuplicatePhoto(Iterable<HazardReport> reports, String hash,
 String duplicatePhotoMessage(HazardReport existing) =>
     tr.duplicatePhoto(existing.id);
 
+/// জমার সময় [now]-এর আগের ২৪ ঘণ্টার মধ্যে কি না।
+bool isWithinRollingDay(DateTime submittedAt, DateTime now) {
+  final age = now.difference(submittedAt);
+  return !age.isNegative && age < const Duration(hours: 24);
+}
+
 /// শেষ ২৪ ঘণ্টায় কয়টি জমা হয়েছে।
 int submissionsInLastDay(Iterable<DateTime> submissions, DateTime now) =>
-    submissions
-        .where((t) => now.difference(t) < const Duration(hours: 24))
-        .length;
+    submissions.where((t) => isWithinRollingDay(t, now)).length;
 
 String? dailyLimitProblem(Iterable<DateTime> submissions, DateTime now) {
   final n = submissionsInLastDay(submissions, now);

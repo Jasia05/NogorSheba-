@@ -21,7 +21,7 @@ class SubmissionLog {
   static Future<void> record(String uid, DateTime at) async {
     final prefs = await SharedPreferences.getInstance();
     final recent = (await load(uid))
-        .where((t) => at.difference(t) < const Duration(hours: 24))
+        .where((t) => t.isAfter(at) || isWithinRollingDay(t, at))
         .toList()
       ..add(at);
     await prefs.setStringList(

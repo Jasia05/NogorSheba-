@@ -21,6 +21,9 @@ class MyReportsScreen extends StatefulWidget {
 }
 
 class _MyReportsScreenState extends State<MyReportsScreen> {
+  String _query = '';
+  ComplaintStatus? _statusFilter;
+
   @override
   Widget build(BuildContext context) {
     final userId = authController.currentUser?.id ?? '';
@@ -40,6 +43,21 @@ class _MyReportsScreenState extends State<MyReportsScreen> {
         listenable: Listenable.merge([hazardStore, appNavigation]),
         builder: (context, _) {
           final reports = hazardStore.forReporter(userId);
+          final query = _query.trim().toLowerCase();
+          final visibleReports = reports.where((report) {
+            if (_statusFilter != null && report.status != _statusFilter) {
+              return false;
+            }
+            if (query.isEmpty) return true;
+            return [
+              report.id,
+              report.type.label,
+              report.placeLabel,
+              report.address ?? '',
+              report.streetName,
+              report.ward,
+            ].any((value) => value.toLowerCase().contains(query));
+          }).toList();
           final highlight = appNavigation.highlightReportId;
           final resolved =
               reports.where((h) => h.status == ComplaintStatus.repaired).length;
@@ -71,12 +89,79 @@ class _MyReportsScreenState extends State<MyReportsScreen> {
                           style: TextStyle(color: pal.textMuted),
                         ),
                       )
-                    : ListView.builder(
-                        padding: const EdgeInsets.all(12),
-                        itemCount: reports.length,
-                        itemBuilder: (ctx, i) => _MyReportCard(
-                            report: reports[i],
-                            highlighted: reports[i].id == highlight),
+                    : Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+                            child: TextField(
+                              key: const Key('my-reports-search'),
+                              onChanged: (value) =>
+                                  setState(() => _query = value),
+                              decoration: InputDecoration(
+                                hintText: tr.myReportsSearchHint,
+                                prefixIcon: const Icon(Icons.search_rounded),
+                                suffixIcon: _query.isEmpty
+                                    ? null
+                                    : IconButton(
+                                        tooltip: tr.clearSearch,
+                                        icon: const Icon(Icons.clear_rounded),
+                                        onPressed: () => setState(() {
+                                          _query = '';
+                                        }),
+                                      ),
+                              ),
+                            ),
+                          ),
+                          SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            child: Row(
+                              children: [
+                                ChoiceChip(
+                                  key: const ValueKey('my-reports-filter-all'),
+                                  label: Text(tr.myReportsFilterAll),
+                                  selected: _statusFilter == null,
+                                  onSelected: (_) =>
+                                      setState(() => _statusFilter = null),
+                                ),
+                                for (final status in ComplaintStatus.values)
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 8),
+                                    child: ChoiceChip(
+                                      key: ValueKey(
+                                          'my-reports-filter-${status.name}'),
+                                      label: Text(status.citizenLabel),
+                                      selected: _statusFilter == status,
+                                      onSelected: (_) => setState(
+                                          () => _statusFilter = status),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          Expanded(
+                            child: visibleReports.isEmpty
+                                ? Center(
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(24),
+                                      child: Text(
+                                        tr.myReportsNoResults,
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(color: pal.textMuted),
+                                      ),
+                                    ),
+                                  )
+                                : ListView.builder(
+                                    padding: const EdgeInsets.all(12),
+                                    itemCount: visibleReports.length,
+                                    itemBuilder: (ctx, i) => _MyReportCard(
+                                      report: visibleReports[i],
+                                      highlighted:
+                                          visibleReports[i].id == highlight,
+                                    ),
+                                  ),
+                          ),
+                        ],
                       ),
               ),
             ],
