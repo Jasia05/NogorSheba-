@@ -50,3 +50,34 @@ node_modules/
 
 # Gradle build output
 /android/build/
+
+# Claude Code: personal settings and local secret patterns (never committed)
+.claude/settings.local.json
+.claude/hooks/*.local
+
+# Build output (all platforms)
+build/
+
+# Secrets and signing keys
+.env
+.env.*
+!.env.example
+key.properties
+*.jks
+*.keystore
+service-account*.json
+
+# Local datasets and training runs
+datasets/
+dataset/
+data/raw/
+runs/
+*.zip
+
+# Large model exports — only the app's bundled model is committed
+*.tflite
+*.pt
+*.onnx
+*.h5
+*.mlmodel
+!assets/models/road_hazard_model.tflite
