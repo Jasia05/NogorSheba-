@@ -2436,4 +2436,90 @@ class AppLocalizationsBn extends AppLocalizations {
   String rideOpenFailed(String error) {
     return 'যাত্রা মোড চালু করা যায়নি: $error';
   }
+
+  @override
+  String get toneUrgent => 'জরুরি';
+
+  @override
+  String get statusRejected => 'বাতিল';
+
+  @override
+  String get statusReopened => 'আবার খোলা';
+
+  @override
+  String severityBadge(String level, String n) {
+    return '$level · $n/৫';
+  }
+
+  @override
+  String severityA11y(String level, String n) {
+    return 'গুরুত্ব: $level, ৫-এর মধ্যে $n';
+  }
+
+  @override
+  String statusA11y(String status) {
+    return 'অবস্থা: $status';
+  }
+
+  @override
+  String get stepDone => 'সম্পন্ন';
+
+  @override
+  String get stepCurrent => 'এখনকার ধাপ';
+
+  @override
+  String get stepUpcoming => 'এখনো হয়নি';
+
+  @override
+  String get loadingLabel => 'লোড হচ্ছে…';
+
+  @override
+  String get errorTitle => 'কিছু একটা সমস্যা হয়েছে';
+
+  @override
+  String get errorBodyNetwork => 'ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get emptyComplaintsTitle => 'এখনো কোনো অভিযোগ নেই';
+
+  @override
+  String get emptyComplaintsBody =>
+      'প্রথম অভিযোগ পাঠাতে + রিপোর্ট চাপুন। এক মিনিটের মতো লাগে।';
+
+  @override
+  String get dsTitle => 'ডিজাইন সিস্টেম';
+
+  @override
+  String get dsTypography => 'লেখার মাপ';
+
+  @override
+  String get dsColors => 'অবস্থার রঙ';
+
+  @override
+  String get dsButtons => 'বোতাম';
+
+  @override
+  String get dsStatus => 'অবস্থা ও গুরুত্ব';
+
+  @override
+  String get dsCards => 'রিপোর্ট কার্ড';
+
+  @override
+  String get dsTimeline => 'ধাপের সময়রেখা';
+
+  @override
+  String get dsStates => 'খালি, সমস্যা ও লোড হওয়া';
+
+  @override
+  String get dsSampleTitle => 'রাস্তায় খোলা ম্যানহোল';
+
+  @override
+  String get dsSampleBody =>
+      'কয়েক সেকেন্ডে রাস্তার বিপদ জানান। সিটি কর্পোরেশন আপনার রিপোর্ট দেখে মেরামত করবে।';
+
+  @override
+  String get dsSampleCaption => 'মিরপুর ১০, ঢাকা · ২ ঘণ্টা আগে';
+
+  @override
+  String get dsSampleAddress => 'মিরপুর ১০ গোলচত্বর, ঢাকা';
 }

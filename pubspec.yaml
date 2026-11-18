@@ -53,3 +53,17 @@ flutter:
     - assets/sounds/
     - assets/test/
     - assets/boundaries/
+    - assets/fonts/OFL.txt
+
+  # Bangla-friendly UI font (Bangla + Latin), SIL Open Font License
+  fonts:
+    - family: HindSiliguri
+      fonts:
+        - asset: assets/fonts/HindSiliguri-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/HindSiliguri-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/HindSiliguri-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/HindSiliguri-Bold.ttf
+          weight: 700

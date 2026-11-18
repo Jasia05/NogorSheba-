@@ -37,6 +37,7 @@ List<CameraDescription> availableCamerasList = [];
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerFontLicenses();
   // ভাষা ও অন্যান্য সেটিং (বাংলা তারিখ/সংখ্যার জন্য সব locale-এর ডেটা)
   await appSettings.load();
   await initializeDateFormatting();

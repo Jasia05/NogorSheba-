@@ -30,10 +30,14 @@ class ReportTimeline extends StatelessWidget {
         _ => Icons.circle,
       };
 
+  /// অবস্থার অর্থবহ রঙ: জমা/ফেরত/আবার খোলা = অপেক্ষমাণ (কমলা), গৃহীত = নীল, মেরামত = সবুজ।
   static Color _color(String kind) => switch (kind) {
-        StatusEvent.accepted => pal.warning,
-        StatusEvent.repaired || StatusEvent.fixConfirmed => pal.success,
-        StatusEvent.reopened || StatusEvent.sentBack => pal.danger,
+        StatusEvent.accepted => pal.inProgress,
+        StatusEvent.repaired || StatusEvent.fixConfirmed => pal.resolved,
+        StatusEvent.submitted ||
+        StatusEvent.reopened ||
+        StatusEvent.sentBack =>
+          pal.pending,
         _ => pal.primary,
       };
 

@@ -190,16 +190,16 @@ extension ComplaintStatusInfo on ComplaintStatus {
 
   /// গাঢ় জমিনের রঙ (সাদা আইকন/লেখার নিচে — ম্যাপ মার্কার), দুই মোডে একই।
   Color get strongColor => switch (this) {
-        ComplaintStatus.pending => AppPalette.strongDanger,
-        ComplaintStatus.inProgress => AppPalette.strongWarning,
+        ComplaintStatus.pending => AppPalette.strongWarning,
+        ComplaintStatus.inProgress => AppPalette.strongInfo,
         ComplaintStatus.repaired => AppPalette.strongSuccess,
       };
 
-  /// অবস্থার রঙ (থিম অনুযায়ী): অপেক্ষমাণ = লাল, গৃহীত/চলমান = কমলা, মেরামত = সবুজ।
+  /// অবস্থার রঙ (থিম অনুযায়ী): অপেক্ষমাণ = কমলা, গৃহীত/চলমান = নীল, মেরামত = সবুজ।
   Color get color => switch (this) {
-        ComplaintStatus.pending => pal.danger,
-        ComplaintStatus.inProgress => pal.warning,
-        ComplaintStatus.repaired => pal.success,
+        ComplaintStatus.pending => pal.pending,
+        ComplaintStatus.inProgress => pal.inProgress,
+        ComplaintStatus.repaired => pal.resolved,
       };
 
   IconData get icon {

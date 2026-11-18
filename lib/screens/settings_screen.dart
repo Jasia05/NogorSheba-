@@ -5,6 +5,7 @@ import '../services/notification_service.dart';
 import '../state/app_settings.dart';
 import 'about_ai_screen.dart';
 import 'credits_screen.dart';
+import 'design_system_screen.dart';
 import 'privacy_screen.dart';
 import '../config/app_constants.dart';
 import 'eval/eval_tools_screen.dart';
@@ -132,6 +133,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 title: Text(l.evalToolsTitle, style: _item),
                 subtitle: Text(l.evalToolsSub, style: _sub),
                 onTap: () => EvalToolsScreen.open(context),
+              ),
+            if (appSettings.evalToolsUnlocked)
+              ListTile(
+                leading: Icon(Icons.palette_outlined, color: pal.accent),
+                title: Text(l.dsTitle, style: _item),
+                onTap: () => DesignSystemScreen.open(context),
               ),
             ListTile(
               leading: Icon(Icons.menu_book_rounded, color: pal.primary),

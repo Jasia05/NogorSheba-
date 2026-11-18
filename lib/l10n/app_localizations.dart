@@ -4041,6 +4041,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t start Ride mode: {error}'**
   String rideOpenFailed(String error);
+
+  /// No description provided for @toneUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get toneUrgent;
+
+  /// No description provided for @statusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get statusRejected;
+
+  /// No description provided for @statusReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopened'**
+  String get statusReopened;
+
+  /// No description provided for @severityBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} · {n}/5'**
+  String severityBadge(String level, String n);
+
+  /// No description provided for @severityA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Severity: {level}, {n} out of 5'**
+  String severityA11y(String level, String n);
+
+  /// No description provided for @statusA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Status: {status}'**
+  String statusA11y(String status);
+
+  /// No description provided for @stepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get stepDone;
+
+  /// No description provided for @stepCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current step'**
+  String get stepCurrent;
+
+  /// No description provided for @stepUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get stepUpcoming;
+
+  /// No description provided for @loadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get loadingLabel;
+
+  /// No description provided for @errorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get errorTitle;
+
+  /// No description provided for @errorBodyNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection and try again.'**
+  String get errorBodyNetwork;
+
+  /// No description provided for @emptyComplaintsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No complaints yet'**
+  String get emptyComplaintsTitle;
+
+  /// No description provided for @emptyComplaintsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + Report to send your first one. It takes about a minute.'**
+  String get emptyComplaintsBody;
+
+  /// No description provided for @dsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Design system'**
+  String get dsTitle;
+
+  /// No description provided for @dsTypography.
+  ///
+  /// In en, this message translates to:
+  /// **'Text sizes'**
+  String get dsTypography;
+
+  /// No description provided for @dsColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Status colours'**
+  String get dsColors;
+
+  /// No description provided for @dsButtons.
+  ///
+  /// In en, this message translates to:
+  /// **'Buttons'**
+  String get dsButtons;
+
+  /// No description provided for @dsStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status and severity'**
+  String get dsStatus;
+
+  /// No description provided for @dsCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Report card'**
+  String get dsCards;
+
+  /// No description provided for @dsTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Step timeline'**
+  String get dsTimeline;
+
+  /// No description provided for @dsStates.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty, error and loading'**
+  String get dsStates;
+
+  /// No description provided for @dsSampleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open manhole on the road'**
+  String get dsSampleTitle;
+
+  /// No description provided for @dsSampleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Report road hazards in a few seconds. The city corporation sees your report and fixes it.'**
+  String get dsSampleBody;
+
+  /// No description provided for @dsSampleCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Mirpur 10, Dhaka · 2 hours ago'**
+  String get dsSampleCaption;
+
+  /// No description provided for @dsSampleAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Mirpur 10 roundabout, Dhaka'**
+  String get dsSampleAddress;
 }
 
 class _AppLocalizationsDelegate

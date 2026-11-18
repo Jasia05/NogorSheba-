@@ -2452,4 +2452,91 @@ class AppLocalizationsEn extends AppLocalizations {
   String rideOpenFailed(String error) {
     return 'Couldn\'t start Ride mode: $error';
   }
+
+  @override
+  String get toneUrgent => 'Urgent';
+
+  @override
+  String get statusRejected => 'Rejected';
+
+  @override
+  String get statusReopened => 'Reopened';
+
+  @override
+  String severityBadge(String level, String n) {
+    return '$level · $n/5';
+  }
+
+  @override
+  String severityA11y(String level, String n) {
+    return 'Severity: $level, $n out of 5';
+  }
+
+  @override
+  String statusA11y(String status) {
+    return 'Status: $status';
+  }
+
+  @override
+  String get stepDone => 'Done';
+
+  @override
+  String get stepCurrent => 'Current step';
+
+  @override
+  String get stepUpcoming => 'Not yet';
+
+  @override
+  String get loadingLabel => 'Loading…';
+
+  @override
+  String get errorTitle => 'Something went wrong';
+
+  @override
+  String get errorBodyNetwork =>
+      'Check your internet connection and try again.';
+
+  @override
+  String get emptyComplaintsTitle => 'No complaints yet';
+
+  @override
+  String get emptyComplaintsBody =>
+      'Tap + Report to send your first one. It takes about a minute.';
+
+  @override
+  String get dsTitle => 'Design system';
+
+  @override
+  String get dsTypography => 'Text sizes';
+
+  @override
+  String get dsColors => 'Status colours';
+
+  @override
+  String get dsButtons => 'Buttons';
+
+  @override
+  String get dsStatus => 'Status and severity';
+
+  @override
+  String get dsCards => 'Report card';
+
+  @override
+  String get dsTimeline => 'Step timeline';
+
+  @override
+  String get dsStates => 'Empty, error and loading';
+
+  @override
+  String get dsSampleTitle => 'Open manhole on the road';
+
+  @override
+  String get dsSampleBody =>
+      'Report road hazards in a few seconds. The city corporation sees your report and fixes it.';
+
+  @override
+  String get dsSampleCaption => 'Mirpur 10, Dhaka · 2 hours ago';
+
+  @override
+  String get dsSampleAddress => 'Mirpur 10 roundabout, Dhaka';
 }

@@ -64,6 +64,7 @@ void main() {
             ('success', p.success),
             ('info', p.info),
             ('accent', p.accent),
+            ('neutral', p.neutral),
           ]) {
             expect(contrast(c, bg), greaterThanOrEqualTo(4.5),
                 reason: '$mode $name on $bg');
@@ -98,6 +99,7 @@ void main() {
         AppPalette.strongWarning,
         AppPalette.strongSuccess,
         AppPalette.strongInfo,
+        AppPalette.strongNeutral,
         AppPalette.strongOffline,
       ]) {
         expect(contrast(Colors.white, c), greaterThanOrEqualTo(4.5),

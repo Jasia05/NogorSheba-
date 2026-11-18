@@ -152,7 +152,7 @@ class _ReportDetailsScreenState extends State<ReportDetailsScreen> {
       const SizedBox(height: 8),
       Wrap(spacing: 8, runSpacing: 6, children: [
         AiVerifiedBadge(confidence: r.aiConfidence ?? 0),
-        SeverityIndicator(severity: r.severity),
+        SeverityBadge(severity: r.severity),
       ]),
       AiInfoLine(confidence: r.aiConfidence, modelVersion: r.modelVersion),
       if (r.wasCorrectedByOfficer)

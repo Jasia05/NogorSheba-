@@ -1973,5 +1973,58 @@
         "type": "String"
       }
     }
-  }
+  },
+  "toneUrgent": "Urgent",
+  "statusRejected": "Rejected",
+  "statusReopened": "Reopened",
+  "severityBadge": "{level} · {n}/5",
+  "@severityBadge": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "severityA11y": "Severity: {level}, {n} out of 5",
+  "@severityA11y": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "statusA11y": "Status: {status}",
+  "@statusA11y": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "stepDone": "Done",
+  "stepCurrent": "Current step",
+  "stepUpcoming": "Not yet",
+  "loadingLabel": "Loading…",
+  "errorTitle": "Something went wrong",
+  "errorBodyNetwork": "Check your internet connection and try again.",
+  "emptyComplaintsTitle": "No complaints yet",
+  "emptyComplaintsBody": "Tap + Report to send your first one. It takes about a minute.",
+  "dsTitle": "Design system",
+  "dsTypography": "Text sizes",
+  "dsColors": "Status colours",
+  "dsButtons": "Buttons",
+  "dsStatus": "Status and severity",
+  "dsCards": "Report card",
+  "dsTimeline": "Step timeline",
+  "dsStates": "Empty, error and loading",
+  "dsSampleTitle": "Open manhole on the road",
+  "dsSampleBody": "Report road hazards in a few seconds. The city corporation sees your report and fixes it.",
+  "dsSampleCaption": "Mirpur 10, Dhaka · 2 hours ago",
+  "dsSampleAddress": "Mirpur 10 roundabout, Dhaka"
 }

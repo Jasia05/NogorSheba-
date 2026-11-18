@@ -21,11 +21,14 @@ HazardReport report(String id,
       confidence: 0.9,
       latitude: 23.79,
       longitude: 90.41,
-      timestamp: DateTime(2026, 10, 20),
+      timestamp: _yesterday,
       reporterId: 'me',
       source: source,
       status: status,
     );
+
+/// আজকের সাপেক্ষে (Recent detections ৭ দিনের পুরোনো নিজে মুছে ফেলে, তাই নির্দিষ্ট তারিখ চলবে না)।
+final DateTime _yesterday = DateTime.now().subtract(const Duration(days: 1));
 
 void main() {
   late Directory tmp;
@@ -36,7 +39,7 @@ void main() {
     final reports = HazardStore();
     final recent = RecentDetectionsStore(photoDir: tmp.path);
     final recorder = DashcamRecorder(recent);
-    final t0 = DateTime(2026, 10, 20, 9);
+    final t0 = DateTime(_yesterday.year, _yesterday.month, _yesterday.day, 9);
 
     Future<RecentDetection?> confirm(HazardType type, DateTime at) =>
         recorder.onConfirmed(

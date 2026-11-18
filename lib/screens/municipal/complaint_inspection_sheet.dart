@@ -471,7 +471,7 @@ class _ComplaintInspectionSheetState extends State<_ComplaintInspectionSheet> {
                   label: Text(num0(s)),
                   selected: _severity == s,
                   visualDensity: VisualDensity.compact,
-                  selectedColor: SeverityIndicator.colorFor(s),
+                  selectedColor: severityColor(s),
                   onSelected: (_) => setState(() => _severity = s),
                 ),
             ]),

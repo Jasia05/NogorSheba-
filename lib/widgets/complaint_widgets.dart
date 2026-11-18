@@ -4,44 +4,12 @@ import 'package:flutter/material.dart';
 
 import 'remote_photo.dart';
 
-import '../models/hazard_model.dart';
+// অবস্থার চিপ ও গুরুত্বের ব্যাজ এখন ডিজাইন সিস্টেমে (আগের import-গুলো চালু থাকে)
+export 'ui/status_badges.dart' show StatusChip, SeverityBadge, StatusTone;
+
 import '../l10n/l10n.dart';
 import '../config/app_theme.dart';
-
-class StatusChip extends StatelessWidget {
-  final ComplaintStatus status;
-  final bool citizenView;
-
-  const StatusChip({super.key, required this.status, this.citizenView = false});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: status.color.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: status.color.withValues(alpha: 0.6)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(status.icon, color: status.color, size: 12),
-          const SizedBox(width: 4),
-          Flexible(
-            child: Text(
-              citizenView ? status.citizenLabel : status.shortLabel,
-              style: TextStyle(
-                  color: status.color,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+import '../config/design_tokens.dart';
 
 class AiVerifiedBadge extends StatelessWidget {
   final double confidence;
@@ -80,38 +48,6 @@ class AiVerifiedBadge extends StatelessWidget {
   }
 }
 
-class SeverityIndicator extends StatelessWidget {
-  final int severity;
-  const SeverityIndicator({super.key, required this.severity});
-
-  /// severity-র রঙ (থিম অনুযায়ী, লেখা হিসেবেও পড়ার মতো)।
-  static Color colorFor(int severity) => severityColor(severity);
-
-  @override
-  Widget build(BuildContext context) {
-    final color = colorFor(severity);
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (var i = 1; i <= 5; i++)
-          Container(
-            width: 6,
-            height: 10,
-            margin: const EdgeInsets.only(right: 2),
-            decoration: BoxDecoration(
-              color: i <= severity ? color : pal.outline,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-        const SizedBox(width: 4),
-        Text(severity > 0 ? tr.severityOutOf(num0(severity)) : tr.sevUnrated,
-            style: TextStyle(
-                color: color, fontSize: 12, fontWeight: FontWeight.bold)),
-      ],
-    );
-  }
-}
-
 /// রিপোর্টের ছবি থাকলে ছবি, না থাকলে hazard type আইকন।
 class ComplaintThumbnail extends StatelessWidget {
   final String? photoPath;
@@ -138,7 +74,7 @@ class ComplaintThumbnail extends StatelessWidget {
     final icon = Icon(fallbackIcon,
         color: pal.primary.withValues(alpha: 0.6), size: size * 0.5);
     return ClipRRect(
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: Radii.mdAll,
       child: Container(
         width: width ?? size,
         height: size,

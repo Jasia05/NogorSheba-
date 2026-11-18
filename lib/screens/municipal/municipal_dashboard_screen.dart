@@ -599,7 +599,7 @@ class _ComplaintCard extends StatelessWidget {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         AiVerifiedBadge(confidence: c.confidence),
-                        SeverityIndicator(severity: c.severity),
+                        SeverityBadge(severity: c.severity),
                         if (c.witnessCount + c.confirmationCount > 1)
                           Text(
                               tr.peopleConfirmed(num0(

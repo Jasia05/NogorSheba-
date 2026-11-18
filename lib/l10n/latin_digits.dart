@@ -2140,4 +2140,85 @@ class LatinDigitsLocalizations extends AppLocalizations {
   @override
   String rideOpenFailed(String error) =>
       latinDigits(_b.rideOpenFailed(error));
+
+  @override
+  String get toneUrgent => latinDigits(_b.toneUrgent);
+
+  @override
+  String get statusRejected => latinDigits(_b.statusRejected);
+
+  @override
+  String get statusReopened => latinDigits(_b.statusReopened);
+
+  @override
+  String severityBadge(String level, String n) =>
+      latinDigits(_b.severityBadge(level, n));
+
+  @override
+  String severityA11y(String level, String n) =>
+      latinDigits(_b.severityA11y(level, n));
+
+  @override
+  String statusA11y(String status) =>
+      latinDigits(_b.statusA11y(status));
+
+  @override
+  String get stepDone => latinDigits(_b.stepDone);
+
+  @override
+  String get stepCurrent => latinDigits(_b.stepCurrent);
+
+  @override
+  String get stepUpcoming => latinDigits(_b.stepUpcoming);
+
+  @override
+  String get loadingLabel => latinDigits(_b.loadingLabel);
+
+  @override
+  String get errorTitle => latinDigits(_b.errorTitle);
+
+  @override
+  String get errorBodyNetwork => latinDigits(_b.errorBodyNetwork);
+
+  @override
+  String get emptyComplaintsTitle => latinDigits(_b.emptyComplaintsTitle);
+
+  @override
+  String get emptyComplaintsBody => latinDigits(_b.emptyComplaintsBody);
+
+  @override
+  String get dsTitle => latinDigits(_b.dsTitle);
+
+  @override
+  String get dsTypography => latinDigits(_b.dsTypography);
+
+  @override
+  String get dsColors => latinDigits(_b.dsColors);
+
+  @override
+  String get dsButtons => latinDigits(_b.dsButtons);
+
+  @override
+  String get dsStatus => latinDigits(_b.dsStatus);
+
+  @override
+  String get dsCards => latinDigits(_b.dsCards);
+
+  @override
+  String get dsTimeline => latinDigits(_b.dsTimeline);
+
+  @override
+  String get dsStates => latinDigits(_b.dsStates);
+
+  @override
+  String get dsSampleTitle => latinDigits(_b.dsSampleTitle);
+
+  @override
+  String get dsSampleBody => latinDigits(_b.dsSampleBody);
+
+  @override
+  String get dsSampleCaption => latinDigits(_b.dsSampleCaption);
+
+  @override
+  String get dsSampleAddress => latinDigits(_b.dsSampleAddress);
 }
