@@ -4,6 +4,7 @@ import '../../models/user_role.dart';
 import '../../l10n/l10n.dart';
 import '../../state/auth_controller.dart';
 import '../../config/app_theme.dart';
+import '../../widgets/backend_status_banner.dart';
 import '../../widgets/language_toggle.dart';
 
 class AuthScreen extends StatelessWidget {
@@ -38,6 +39,8 @@ class AuthScreen extends StatelessWidget {
                 style: TextStyle(color: pal.textMuted, fontSize: 14),
               ),
               const SizedBox(height: 20),
+              // সার্ভারে যুক্ত না হলে কারণ ও "আবার চেষ্টা করুন"
+              const BackendStatusBanner(),
               Container(
                 margin: const EdgeInsets.symmetric(horizontal: 20),
                 decoration: BoxDecoration(

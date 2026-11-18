@@ -7,6 +7,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'config/app_theme.dart';
+import 'config/platform_features.dart';
 import 'firebase_options.dart';
 import 'l10n/l10n.dart';
 
@@ -17,6 +18,7 @@ import 'screens/onboarding_screen.dart';
 import 'screens/municipal/municipal_dashboard_screen.dart';
 import 'services/address_service.dart';
 import 'services/authority_locator.dart';
+import 'services/backend_connection.dart';
 import 'services/firebase_auth_backend.dart';
 import 'services/firebase_sync_backend.dart';
 import 'services/model_debug.dart';
@@ -41,10 +43,13 @@ Future<void> main() async {
   // ভাষা ও অন্যান্য সেটিং (বাংলা তারিখ/সংখ্যার জন্য সব locale-এর ডেটা)
   await appSettings.load();
   await initializeDateFormatting();
-  try {
-    availableCamerasList = await availableCameras();
-  } catch (e) {
-    debugPrint("Camera error: $e");
+  // ক্যামেরা শুধু ফোনে (ডেস্কটপে camera প্লাগইন নেই)
+  if (PlatformFeatures.camera) {
+    try {
+      availableCamerasList = await availableCameras();
+    } catch (e) {
+      debugPrint("Camera error: $e");
+    }
   }
   // সিটি কর্পোরেশনের সীমানা (অফলাইন, GPS → authority)
   try {
@@ -74,38 +79,48 @@ Future<void> main() async {
   } catch (e) {
     debugPrint("⚠️ Legacy dashcam migration failed: $e");
   }
-  // Firebase: লগইন ও sync। ব্যর্থ হলেও ডিটেকশন/অ্যালার্ট/সেভ অফলাইনে চলে।
-  try {
+  // Firebase: লগইন ও sync। ব্যর্থ হলেও ডিটেকশন/অ্যালার্ট/সেভ অফলাইনে চলে;
+  // লগইন স্ক্রিন কারণসহ বার্তা ও "আবার চেষ্টা করুন" দেখায়।
+  backendConnection.connector = _connectFirebase;
+  await backendConnection.connect();
+  runApp(const RoadHazardApp());
+  // মডেল আগেভাগে লোড (ড্যাশক্যাম/রিপোর্ট খোলার আগেই প্রস্তুত; ব্যর্থতা শুরুতেই লগে)
+  if (PlatformFeatures.onDeviceAi) await TFLiteService().loadModel();
+  // `flutter run --dart-define=NOGORSHEBA_SELFTEST=true`: চালুর সময় self-test লগে
+  if (const bool.fromEnvironment('NOGORSHEBA_SELFTEST')) {
+    runModelSelfTest().then((_) {},
+        onError: (Object e) => debugPrint("🧪 Self-test failed: $e"));
+  }
+}
+
+/// Firebase-এর সাথে যুক্ত হওয়া। "আবার চেষ্টা করুন"-এ আবার চলে, তাই আগে সফল
+/// হওয়া অংশ (init, sync) দ্বিতীয়বার করে না। ব্যর্থ হলে ছোড়ে — কারণ
+/// [backendConnection] ঠিক করে।
+Future<void> _connectFirebase() async {
+  if (Firebase.apps.isEmpty) {
     await Firebase.initializeApp(
         options: DefaultFirebaseOptions.currentPlatform);
     // লোকাল সংরক্ষণ Hive-এ; Firestore-এর নিজস্ব offline cache দরকার নেই
     FirebaseFirestore.instance.settings =
         const Settings(persistenceEnabled: false);
-    authController.attachBackend(FirebaseAuthBackend());
-    // ব্যবহারকারী-ভিত্তিক ভাষা ও নির্দেশনার অবস্থা (users/{uid})
-    profileController.backend = FirebaseProfileBackend();
-    await authController.restoreSession();
-    final sync = syncService = SyncService(
+  }
+  authController.attachBackend(FirebaseAuthBackend());
+  // ব্যবহারকারী-ভিত্তিক ভাষা ও নির্দেশনার অবস্থা (users/{uid})
+  profileController.backend = FirebaseProfileBackend();
+  await authController.restoreSession();
+  if (syncService == null) {
+    final sync = SyncService(
       hazardStore,
       FirebaseSyncBackend(),
       resolveAddress: (lat, lng) async =>
           (await AddressService.instance.reverseGeocode(lat, lng))?.address,
     );
     await sync.start();
+    syncService = sync;
     // লগইন করলেই sync
     authController.addListener(() {
       if (authController.isLoggedIn) sync.syncNow();
     });
-  } catch (e) {
-    debugPrint("⚠️ Firebase unavailable: $e");
-  }
-  runApp(const RoadHazardApp());
-  // মডেল আগেভাগে লোড (ড্যাশক্যাম/রিপোর্ট খোলার আগেই প্রস্তুত; ব্যর্থতা শুরুতেই লগে)
-  await TFLiteService().loadModel();
-  // `flutter run --dart-define=NOGORSHEBA_SELFTEST=true`: চালুর সময় self-test লগে
-  if (const bool.fromEnvironment('NOGORSHEBA_SELFTEST')) {
-    runModelSelfTest().then((_) {},
-        onError: (Object e) => debugPrint("🧪 Self-test failed: $e"));
   }
 }
 

@@ -21,8 +21,17 @@
           "projectId": "nogorsheba-b17ee",
           "configurations": {
             "android": "1:53013977321:android:389d25d32dd5a601dcf878",
-            "ios": "1:53013977321:ios:019f12eab3b1bb9edcf878"
+            "ios": "1:53013977321:ios:019f12eab3b1bb9edcf878",
+            "macos": "1:53013977321:ios:019f12eab3b1bb9edcf878"
           }
+        }
+      },
+      "macos": {
+        "default": {
+          "projectId": "nogorsheba-b17ee",
+          "appId": "1:53013977321:ios:019f12eab3b1bb9edcf878",
+          "uploadDebugSymbols": false,
+          "fileOutput": "macos/Runner/GoogleService-Info.plist"
         }
       }
     }

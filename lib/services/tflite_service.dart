@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
 
 import '../config/app_constants.dart';
+import '../config/platform_features.dart';
 import '../models/hazard_model.dart';
 import 'detector_worker.dart';
 import '../l10n/l10n.dart';
@@ -56,6 +57,11 @@ class TFLiteService {
   }
 
   Future<void> _load() async {
+    // ডেস্কটপে TFLite-এর নেটিভ লাইব্রেরি নেই — ডিটেকশন শুধু ফোনে
+    if (!PlatformFeatures.onDeviceAi) {
+      _loadError = tr.phoneOnlyTitle;
+      return;
+    }
     try {
       _labels = await _loadLabels();
       final worker = _worker ??= await DetectorWorker.spawn();

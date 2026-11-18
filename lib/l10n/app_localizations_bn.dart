@@ -274,7 +274,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get authUnavailable =>
-      'অনলাইন সেবা পাওয়া যাচ্ছে না। সংযোগ দেখে অ্যাপ আবার চালু করুন।';
+      'অনলাইন সেবা এখন পাওয়া যাচ্ছে না। “আবার চেষ্টা করুন” চাপুন।';
 
   @override
   String get vEnterEmail => 'আপনার ইমেইল দিন';
@@ -2522,4 +2522,48 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get dsSampleAddress => 'মিরপুর ১০ গোলচত্বর, ঢাকা';
+
+  @override
+  String get backendNoInternet =>
+      'ইন্টারনেট সংযোগ নেই। ওয়াই-ফাই বা মোবাইল ডেটা দেখে “আবার চেষ্টা করুন” চাপুন।';
+
+  @override
+  String backendNotConfigured(String platform) {
+    return 'এই ডিভাইসে ($platform) অ্যাপটি নগরসেবা সার্ভারের সাথে যুক্ত হওয়ার মতো সেটআপ করা নেই। সমস্যা আপনার ইন্টারনেটে নয় — ফোনের অ্যাপ ব্যবহার করুন, অথবা অ্যাপের ডেভেলপারকে জানান।';
+  }
+
+  @override
+  String get backendServer =>
+      'নগরসেবা সার্ভার সাড়া দিচ্ছে না। আপনার ইন্টারনেট ঠিক আছে — একটু পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get backendConnecting => 'সার্ভারের সাথে যুক্ত হচ্ছে…';
+
+  @override
+  String get tryAgain => 'আবার চেষ্টা করুন';
+
+  @override
+  String get technicalDetails => 'কারিগরি বিবরণ';
+
+  @override
+  String get phoneOnlyTitle => 'ফোনের অ্যাপে পাওয়া যাবে';
+
+  @override
+  String get phoneOnlyDashcam =>
+      'ড্যাশক্যাম চলার পথে ফোনের ক্যামেরা ও ফোনের ভেতরের AI দিয়ে বিপদ খোঁজে। এটি ব্যবহার করতে ফোনে নগরসেবা খুলুন।';
+
+  @override
+  String get phoneOnlyReport =>
+      'রিপোর্টের জন্য ঘটনাস্থলে ফোনের ক্যামেরা ও GPS দিয়ে তোলা ছবি লাগে। বিপদ জানাতে ফোনে নগরসেবা খুলুন।';
+
+  @override
+  String get phoneOnlyRide => 'যাত্রা মোড ফোনে, চলার পথে কাজ করে।';
+
+  @override
+  String get phoneOnlyWhatWorks =>
+      'এই কম্পিউটারে আপনি লগইন, ম্যাপ দেখা, নিজের অভিযোগের খোঁজ রাখা ও কর্মকর্তার ড্যাশবোর্ড ব্যবহার করতে পারবেন।';
+
+  @override
+  String get phoneOnlyProof =>
+      'অভিযোগ “মেরামত হয়েছে” করতে ঘটনাস্থলে ফোনের অ্যাপ দিয়ে প্রমাণের ছবি তুলতে হয়। বাকি সব কাজ এখানে করা যায়।';
 }

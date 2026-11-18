@@ -274,7 +274,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authUnavailable =>
-      'Online services are unavailable. Check your connection and restart the app.';
+      'Online services aren\'t available right now. Tap “Try again”.';
 
   @override
   String get vEnterEmail => 'Enter your email';
@@ -2539,4 +2539,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dsSampleAddress => 'Mirpur 10 roundabout, Dhaka';
+
+  @override
+  String get backendNoInternet =>
+      'No internet connection. Check your Wi-Fi or mobile data, then tap “Try again”.';
+
+  @override
+  String backendNotConfigured(String platform) {
+    return 'This version of the app isn\'t set up to connect to the NogorSheba server on this device ($platform). Your internet is not the problem — please use the phone app, or tell the app\'s developer.';
+  }
+
+  @override
+  String get backendServer =>
+      'The NogorSheba server isn\'t responding. Your internet is working — please try again in a moment.';
+
+  @override
+  String get backendConnecting => 'Connecting to the server…';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get technicalDetails => 'Technical details';
+
+  @override
+  String get phoneOnlyTitle => 'Available in the phone app';
+
+  @override
+  String get phoneOnlyDashcam =>
+      'The dashcam uses your phone\'s camera and on-device AI to spot hazards while you travel. Open NogorSheba on your phone to use it.';
+
+  @override
+  String get phoneOnlyReport =>
+      'A report needs a photo taken on the spot with your phone\'s camera and GPS. Open NogorSheba on your phone to report a hazard.';
+
+  @override
+  String get phoneOnlyRide => 'Ride mode works on your phone while you travel.';
+
+  @override
+  String get phoneOnlyWhatWorks =>
+      'On this computer you can sign in, see the map, follow your complaints and use the officer dashboard.';
+
+  @override
+  String get phoneOnlyProof =>
+      'Marking a complaint repaired needs a proof photo taken on site with the phone app. Everything else works here.';
 }

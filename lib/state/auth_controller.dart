@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/user_role.dart';
 import '../l10n/l10n.dart';
+import '../services/backend_connection.dart';
 
 class AuthException implements Exception {
   final String message;
@@ -60,7 +61,10 @@ class AuthController extends ChangeNotifier {
   AuthBackend get _auth {
     final b = _backend;
     if (b == null) {
-      throw AuthException(tr.authUnavailable);
+      // কারণ জানা থাকলে সেটাই (ইন্টারনেট নেই / সেটআপ নেই / সার্ভার)
+      throw AuthException(backendConnection.problem != null
+          ? backendConnection.message
+          : tr.authUnavailable);
     }
     return b;
   }

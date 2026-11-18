@@ -207,7 +207,7 @@
       }
     }
   },
-  "authUnavailable": "Online services are unavailable. Check your connection and restart the app.",
+  "authUnavailable": "Online services aren't available right now. Tap “Try again”.",
   "vEnterEmail": "Enter your email",
   "vValidEmail": "Enter a valid email",
   "vOfficialEmail": "Enter your official email",
@@ -2026,5 +2026,24 @@
   "dsSampleTitle": "Open manhole on the road",
   "dsSampleBody": "Report road hazards in a few seconds. The city corporation sees your report and fixes it.",
   "dsSampleCaption": "Mirpur 10, Dhaka · 2 hours ago",
-  "dsSampleAddress": "Mirpur 10 roundabout, Dhaka"
+  "dsSampleAddress": "Mirpur 10 roundabout, Dhaka",
+  "backendNoInternet": "No internet connection. Check your Wi-Fi or mobile data, then tap “Try again”.",
+  "backendNotConfigured": "This version of the app isn't set up to connect to the NogorSheba server on this device ({platform}). Your internet is not the problem — please use the phone app, or tell the app's developer.",
+  "@backendNotConfigured": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "backendServer": "The NogorSheba server isn't responding. Your internet is working — please try again in a moment.",
+  "backendConnecting": "Connecting to the server…",
+  "tryAgain": "Try again",
+  "technicalDetails": "Technical details",
+  "phoneOnlyTitle": "Available in the phone app",
+  "phoneOnlyDashcam": "The dashcam uses your phone's camera and on-device AI to spot hazards while you travel. Open NogorSheba on your phone to use it.",
+  "phoneOnlyReport": "A report needs a photo taken on the spot with your phone's camera and GPS. Open NogorSheba on your phone to report a hazard.",
+  "phoneOnlyRide": "Ride mode works on your phone while you travel.",
+  "phoneOnlyWhatWorks": "On this computer you can sign in, see the map, follow your complaints and use the officer dashboard.",
+  "phoneOnlyProof": "Marking a complaint repaired needs a proof photo taken on site with the phone app. Everything else works here."
 }

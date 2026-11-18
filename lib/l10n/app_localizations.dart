@@ -545,7 +545,7 @@ abstract class AppLocalizations {
   /// No description provided for @authUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Online services are unavailable. Check your connection and restart the app.'**
+  /// **'Online services aren\'t available right now. Tap “Try again”.'**
   String get authUnavailable;
 
   /// No description provided for @vEnterEmail.
@@ -4197,6 +4197,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mirpur 10 roundabout, Dhaka'**
   String get dsSampleAddress;
+
+  /// No description provided for @backendNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Check your Wi-Fi or mobile data, then tap “Try again”.'**
+  String get backendNoInternet;
+
+  /// No description provided for @backendNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'This version of the app isn\'t set up to connect to the NogorSheba server on this device ({platform}). Your internet is not the problem — please use the phone app, or tell the app\'s developer.'**
+  String backendNotConfigured(String platform);
+
+  /// No description provided for @backendServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The NogorSheba server isn\'t responding. Your internet is working — please try again in a moment.'**
+  String get backendServer;
+
+  /// No description provided for @backendConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to the server…'**
+  String get backendConnecting;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @technicalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical details'**
+  String get technicalDetails;
+
+  /// No description provided for @phoneOnlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Available in the phone app'**
+  String get phoneOnlyTitle;
+
+  /// No description provided for @phoneOnlyDashcam.
+  ///
+  /// In en, this message translates to:
+  /// **'The dashcam uses your phone\'s camera and on-device AI to spot hazards while you travel. Open NogorSheba on your phone to use it.'**
+  String get phoneOnlyDashcam;
+
+  /// No description provided for @phoneOnlyReport.
+  ///
+  /// In en, this message translates to:
+  /// **'A report needs a photo taken on the spot with your phone\'s camera and GPS. Open NogorSheba on your phone to report a hazard.'**
+  String get phoneOnlyReport;
+
+  /// No description provided for @phoneOnlyRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride mode works on your phone while you travel.'**
+  String get phoneOnlyRide;
+
+  /// No description provided for @phoneOnlyWhatWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'On this computer you can sign in, see the map, follow your complaints and use the officer dashboard.'**
+  String get phoneOnlyWhatWorks;
+
+  /// No description provided for @phoneOnlyProof.
+  ///
+  /// In en, this message translates to:
+  /// **'Marking a complaint repaired needs a proof photo taken on site with the phone app. Everything else works here.'**
+  String get phoneOnlyProof;
 }
 
 class _AppLocalizationsDelegate

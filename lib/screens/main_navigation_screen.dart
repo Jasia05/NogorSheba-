@@ -12,6 +12,8 @@ import 'my_reports_screen.dart';
 import 'report_details_screen.dart';
 import '../widgets/sync_widgets.dart';
 import '../config/app_theme.dart';
+import '../config/platform_features.dart';
+import '../widgets/phone_only_notice.dart';
 
 /// Citizen / General User shell.
 
@@ -68,11 +70,20 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         onStartDashcam: () => setState(() => _currentIndex = 1),
         onReportHazard: () => setState(() => _currentIndex = 3),
       ),
-      LiveDashcamScreen(cameras: widget.cameras),
+      // ডেস্কটপে ক্যামেরা/AI নেই: কেন, আর এখানে কী করা যায়
+      if (PlatformFeatures.dashcam)
+        LiveDashcamScreen(cameras: widget.cameras)
+      else
+        PhoneOnlyNotice(
+            icon: Icons.videocam_off_rounded, message: l.phoneOnlyDashcam),
       const HazardMapScreen(),
-      CitizenReportScreen(
-          onSubmitted: () =>
-              setState(() => _currentIndex = AppNavigation.myReportsTab)),
+      if (PlatformFeatures.camera)
+        CitizenReportScreen(
+            onSubmitted: () =>
+                setState(() => _currentIndex = AppNavigation.myReportsTab))
+      else
+        PhoneOnlyNotice(
+            icon: Icons.no_photography_rounded, message: l.phoneOnlyReport),
       const MyReportsScreen(),
     ];
 

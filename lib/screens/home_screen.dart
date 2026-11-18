@@ -15,6 +15,7 @@ import 'ride_mode_screen.dart';
 import 'settings_screen.dart';
 import '../config/app_theme.dart';
 import '../widgets/language_toggle.dart';
+import '../config/platform_features.dart';
 
 class HomeScreen extends StatelessWidget {
   final VoidCallback onStartDashcam;
@@ -265,14 +266,18 @@ class _RideModeToggleState extends State<_RideModeToggle> {
       ),
       child: SwitchListTile(
         value: _on,
-        onChanged: _toggle,
+        // ডেস্কটপে বন্ধ, কারণসহ
+        onChanged: PlatformFeatures.rideMode ? _toggle : null,
         activeThumbColor: pal.warning,
         secondary:
             Icon(Icons.two_wheeler_rounded, color: pal.warning, size: 30),
         title: Text(context.l10n.rideTitle,
             style: TextStyle(
                 color: pal.text, fontWeight: FontWeight.bold, fontSize: 16)),
-        subtitle: Text(context.l10n.rideToggleSub,
+        subtitle: Text(
+            PlatformFeatures.rideMode
+                ? context.l10n.rideToggleSub
+                : context.l10n.phoneOnlyRide,
             style: TextStyle(color: pal.textMuted, fontSize: 13)),
       ),
     );

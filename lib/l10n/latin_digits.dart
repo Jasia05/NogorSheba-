@@ -2221,4 +2221,41 @@ class LatinDigitsLocalizations extends AppLocalizations {
 
   @override
   String get dsSampleAddress => latinDigits(_b.dsSampleAddress);
+
+  @override
+  String get backendNoInternet => latinDigits(_b.backendNoInternet);
+
+  @override
+  String backendNotConfigured(String platform) =>
+      latinDigits(_b.backendNotConfigured(platform));
+
+  @override
+  String get backendServer => latinDigits(_b.backendServer);
+
+  @override
+  String get backendConnecting => latinDigits(_b.backendConnecting);
+
+  @override
+  String get tryAgain => latinDigits(_b.tryAgain);
+
+  @override
+  String get technicalDetails => latinDigits(_b.technicalDetails);
+
+  @override
+  String get phoneOnlyTitle => latinDigits(_b.phoneOnlyTitle);
+
+  @override
+  String get phoneOnlyDashcam => latinDigits(_b.phoneOnlyDashcam);
+
+  @override
+  String get phoneOnlyReport => latinDigits(_b.phoneOnlyReport);
+
+  @override
+  String get phoneOnlyRide => latinDigits(_b.phoneOnlyRide);
+
+  @override
+  String get phoneOnlyWhatWorks => latinDigits(_b.phoneOnlyWhatWorks);
+
+  @override
+  String get phoneOnlyProof => latinDigits(_b.phoneOnlyProof);
 }

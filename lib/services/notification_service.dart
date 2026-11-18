@@ -97,6 +97,11 @@ class NotificationService {
             requestBadgePermission: false,
             requestSoundPermission: false,
           ),
+          macOS: DarwinInitializationSettings(
+            requestAlertPermission: false,
+            requestBadgePermission: false,
+            requestSoundPermission: false,
+          ),
         ),
         onDidReceiveNotificationResponse: (response) {
           final id = response.payload;
@@ -164,6 +169,8 @@ class NotificationService {
                 importance: Importance.high,
                 priority: Priority.high),
             iOS: const DarwinNotificationDetails(
+                presentAlert: true, presentSound: true),
+            macOS: const DarwinNotificationDetails(
                 presentAlert: true, presentSound: true),
           ),
         );

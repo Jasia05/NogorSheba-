@@ -9,6 +9,7 @@ import 'package:image/image.dart' as img;
 import 'package:path_provider/path_provider.dart';
 
 import '../config/app_constants.dart';
+import '../config/platform_features.dart';
 
 /// ঝাপসা করার জায়গা — ছবির 0..1 অনুপাতে। [auto] = নিজে থেকে পাওয়া মুখ
 /// (ব্যবহারকারী সরাতে পারেন না)।
@@ -64,6 +65,8 @@ Future<Uint8List> redactInBackground(
 /// ছবিতে মুখ খোঁজা (Google ML Kit, সম্পূর্ণ ফোনে, অফলাইনে)। না পারলে null
 /// (যেমন টেস্টে বা পুরোনো ফোনে) — তখন ব্যবহারকারীকে হাতে ঝাপসা করতে বলা হয়।
 Future<List<BlurRegion>?> detectFaces(String path) async {
+  // ML Kit শুধু ফোনে (ডেস্কটপে ছবি তোলাও বন্ধ)
+  if (!PlatformFeatures.onDeviceAi) return null;
   final detector = FaceDetector(
       options: FaceDetectorOptions(
           performanceMode: FaceDetectorMode.accurate,

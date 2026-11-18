@@ -23,6 +23,8 @@ import 'package:path_provider/path_provider.dart';
 import '../../services/photo_privacy.dart';
 import '../blur_editor_screen.dart';
 import '../../config/app_theme.dart';
+import '../../config/platform_features.dart';
+import '../../widgets/phone_only_notice.dart';
 
 /// "Complaint Inspection & Resolution Modal" খোলে।
 Future<void> showComplaintInspectionSheet(
@@ -700,14 +702,17 @@ class _ComplaintInspectionSheetState extends State<_ComplaintInspectionSheet> {
                       style: TextStyle(color: pal.textMuted, fontSize: 12)),
                 ),
                 const SizedBox(height: 8),
-                ElevatedButton.icon(
-                  onPressed: _takeProofPhoto,
-                  icon: const Icon(Icons.camera_alt_rounded),
-                  label: Text(tr.takeProofPhoto),
-                  style: ElevatedButton.styleFrom(
-                      backgroundColor: pal.success,
-                      foregroundColor: pal.onPrimary),
-                ),
+                if (PlatformFeatures.camera)
+                  ElevatedButton.icon(
+                    onPressed: _takeProofPhoto,
+                    icon: const Icon(Icons.camera_alt_rounded),
+                    label: Text(tr.takeProofPhoto),
+                    style: ElevatedButton.styleFrom(
+                        backgroundColor: pal.success,
+                        foregroundColor: pal.onPrimary),
+                  )
+                else
+                  PhoneOnlyNote(tr.phoneOnlyProof),
               ]),
       ),
       const SizedBox(height: 8),

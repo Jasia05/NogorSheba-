@@ -14,6 +14,7 @@ import 'complaint_widgets.dart';
 import '../l10n/l10n.dart';
 import '../services/photo_privacy.dart';
 import '../config/app_theme.dart';
+import '../config/platform_features.dart';
 
 /// "X দিন ধরে খোলা" / "X দিনে মেরামত" + সময়সহ status টাইমলাইন।
 class ReportTimeline extends StatelessWidget {
@@ -295,11 +296,13 @@ class _ReopenDialogState extends State<_ReopenDialog> {
               borderRadius: BorderRadius.circular(8),
               child: Image.file(File(_photo!), height: 140, fit: BoxFit.cover),
             ),
-          TextButton.icon(
-            onPressed: _takePhoto,
-            icon: const Icon(Icons.camera_alt_rounded),
-            label: Text(_photo == null ? tr.addPhotoOptional : tr.retakePhoto),
-          ),
+          if (PlatformFeatures.camera)
+            TextButton.icon(
+              onPressed: _takePhoto,
+              icon: const Icon(Icons.camera_alt_rounded),
+              label:
+                  Text(_photo == null ? tr.addPhotoOptional : tr.retakePhoto),
+            ),
         ]),
       ),
       actions: [
