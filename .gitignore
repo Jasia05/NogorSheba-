@@ -81,3 +81,7 @@ runs/
 *.h5
 *.mlmodel
 !assets/models/road_hazard_model.tflite
+
+# Local AI-assistant config (kept on this Mac, not in the repo)
+CLAUDE.md
+.claude/
