@@ -51,10 +51,6 @@ node_modules/
 # Gradle build output
 /android/build/
 
-# Claude Code: personal settings and local secret patterns (never committed)
-.claude/settings.local.json
-.claude/hooks/*.local
-
 # Build output (all platforms)
 build/
 
@@ -82,6 +78,6 @@ runs/
 *.mlmodel
 !assets/models/road_hazard_model.tflite
 
-# Local AI-assistant config (kept on this Mac, not in the repo)
+# Local assistant config and hooks, incl. secret patterns (kept on this Mac, not in the repo)
 CLAUDE.md
 .claude/
