@@ -5,6 +5,7 @@ import '../../l10n/l10n.dart';
 import '../../state/auth_controller.dart';
 import '../../config/app_theme.dart';
 import '../../widgets/backend_status_banner.dart';
+import '../../widgets/brand_logo.dart';
 import '../../widgets/language_toggle.dart';
 
 class AuthScreen extends StatelessWidget {
@@ -26,7 +27,7 @@ class AuthScreen extends StatelessWidget {
                   child: LanguageToggle(),
                 ),
               ),
-              Icon(Icons.shield_outlined, color: pal.primary, size: 56),
+              const BrandLogo(size: 64),
               const SizedBox(height: 10),
               Text(
                 l.appTitle,

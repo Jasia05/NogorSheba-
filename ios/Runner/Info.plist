@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Flutter Application 1</string>
+	<string>নগরসেবা</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>flutter_application_1</string>
+	<string>NogorSheba</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -26,12 +26,12 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>We need photo library access to attach hazard and after-repair proof photos.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>We need road camera access to detect hazards in real time.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>NogorSheba uses your location while the app is open to tag where a hazard is, find the right city corporation, and warn you about hazards ahead in Ride mode. নগরসেবা অ্যাপ খোলা থাকলে আপনার অবস্থান ব্যবহার করে — হ্যাজার্ডের জায়গা ও সঠিক সিটি কর্পোরেশন জানতে এবং যাত্রা মোডে সামনের হ্যাজার্ডে সতর্ক করতে।</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>We need photo library access to attach hazard and after-repair proof photos.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -59,6 +59,8 @@
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
+	<key>UIStatusBarHidden</key>
+	<false/>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>

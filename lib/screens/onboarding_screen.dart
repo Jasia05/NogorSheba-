@@ -4,6 +4,7 @@ import '../l10n/l10n.dart';
 import '../config/app_constants.dart';
 import '../config/app_theme.dart';
 import '../state/user_profile.dart';
+import '../widgets/brand_logo.dart';
 
 /// পরিচিতি (নির্দেশনা), ব্যবহারকারীর বাছাই করা ভাষায়।
 /// নাগরিক: অ্যাপ কী করে, রিপোর্ট কীভাবে, ড্যাশক্যাম শুধু সতর্ক করে, গোপনীয়তা ও সম্মতি।
@@ -122,12 +123,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(l.appTitle,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                          color: pal.text,
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold)),
+                  Row(children: [
+                    const BrandLogo(size: 32),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(l.appTitle,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              color: pal.text,
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold)),
+                    ),
+                  ]),
                   // প্রথম পাতায়: ভুল ভাষা বেছে থাকলে ফিরে যাওয়া (দুই ভাষাতেই লেখা)
                   if (_page == 0)
                     Align(

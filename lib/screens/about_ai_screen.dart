@@ -7,6 +7,7 @@ import '../services/model_info.dart';
 import '../services/tflite_service.dart';
 import '../l10n/l10n.dart';
 import '../config/app_theme.dart';
+import '../widgets/brand_logo.dart';
 
 /// "About the AI / AI সম্পর্কে": মডেল কী, কত দ্রুত (এই ফোনে মাপা), ট্রেনিংয়ে কত নির্ভুল,
 /// কোথায় ভুল করে — আর সবসময় একজন officer যাচাই করেন।
@@ -58,6 +59,19 @@ class _AboutAiScreenState extends State<AboutAiScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          // অ্যাপের পরিচয়: লোগো ও নাম
+          Padding(
+            padding: const EdgeInsets.only(top: 4, bottom: 18),
+            child: Column(children: [
+              const BrandLogo(size: 80),
+              const SizedBox(height: 8),
+              Text(tr.appTitle,
+                  style: TextStyle(
+                      color: pal.text,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold)),
+            ]),
+          ),
           _card(
             icon: Icons.verified_user_rounded,
             color: pal.success,
