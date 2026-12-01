@@ -35,7 +35,7 @@ The app was faithful to the model. The model itself was wrong.
 
 ## 3. Root cause: fake labels in the training notebook
 
-The original Colab notebook (`pathole copy.ipynb`, cell 1) copied each image and then
+The original Colab notebook (`tools/original_training_notebook.ipynb`, cell 1) copied each image and then
 looked for a YOLO `.txt` label next to it. When there was none, it **wrote one**:
 
 ```python
