@@ -4269,6 +4269,468 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Marking a complaint repaired needs a proof photo taken on site with the phone app. Everything else works here.'**
   String get phoneOnlyProof;
+
+  /// No description provided for @gisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hazard Intelligence'**
+  String get gisTitle;
+
+  /// No description provided for @gisZones.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk zones'**
+  String get gisZones;
+
+  /// No description provided for @gisHeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Density heatmap'**
+  String get gisHeat;
+
+  /// No description provided for @gisPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Individual hazards'**
+  String get gisPoints;
+
+  /// No description provided for @gisLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Map guide'**
+  String get gisLegend;
+
+  /// No description provided for @gisList.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse hazards'**
+  String get gisList;
+
+  /// No description provided for @gisTop.
+  ///
+  /// In en, this message translates to:
+  /// **'High-risk zones'**
+  String get gisTop;
+
+  /// No description provided for @gisCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} hazards'**
+  String gisCount(String n);
+
+  /// No description provided for @gisZoneCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} zones'**
+  String gisZoneCount(String n);
+
+  /// No description provided for @gisSingleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} unclustered'**
+  String gisSingleCount(String n);
+
+  /// No description provided for @gisHighCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} high or critical'**
+  String gisHighCount(String n);
+
+  /// No description provided for @gisZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone {n}'**
+  String gisZone(String n);
+
+  /// No description provided for @gisFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on map'**
+  String get gisFocus;
+
+  /// No description provided for @gisFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit visible hazards'**
+  String get gisFit;
+
+  /// No description provided for @gisCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Recenter map'**
+  String get gisCenter;
+
+  /// No description provided for @gisPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get gisPlus;
+
+  /// No description provided for @gisMinus.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get gisMinus;
+
+  /// No description provided for @gisLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get gisLow;
+
+  /// No description provided for @gisModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get gisModerate;
+
+  /// No description provided for @gisHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get gisHigh;
+
+  /// No description provided for @gisCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical'**
+  String get gisCritical;
+
+  /// No description provided for @gisUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Insufficient information'**
+  String get gisUnknown;
+
+  /// No description provided for @gisUnrated.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrated'**
+  String get gisUnrated;
+
+  /// No description provided for @gisRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk level'**
+  String get gisRisk;
+
+  /// No description provided for @gisScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}/100'**
+  String gisScore(String n);
+
+  /// No description provided for @gisPeakAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes a severity 5 hazard'**
+  String get gisPeakAlert;
+
+  /// No description provided for @gisScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate zones only. Scores are estimates and cannot guarantee safety.'**
+  String get gisScale;
+
+  /// No description provided for @gisEligibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted, unresolved reports only. Pending, repaired, demo and dashcam-only entries are excluded.'**
+  String get gisEligibility;
+
+  /// No description provided for @gisShapes.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers show zone size in reports. Pins mark individual hazards. A red alert flags severity 5. Use the list to reach overlapping locations.'**
+  String get gisShapes;
+
+  /// No description provided for @gisOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Local data · Map tiles may be unavailable'**
+  String get gisOffline;
+
+  /// No description provided for @gisTiles.
+  ///
+  /// In en, this message translates to:
+  /// **'If the base map is unavailable, browse the local list.'**
+  String get gisTiles;
+
+  /// No description provided for @gisAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'© OpenStreetMap contributors'**
+  String get gisAttribution;
+
+  /// No description provided for @gisEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No eligible hazards on this device'**
+  String get gisEmpty;
+
+  /// No description provided for @gisFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'No hazards match these filters'**
+  String get gisFiltered;
+
+  /// No description provided for @gisNoHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'No visible high or critical zones'**
+  String get gisNoHigh;
+
+  /// No description provided for @gisExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped {n} invalid or duplicate records'**
+  String gisExcluded(String n);
+
+  /// No description provided for @gisAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Session or permission changed. Reopen the map from your account.'**
+  String get gisAccess;
+
+  /// No description provided for @gisStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Data changed. Reopen the list for current results.'**
+  String get gisStale;
+
+  /// No description provided for @gisFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Local analysis could not finish.'**
+  String get gisFailure;
+
+  /// No description provided for @gisRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get gisRetry;
+
+  /// No description provided for @gisLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing local reports'**
+  String get gisLoading;
+
+  /// No description provided for @gisCore.
+  ///
+  /// In en, this message translates to:
+  /// **'Core points'**
+  String get gisCore;
+
+  /// No description provided for @gisBorder.
+  ///
+  /// In en, this message translates to:
+  /// **'Border points'**
+  String get gisBorder;
+
+  /// No description provided for @gisEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional confirmations'**
+  String get gisEvidence;
+
+  /// No description provided for @gisBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Total confirmations including submissions'**
+  String get gisBase;
+
+  /// No description provided for @gisWitness.
+  ///
+  /// In en, this message translates to:
+  /// **'Witness entries'**
+  String get gisWitness;
+
+  /// No description provided for @gisEvidenceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts can overlap across reports. They do not measure unique people.'**
+  String get gisEvidenceNote;
+
+  /// No description provided for @gisAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean rated severity'**
+  String get gisAverage;
+
+  /// No description provided for @gisMaximum.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum severity'**
+  String get gisMaximum;
+
+  /// No description provided for @gisDensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Local density'**
+  String get gisDensity;
+
+  /// No description provided for @gisLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Last observed'**
+  String get gisLatest;
+
+  /// No description provided for @gisFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Future observation time capped at analysis time'**
+  String get gisFuture;
+
+  /// No description provided for @gisRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate radius'**
+  String get gisRadius;
+
+  /// No description provided for @gisMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} m'**
+  String gisMeters(String n);
+
+  /// No description provided for @gisLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates'**
+  String get gisLocation;
+
+  /// No description provided for @gisMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Hazards in this zone'**
+  String get gisMembers;
+
+  /// No description provided for @gisExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'How the score was calculated'**
+  String get gisExplain;
+
+  /// No description provided for @gisDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest contribution from {factor}'**
+  String gisDriver(String factor);
+
+  /// No description provided for @gisFactor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {value}% → {points} points'**
+  String gisFactor(String name, String value, String points);
+
+  /// No description provided for @gisPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Only rated hazards contribute to severity. Some ratings are missing.'**
+  String get gisPartial;
+
+  /// No description provided for @gisSingleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Individual scores use the reported severity and additional confirmations. Density contributes zero.'**
+  String get gisSingleNote;
+
+  /// No description provided for @gisFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters & clustering'**
+  String get gisFilters;
+
+  /// No description provided for @gisAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get gisAll;
+
+  /// No description provided for @gisReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters'**
+  String get gisReset;
+
+  /// No description provided for @gisDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore clustering defaults'**
+  String get gisDefaults;
+
+  /// No description provided for @gisSingles.
+  ///
+  /// In en, this message translates to:
+  /// **'Show unclustered hazards'**
+  String get gisSingles;
+
+  /// No description provided for @gisEpsilon.
+  ///
+  /// In en, this message translates to:
+  /// **'Search radius (ε)'**
+  String get gisEpsilon;
+
+  /// No description provided for @gisMinPts.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum points'**
+  String get gisMinPts;
+
+  /// No description provided for @gisDistanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger radius connects hazards farther apart.'**
+  String get gisDistanceHint;
+
+  /// No description provided for @gisPointsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A higher minimum requires more nearby reports, counting the point itself.'**
+  String get gisPointsHint;
+
+  /// No description provided for @gisFilterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type and severity apply first. Risk filters keep whole zones and individual unclustered hazards in every view.'**
+  String get gisFilterHint;
+
+  /// No description provided for @gisSparse.
+  ///
+  /// In en, this message translates to:
+  /// **'Sparse'**
+  String get gisSparse;
+
+  /// No description provided for @gisDense.
+  ///
+  /// In en, this message translates to:
+  /// **'Dense'**
+  String get gisDense;
+
+  /// No description provided for @gisOpacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Heatmap opacity'**
+  String get gisOpacity;
+
+  /// No description provided for @gisHeatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Greater intensity means more nearby reports at this zoom. It does not measure risk.'**
+  String get gisHeatHint;
+
+  /// No description provided for @gisHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Unclustered hidden'**
+  String get gisHidden;
+
+  /// No description provided for @gisDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get gisDone;
 }
 
 class _AppLocalizationsDelegate

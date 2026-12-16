@@ -2566,4 +2566,268 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get phoneOnlyProof =>
       'অভিযোগ “মেরামত হয়েছে” করতে ঘটনাস্থলে ফোনের অ্যাপ দিয়ে প্রমাণের ছবি তুলতে হয়। বাকি সব কাজ এখানে করা যায়।';
+
+  @override
+  String get gisTitle => 'ঝুঁকি বিশ্লেষণ';
+
+  @override
+  String get gisZones => 'ঝুঁকি অঞ্চল';
+
+  @override
+  String get gisHeat => 'ঘনত্বের মানচিত্র';
+
+  @override
+  String get gisPoints => 'আলাদা বিপদ';
+
+  @override
+  String get gisLegend => 'মানচিত্র নির্দেশিকা';
+
+  @override
+  String get gisList => 'বিপদের তালিকা';
+
+  @override
+  String get gisTop => 'উচ্চ ঝুঁকির অঞ্চল';
+
+  @override
+  String gisCount(String n) {
+    return 'বিপদ $nটি';
+  }
+
+  @override
+  String gisZoneCount(String n) {
+    return 'অঞ্চল $nটি';
+  }
+
+  @override
+  String gisSingleCount(String n) {
+    return 'গুচ্ছের বাইরে $nটি';
+  }
+
+  @override
+  String gisHighCount(String n) {
+    return 'উচ্চ বা চরম ঝুঁকির অঞ্চল $nটি';
+  }
+
+  @override
+  String gisZone(String n) {
+    return 'অঞ্চল $n';
+  }
+
+  @override
+  String get gisFocus => 'মানচিত্রে দেখুন';
+
+  @override
+  String get gisFit => 'সব দৃশ্যমান বিপদ দেখুন';
+
+  @override
+  String get gisCenter => 'কেন্দ্রে ফিরুন';
+
+  @override
+  String get gisPlus => 'বড় করুন';
+
+  @override
+  String get gisMinus => 'ছোট করুন';
+
+  @override
+  String get gisLow => 'কম';
+
+  @override
+  String get gisModerate => 'মাঝারি';
+
+  @override
+  String get gisHigh => 'উচ্চ';
+
+  @override
+  String get gisCritical => 'চরম';
+
+  @override
+  String get gisUnknown => 'তথ্য অপর্যাপ্ত';
+
+  @override
+  String get gisUnrated => 'মাত্রা অনির্ধারিত';
+
+  @override
+  String get gisRisk => 'ঝুঁকির মাত্রা';
+
+  @override
+  String gisScore(String n) {
+    return '$n/১০০';
+  }
+
+  @override
+  String get gisPeakAlert => 'মাত্রা ৫-এর বিপদ রয়েছে';
+
+  @override
+  String get gisScale =>
+      'অঞ্চলগুলো আনুমানিক। সম্ভাব্য ঝুঁকির স্কোর নিরাপত্তার নিশ্চয়তা দেয় না।';
+
+  @override
+  String get gisEligibility =>
+      'শুধু গৃহীত ও অমীমাংসিত রিপোর্ট। অপেক্ষমাণ, মেরামত করা, ডেমো ও শুধু ড্যাশক্যামে ধরা পড়া তথ্য বাদ দেওয়া হয়েছে।';
+
+  @override
+  String get gisShapes =>
+      'সংখ্যা দিয়ে অঞ্চলের রিপোর্টের পরিমাণ ও পিন দিয়ে আলাদা বিপদ দেখানো হয়েছে। লাল সতর্কচিহ্ন মানে মাত্রা ৫। একই স্থানের সব বিপদ তালিকায় পাবেন।';
+
+  @override
+  String get gisOffline => 'স্থানীয় তথ্য · মানচিত্র নাও দেখা যেতে পারে';
+
+  @override
+  String get gisTiles => 'মানচিত্র দেখা না গেলে স্থানীয় তালিকা দেখুন।';
+
+  @override
+  String get gisAttribution => '© OpenStreetMap অবদানকারীরা';
+
+  @override
+  String get gisEmpty => 'এই ডিভাইসে উপযুক্ত বিপদ নেই';
+
+  @override
+  String get gisFiltered => 'ফিল্টার অনুযায়ী কোনো বিপদ নেই';
+
+  @override
+  String get gisNoHigh => 'উচ্চ বা চরম ঝুঁকির কোনো অঞ্চল দৃশ্যমান নেই';
+
+  @override
+  String gisExcluded(String n) {
+    return 'ভুল বা পুনরাবৃত্ত $nটি তথ্য বাদ দেওয়া হয়েছে';
+  }
+
+  @override
+  String get gisAccess =>
+      'সেশন বা অনুমতি বদলেছে। আপনার অ্যাকাউন্ট থেকে আবার মানচিত্র খুলুন।';
+
+  @override
+  String get gisStale =>
+      'তথ্য বদলেছে। হালনাগাদ ফলাফলের জন্য তালিকা আবার খুলুন।';
+
+  @override
+  String get gisFailure => 'স্থানীয় বিশ্লেষণ শেষ করা যায়নি।';
+
+  @override
+  String get gisRetry => 'আবার চেষ্টা করুন';
+
+  @override
+  String get gisLoading => 'স্থানীয় রিপোর্ট বিশ্লেষণ চলছে';
+
+  @override
+  String get gisCore => 'কেন্দ্রীয় বিন্দু';
+
+  @override
+  String get gisBorder => 'প্রান্তীয় বিন্দু';
+
+  @override
+  String get gisEvidence => 'অতিরিক্ত সমর্থন';
+
+  @override
+  String get gisBase => 'জমা দেওয়াসহ মোট সমর্থন';
+
+  @override
+  String get gisWitness => 'প্রত্যক্ষদর্শীর এন্ট্রি';
+
+  @override
+  String get gisEvidenceNote =>
+      'একই ব্যক্তি একাধিক রিপোর্টে থাকতে পারেন। এই সংখ্যা পৃথক মানুষের সংখ্যা নয়।';
+
+  @override
+  String get gisAverage => 'নির্ধারিত মাত্রার গড়';
+
+  @override
+  String get gisMaximum => 'সর্বোচ্চ মাত্রা';
+
+  @override
+  String get gisDensity => 'স্থানীয় ঘনত্ব';
+
+  @override
+  String get gisLatest => 'সর্বশেষ দেখা গেছে';
+
+  @override
+  String get gisFuture =>
+      'ভবিষ্যতের সময় বিশ্লেষণের সময় পর্যন্ত সীমিত করা হয়েছে';
+
+  @override
+  String get gisRadius => 'আনুমানিক ব্যাসার্ধ';
+
+  @override
+  String gisMeters(String n) {
+    return '$n মিটার';
+  }
+
+  @override
+  String get gisLocation => 'স্থানাঙ্ক';
+
+  @override
+  String get gisMembers => 'এই অঞ্চলের বিপদ';
+
+  @override
+  String get gisExplain => 'স্কোরের হিসাব';
+
+  @override
+  String gisDriver(String factor) {
+    return 'সবচেয়ে বেশি অবদান রেখেছে $factor';
+  }
+
+  @override
+  String gisFactor(String name, String value, String points) {
+    return '$name · $value% → $points পয়েন্ট';
+  }
+
+  @override
+  String get gisPartial =>
+      'শুধু নির্ধারিত মাত্রা হিসাব করা হয়েছে। কিছু মাত্রা পাওয়া যায়নি।';
+
+  @override
+  String get gisSingleNote =>
+      'আলাদা স্কোরে বিপদের মাত্রা ও অতিরিক্ত সমর্থন ব্যবহৃত হয়। ঘনত্বের অবদান শূন্য।';
+
+  @override
+  String get gisFilters => 'ফিল্টার ও গুচ্ছ';
+
+  @override
+  String get gisAll => 'সব';
+
+  @override
+  String get gisReset => 'ফিল্টার মুছুন';
+
+  @override
+  String get gisDefaults => 'গুচ্ছের প্রাথমিক মান ফেরান';
+
+  @override
+  String get gisSingles => 'গুচ্ছের বাইরের বিপদ দেখান';
+
+  @override
+  String get gisEpsilon => 'অনুসন্ধানের ব্যাসার্ধ (ε)';
+
+  @override
+  String get gisMinPts => 'ন্যূনতম বিন্দু';
+
+  @override
+  String get gisDistanceHint =>
+      'ব্যাসার্ধ বাড়ালে আরও দূরের বিপদ একসঙ্গে যুক্ত হতে পারে।';
+
+  @override
+  String get gisPointsHint =>
+      'ন্যূনতম সংখ্যা বাড়ালে বিন্দুটি সহ আশেপাশে আরও বেশি রিপোর্ট প্রয়োজন।';
+
+  @override
+  String get gisFilterHint =>
+      'আগে ধরন ও মাত্রা বাছাই হয়। ঝুঁকির ফিল্টার সব দৃশ্যে পুরো অঞ্চল ও গুচ্ছের বাইরের আলাদা বিপদ বাছাই করে।';
+
+  @override
+  String get gisSparse => 'বিক্ষিপ্ত';
+
+  @override
+  String get gisDense => 'ঘন';
+
+  @override
+  String get gisOpacity => 'ঘনত্বের স্তরের অস্বচ্ছতা';
+
+  @override
+  String get gisHeatHint =>
+      'এই জুমে রং গাঢ় হলে আশেপাশে রিপোর্ট বেশি। এটি ঝুঁকির পরিমাপ নয়।';
+
+  @override
+  String get gisHidden => 'গুচ্ছের বাইরের বিপদ লুকানো';
+
+  @override
+  String get gisDone => 'সম্পন্ন';
 }

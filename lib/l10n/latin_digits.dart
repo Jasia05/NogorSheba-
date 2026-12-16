@@ -2258,4 +2258,245 @@ class LatinDigitsLocalizations extends AppLocalizations {
 
   @override
   String get phoneOnlyProof => latinDigits(_b.phoneOnlyProof);
+
+  @override
+  String get gisTitle => latinDigits(_b.gisTitle);
+
+  @override
+  String get gisZones => latinDigits(_b.gisZones);
+
+  @override
+  String get gisHeat => latinDigits(_b.gisHeat);
+
+  @override
+  String get gisPoints => latinDigits(_b.gisPoints);
+
+  @override
+  String get gisLegend => latinDigits(_b.gisLegend);
+
+  @override
+  String get gisList => latinDigits(_b.gisList);
+
+  @override
+  String get gisTop => latinDigits(_b.gisTop);
+
+  @override
+  String gisCount(String n) =>
+      latinDigits(_b.gisCount(n));
+
+  @override
+  String gisZoneCount(String n) =>
+      latinDigits(_b.gisZoneCount(n));
+
+  @override
+  String gisSingleCount(String n) =>
+      latinDigits(_b.gisSingleCount(n));
+
+  @override
+  String gisHighCount(String n) =>
+      latinDigits(_b.gisHighCount(n));
+
+  @override
+  String gisZone(String n) =>
+      latinDigits(_b.gisZone(n));
+
+  @override
+  String get gisFocus => latinDigits(_b.gisFocus);
+
+  @override
+  String get gisFit => latinDigits(_b.gisFit);
+
+  @override
+  String get gisCenter => latinDigits(_b.gisCenter);
+
+  @override
+  String get gisPlus => latinDigits(_b.gisPlus);
+
+  @override
+  String get gisMinus => latinDigits(_b.gisMinus);
+
+  @override
+  String get gisLow => latinDigits(_b.gisLow);
+
+  @override
+  String get gisModerate => latinDigits(_b.gisModerate);
+
+  @override
+  String get gisHigh => latinDigits(_b.gisHigh);
+
+  @override
+  String get gisCritical => latinDigits(_b.gisCritical);
+
+  @override
+  String get gisUnknown => latinDigits(_b.gisUnknown);
+
+  @override
+  String get gisUnrated => latinDigits(_b.gisUnrated);
+
+  @override
+  String get gisRisk => latinDigits(_b.gisRisk);
+
+  @override
+  String gisScore(String n) =>
+      latinDigits(_b.gisScore(n));
+
+  @override
+  String get gisPeakAlert => latinDigits(_b.gisPeakAlert);
+
+  @override
+  String get gisScale => latinDigits(_b.gisScale);
+
+  @override
+  String get gisEligibility => latinDigits(_b.gisEligibility);
+
+  @override
+  String get gisShapes => latinDigits(_b.gisShapes);
+
+  @override
+  String get gisOffline => latinDigits(_b.gisOffline);
+
+  @override
+  String get gisTiles => latinDigits(_b.gisTiles);
+
+  @override
+  String get gisAttribution => latinDigits(_b.gisAttribution);
+
+  @override
+  String get gisEmpty => latinDigits(_b.gisEmpty);
+
+  @override
+  String get gisFiltered => latinDigits(_b.gisFiltered);
+
+  @override
+  String get gisNoHigh => latinDigits(_b.gisNoHigh);
+
+  @override
+  String gisExcluded(String n) =>
+      latinDigits(_b.gisExcluded(n));
+
+  @override
+  String get gisAccess => latinDigits(_b.gisAccess);
+
+  @override
+  String get gisStale => latinDigits(_b.gisStale);
+
+  @override
+  String get gisFailure => latinDigits(_b.gisFailure);
+
+  @override
+  String get gisRetry => latinDigits(_b.gisRetry);
+
+  @override
+  String get gisLoading => latinDigits(_b.gisLoading);
+
+  @override
+  String get gisCore => latinDigits(_b.gisCore);
+
+  @override
+  String get gisBorder => latinDigits(_b.gisBorder);
+
+  @override
+  String get gisEvidence => latinDigits(_b.gisEvidence);
+
+  @override
+  String get gisBase => latinDigits(_b.gisBase);
+
+  @override
+  String get gisWitness => latinDigits(_b.gisWitness);
+
+  @override
+  String get gisEvidenceNote => latinDigits(_b.gisEvidenceNote);
+
+  @override
+  String get gisAverage => latinDigits(_b.gisAverage);
+
+  @override
+  String get gisMaximum => latinDigits(_b.gisMaximum);
+
+  @override
+  String get gisDensity => latinDigits(_b.gisDensity);
+
+  @override
+  String get gisLatest => latinDigits(_b.gisLatest);
+
+  @override
+  String get gisFuture => latinDigits(_b.gisFuture);
+
+  @override
+  String get gisRadius => latinDigits(_b.gisRadius);
+
+  @override
+  String gisMeters(String n) =>
+      latinDigits(_b.gisMeters(n));
+
+  @override
+  String get gisLocation => latinDigits(_b.gisLocation);
+
+  @override
+  String get gisMembers => latinDigits(_b.gisMembers);
+
+  @override
+  String get gisExplain => latinDigits(_b.gisExplain);
+
+  @override
+  String gisDriver(String factor) =>
+      latinDigits(_b.gisDriver(factor));
+
+  @override
+  String gisFactor(String name, String value, String points) =>
+      latinDigits(_b.gisFactor(name, value, points));
+
+  @override
+  String get gisPartial => latinDigits(_b.gisPartial);
+
+  @override
+  String get gisSingleNote => latinDigits(_b.gisSingleNote);
+
+  @override
+  String get gisFilters => latinDigits(_b.gisFilters);
+
+  @override
+  String get gisAll => latinDigits(_b.gisAll);
+
+  @override
+  String get gisReset => latinDigits(_b.gisReset);
+
+  @override
+  String get gisDefaults => latinDigits(_b.gisDefaults);
+
+  @override
+  String get gisSingles => latinDigits(_b.gisSingles);
+
+  @override
+  String get gisEpsilon => latinDigits(_b.gisEpsilon);
+
+  @override
+  String get gisMinPts => latinDigits(_b.gisMinPts);
+
+  @override
+  String get gisDistanceHint => latinDigits(_b.gisDistanceHint);
+
+  @override
+  String get gisPointsHint => latinDigits(_b.gisPointsHint);
+
+  @override
+  String get gisFilterHint => latinDigits(_b.gisFilterHint);
+
+  @override
+  String get gisSparse => latinDigits(_b.gisSparse);
+
+  @override
+  String get gisDense => latinDigits(_b.gisDense);
+
+  @override
+  String get gisOpacity => latinDigits(_b.gisOpacity);
+
+  @override
+  String get gisHeatHint => latinDigits(_b.gisHeatHint);
+
+  @override
+  String get gisHidden => latinDigits(_b.gisHidden);
+
+  @override
+  String get gisDone => latinDigits(_b.gisDone);
 }

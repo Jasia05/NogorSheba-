@@ -2045,5 +2045,158 @@
   "phoneOnlyReport": "A report needs a photo taken on the spot with your phone's camera and GPS. Open NogorSheba on your phone to report a hazard.",
   "phoneOnlyRide": "Ride mode works on your phone while you travel.",
   "phoneOnlyWhatWorks": "On this computer you can sign in, see the map, follow your complaints and use the officer dashboard.",
-  "phoneOnlyProof": "Marking a complaint repaired needs a proof photo taken on site with the phone app. Everything else works here."
+  "phoneOnlyProof": "Marking a complaint repaired needs a proof photo taken on site with the phone app. Everything else works here.",
+  "gisTitle": "Hazard Intelligence",
+  "gisZones": "Risk zones",
+  "gisHeat": "Density heatmap",
+  "gisPoints": "Individual hazards",
+  "gisLegend": "Map guide",
+  "gisList": "Browse hazards",
+  "gisTop": "High-risk zones",
+  "gisCount": "{n} hazards",
+  "@gisCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "gisZoneCount": "{n} zones",
+  "@gisZoneCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "gisSingleCount": "{n} unclustered",
+  "@gisSingleCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "gisHighCount": "{n} high or critical",
+  "@gisHighCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "gisZone": "Zone {n}",
+  "@gisZone": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "gisFocus": "Show on map",
+  "gisFit": "Fit visible hazards",
+  "gisCenter": "Recenter map",
+  "gisPlus": "Zoom in",
+  "gisMinus": "Zoom out",
+  "gisLow": "Low",
+  "gisModerate": "Moderate",
+  "gisHigh": "High",
+  "gisCritical": "Critical",
+  "gisUnknown": "Insufficient information",
+  "gisUnrated": "Unrated",
+  "gisRisk": "Risk level",
+  "gisScore": "{n}/100",
+  "@gisScore": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "gisPeakAlert": "Includes a severity 5 hazard",
+  "gisScale": "Approximate zones only. Scores are estimates and cannot guarantee safety.",
+  "gisEligibility": "Accepted, unresolved reports only. Pending, repaired, demo and dashcam-only entries are excluded.",
+  "gisShapes": "Numbers show zone size in reports. Pins mark individual hazards. A red alert flags severity 5. Use the list to reach overlapping locations.",
+  "gisOffline": "Local data · Map tiles may be unavailable",
+  "gisTiles": "If the base map is unavailable, browse the local list.",
+  "gisAttribution": "© OpenStreetMap contributors",
+  "gisEmpty": "No eligible hazards on this device",
+  "gisFiltered": "No hazards match these filters",
+  "gisNoHigh": "No visible high or critical zones",
+  "gisExcluded": "Skipped {n} invalid or duplicate records",
+  "@gisExcluded": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "gisAccess": "Session or permission changed. Reopen the map from your account.",
+  "gisStale": "Data changed. Reopen the list for current results.",
+  "gisFailure": "Local analysis could not finish.",
+  "gisRetry": "Try again",
+  "gisLoading": "Analyzing local reports",
+  "gisCore": "Core points",
+  "gisBorder": "Border points",
+  "gisEvidence": "Additional confirmations",
+  "gisBase": "Total confirmations including submissions",
+  "gisWitness": "Witness entries",
+  "gisEvidenceNote": "Counts can overlap across reports. They do not measure unique people.",
+  "gisAverage": "Mean rated severity",
+  "gisMaximum": "Maximum severity",
+  "gisDensity": "Local density",
+  "gisLatest": "Last observed",
+  "gisFuture": "Future observation time capped at analysis time",
+  "gisRadius": "Approximate radius",
+  "gisMeters": "{n} m",
+  "@gisMeters": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "gisLocation": "Coordinates",
+  "gisMembers": "Hazards in this zone",
+  "gisExplain": "How the score was calculated",
+  "gisDriver": "Largest contribution from {factor}",
+  "@gisDriver": {
+    "placeholders": {
+      "factor": {
+        "type": "String"
+      }
+    }
+  },
+  "gisFactor": "{name} · {value}% → {points} points",
+  "@gisFactor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "gisPartial": "Only rated hazards contribute to severity. Some ratings are missing.",
+  "gisSingleNote": "Individual scores use the reported severity and additional confirmations. Density contributes zero.",
+  "gisFilters": "Filters & clustering",
+  "gisAll": "All",
+  "gisReset": "Reset filters",
+  "gisDefaults": "Restore clustering defaults",
+  "gisSingles": "Show unclustered hazards",
+  "gisEpsilon": "Search radius (ε)",
+  "gisMinPts": "Minimum points",
+  "gisDistanceHint": "A larger radius connects hazards farther apart.",
+  "gisPointsHint": "A higher minimum requires more nearby reports, counting the point itself.",
+  "gisFilterHint": "Type and severity apply first. Risk filters keep whole zones and individual unclustered hazards in every view.",
+  "gisSparse": "Sparse",
+  "gisDense": "Dense",
+  "gisOpacity": "Heatmap opacity",
+  "gisHeatHint": "Greater intensity means more nearby reports at this zoom. It does not measure risk.",
+  "gisHidden": "Unclustered hidden",
+  "gisDone": "Done"
 }

@@ -5,6 +5,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:http/http.dart' as http;
 import '../state/hazard_store.dart';
+import '../features/gis/screens/hazard_intelligence_screen.dart';
 import 'report_details_screen.dart';
 import '../config/network_config.dart';
 import '../l10n/l10n.dart';
@@ -225,6 +226,13 @@ class _HazardMapScreenState extends State<HazardMapScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        actions: [
+          IconButton(
+            tooltip: tr.gisTitle,
+            icon: const Icon(Icons.layers_outlined),
+            onPressed: () => HazardIntelligenceScreen.open(context),
+          ),
+        ],
         title: Text(tr.mapTitle,
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
       ),

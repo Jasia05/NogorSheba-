@@ -2583,4 +2583,267 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get phoneOnlyProof =>
       'Marking a complaint repaired needs a proof photo taken on site with the phone app. Everything else works here.';
+
+  @override
+  String get gisTitle => 'Hazard Intelligence';
+
+  @override
+  String get gisZones => 'Risk zones';
+
+  @override
+  String get gisHeat => 'Density heatmap';
+
+  @override
+  String get gisPoints => 'Individual hazards';
+
+  @override
+  String get gisLegend => 'Map guide';
+
+  @override
+  String get gisList => 'Browse hazards';
+
+  @override
+  String get gisTop => 'High-risk zones';
+
+  @override
+  String gisCount(String n) {
+    return '$n hazards';
+  }
+
+  @override
+  String gisZoneCount(String n) {
+    return '$n zones';
+  }
+
+  @override
+  String gisSingleCount(String n) {
+    return '$n unclustered';
+  }
+
+  @override
+  String gisHighCount(String n) {
+    return '$n high or critical';
+  }
+
+  @override
+  String gisZone(String n) {
+    return 'Zone $n';
+  }
+
+  @override
+  String get gisFocus => 'Show on map';
+
+  @override
+  String get gisFit => 'Fit visible hazards';
+
+  @override
+  String get gisCenter => 'Recenter map';
+
+  @override
+  String get gisPlus => 'Zoom in';
+
+  @override
+  String get gisMinus => 'Zoom out';
+
+  @override
+  String get gisLow => 'Low';
+
+  @override
+  String get gisModerate => 'Moderate';
+
+  @override
+  String get gisHigh => 'High';
+
+  @override
+  String get gisCritical => 'Critical';
+
+  @override
+  String get gisUnknown => 'Insufficient information';
+
+  @override
+  String get gisUnrated => 'Unrated';
+
+  @override
+  String get gisRisk => 'Risk level';
+
+  @override
+  String gisScore(String n) {
+    return '$n/100';
+  }
+
+  @override
+  String get gisPeakAlert => 'Includes a severity 5 hazard';
+
+  @override
+  String get gisScale =>
+      'Approximate zones only. Scores are estimates and cannot guarantee safety.';
+
+  @override
+  String get gisEligibility =>
+      'Accepted, unresolved reports only. Pending, repaired, demo and dashcam-only entries are excluded.';
+
+  @override
+  String get gisShapes =>
+      'Numbers show zone size in reports. Pins mark individual hazards. A red alert flags severity 5. Use the list to reach overlapping locations.';
+
+  @override
+  String get gisOffline => 'Local data · Map tiles may be unavailable';
+
+  @override
+  String get gisTiles =>
+      'If the base map is unavailable, browse the local list.';
+
+  @override
+  String get gisAttribution => '© OpenStreetMap contributors';
+
+  @override
+  String get gisEmpty => 'No eligible hazards on this device';
+
+  @override
+  String get gisFiltered => 'No hazards match these filters';
+
+  @override
+  String get gisNoHigh => 'No visible high or critical zones';
+
+  @override
+  String gisExcluded(String n) {
+    return 'Skipped $n invalid or duplicate records';
+  }
+
+  @override
+  String get gisAccess =>
+      'Session or permission changed. Reopen the map from your account.';
+
+  @override
+  String get gisStale => 'Data changed. Reopen the list for current results.';
+
+  @override
+  String get gisFailure => 'Local analysis could not finish.';
+
+  @override
+  String get gisRetry => 'Try again';
+
+  @override
+  String get gisLoading => 'Analyzing local reports';
+
+  @override
+  String get gisCore => 'Core points';
+
+  @override
+  String get gisBorder => 'Border points';
+
+  @override
+  String get gisEvidence => 'Additional confirmations';
+
+  @override
+  String get gisBase => 'Total confirmations including submissions';
+
+  @override
+  String get gisWitness => 'Witness entries';
+
+  @override
+  String get gisEvidenceNote =>
+      'Counts can overlap across reports. They do not measure unique people.';
+
+  @override
+  String get gisAverage => 'Mean rated severity';
+
+  @override
+  String get gisMaximum => 'Maximum severity';
+
+  @override
+  String get gisDensity => 'Local density';
+
+  @override
+  String get gisLatest => 'Last observed';
+
+  @override
+  String get gisFuture => 'Future observation time capped at analysis time';
+
+  @override
+  String get gisRadius => 'Approximate radius';
+
+  @override
+  String gisMeters(String n) {
+    return '$n m';
+  }
+
+  @override
+  String get gisLocation => 'Coordinates';
+
+  @override
+  String get gisMembers => 'Hazards in this zone';
+
+  @override
+  String get gisExplain => 'How the score was calculated';
+
+  @override
+  String gisDriver(String factor) {
+    return 'Largest contribution from $factor';
+  }
+
+  @override
+  String gisFactor(String name, String value, String points) {
+    return '$name · $value% → $points points';
+  }
+
+  @override
+  String get gisPartial =>
+      'Only rated hazards contribute to severity. Some ratings are missing.';
+
+  @override
+  String get gisSingleNote =>
+      'Individual scores use the reported severity and additional confirmations. Density contributes zero.';
+
+  @override
+  String get gisFilters => 'Filters & clustering';
+
+  @override
+  String get gisAll => 'All';
+
+  @override
+  String get gisReset => 'Reset filters';
+
+  @override
+  String get gisDefaults => 'Restore clustering defaults';
+
+  @override
+  String get gisSingles => 'Show unclustered hazards';
+
+  @override
+  String get gisEpsilon => 'Search radius (ε)';
+
+  @override
+  String get gisMinPts => 'Minimum points';
+
+  @override
+  String get gisDistanceHint =>
+      'A larger radius connects hazards farther apart.';
+
+  @override
+  String get gisPointsHint =>
+      'A higher minimum requires more nearby reports, counting the point itself.';
+
+  @override
+  String get gisFilterHint =>
+      'Type and severity apply first. Risk filters keep whole zones and individual unclustered hazards in every view.';
+
+  @override
+  String get gisSparse => 'Sparse';
+
+  @override
+  String get gisDense => 'Dense';
+
+  @override
+  String get gisOpacity => 'Heatmap opacity';
+
+  @override
+  String get gisHeatHint =>
+      'Greater intensity means more nearby reports at this zoom. It does not measure risk.';
+
+  @override
+  String get gisHidden => 'Unclustered hidden';
+
+  @override
+  String get gisDone => 'Done';
 }
