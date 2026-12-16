@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../features/analytics/screens/analytics_screen.dart';
 import '../../features/gis/screens/hazard_intelligence_screen.dart';
 import '../../models/hazard_model.dart';
 import '../../models/user_role.dart';
@@ -200,6 +201,12 @@ class _OverviewTab extends StatelessWidget {
                 SizedBox(width: (c.maxWidth - 12) / 2, child: card),
             ],
           ),
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: () => AnalyticsScreen.open(context),
+          icon: const Icon(Icons.analytics_outlined),
+          label: Text(tr.anTitle),
         ),
         const SizedBox(height: 24),
         Row(children: [

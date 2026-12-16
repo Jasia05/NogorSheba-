@@ -5139,6 +5139,528 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other contributions'**
   String get prContribution;
+
+  /// No description provided for @anTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics & Reports'**
+  String get anTitle;
+
+  /// No description provided for @anOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get anOverview;
+
+  /// No description provided for @anMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My submitted reports'**
+  String get anMine;
+
+  /// No description provided for @anAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned authority only'**
+  String get anAssigned;
+
+  /// No description provided for @anScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Data scope'**
+  String get anScope;
+
+  /// No description provided for @anNoSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics unavailable for this session. Return and sign in again.'**
+  String get anNoSession;
+
+  /// No description provided for @anLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not analyze local records. Please retry.'**
+  String get anLoadError;
+
+  /// No description provided for @anLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading local analytics'**
+  String get anLoading;
+
+  /// No description provided for @anCoverage.
+  ///
+  /// In en, this message translates to:
+  /// **'This device only. History may be incomplete. All dates use Bangladesh time (UTC+6).'**
+  String get anCoverage;
+
+  /// No description provided for @anLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last successful device sync'**
+  String get anLast;
+
+  /// No description provided for @anOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · cached data'**
+  String get anOffline;
+
+  /// No description provided for @anCached.
+  ///
+  /// In en, this message translates to:
+  /// **'Local snapshot'**
+  String get anCached;
+
+  /// No description provided for @anGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated'**
+  String get anGenerated;
+
+  /// No description provided for @anResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching reports'**
+  String get anResults;
+
+  /// No description provided for @anEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No available reports match this selection.'**
+  String get anEmpty;
+
+  /// No description provided for @anUndated.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing valid submission dates'**
+  String get anUndated;
+
+  /// No description provided for @anUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get anUnknown;
+
+  /// No description provided for @anOfficial.
+  ///
+  /// In en, this message translates to:
+  /// **'Synchronized reports'**
+  String get anOfficial;
+
+  /// No description provided for @anLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'My unsynced submissions'**
+  String get anLocal;
+
+  /// No description provided for @anFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload failed'**
+  String get anFailed;
+
+  /// No description provided for @anLocalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts include matching submissions. Performance and repair events use synchronized records only.'**
+  String get anLocalNote;
+
+  /// No description provided for @anSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search & filters'**
+  String get anSearch;
+
+  /// No description provided for @anQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'Search reports'**
+  String get anQuery;
+
+  /// No description provided for @anHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a report ID, type, status, severity or authority area.'**
+  String get anHint;
+
+  /// No description provided for @anClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get anClear;
+
+  /// No description provided for @anQueryActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Search applied'**
+  String get anQueryActive;
+
+  /// No description provided for @anAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get anAll;
+
+  /// No description provided for @anFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied filters'**
+  String get anFilters;
+
+  /// No description provided for @anPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Submission dates'**
+  String get anPeriod;
+
+  /// No description provided for @anAllDates.
+  ///
+  /// In en, this message translates to:
+  /// **'All available dates'**
+  String get anAllDates;
+
+  /// No description provided for @anChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date range'**
+  String get anChoose;
+
+  /// No description provided for @anClearDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date range'**
+  String get anClearDates;
+
+  /// No description provided for @anType.
+  ///
+  /// In en, this message translates to:
+  /// **'Hazard type'**
+  String get anType;
+
+  /// No description provided for @anStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaint status'**
+  String get anStatus;
+
+  /// No description provided for @anAuthority.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority'**
+  String get anAuthority;
+
+  /// No description provided for @anApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply filters'**
+  String get anApply;
+
+  /// No description provided for @anDueOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue only'**
+  String get anDueOnly;
+
+  /// No description provided for @anHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical trends'**
+  String get anHistory;
+
+  /// No description provided for @anSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Submissions, repairs and reopenings use their own dates. Filters select by submission date. Weeks start Monday. Only recorded periods are shown.'**
+  String get anSeries;
+
+  /// No description provided for @anDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get anDay;
+
+  /// No description provided for @anWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get anWeek;
+
+  /// No description provided for @anMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get anMonth;
+
+  /// No description provided for @anFiled.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get anFiled;
+
+  /// No description provided for @anRepairEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair events'**
+  String get anRepairEvents;
+
+  /// No description provided for @anReopenEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen events'**
+  String get anReopenEvents;
+
+  /// No description provided for @anDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Distribution'**
+  String get anDistribution;
+
+  /// No description provided for @anPerf.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaint performance'**
+  String get anPerf;
+
+  /// No description provided for @anSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid samples'**
+  String get anSample;
+
+  /// No description provided for @anHours.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get anHours;
+
+  /// No description provided for @anAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean submission to resolution'**
+  String get anAverage;
+
+  /// No description provided for @anWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean acceptance to repair'**
+  String get anWork;
+
+  /// No description provided for @anPendingAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending age'**
+  String get anPendingAge;
+
+  /// No description provided for @anMeanAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean pending age'**
+  String get anMeanAge;
+
+  /// No description provided for @anOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest pending age'**
+  String get anOldest;
+
+  /// No description provided for @anAges.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending by age'**
+  String get anAges;
+
+  /// No description provided for @anBuckets.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 1 day · 1–6 days · 7–29 days · 30+ days'**
+  String get anBuckets;
+
+  /// No description provided for @anDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated completion'**
+  String get anDeadline;
+
+  /// No description provided for @anOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get anOverdue;
+
+  /// No description provided for @anDeadlines.
+  ///
+  /// In en, this message translates to:
+  /// **'Unresolved with valid deadlines'**
+  String get anDeadlines;
+
+  /// No description provided for @anRepairRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently repaired / synchronized'**
+  String get anRepairRate;
+
+  /// No description provided for @anReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Unique reopened complaints'**
+  String get anReopened;
+
+  /// No description provided for @anReopenRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopened / ever repaired'**
+  String get anReopenRate;
+
+  /// No description provided for @anDefinition.
+  ///
+  /// In en, this message translates to:
+  /// **'Eligible complaints are repaired now or have repair or reopen evidence. The rate counts each complaint once, including repeat reopenings.'**
+  String get anDefinition;
+
+  /// No description provided for @anMissingRepairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Repaired without a valid resolution date'**
+  String get anMissingRepairs;
+
+  /// No description provided for @anMissingReopens.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen events without dates'**
+  String get anMissingReopens;
+
+  /// No description provided for @anCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority comparison'**
+  String get anCompare;
+
+  /// No description provided for @anOnlyOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Only one authority is available. Cross-authority comparison is unavailable.'**
+  String get anOnlyOne;
+
+  /// No description provided for @anNoOfficial.
+  ///
+  /// In en, this message translates to:
+  /// **'No synchronized records in this selection.'**
+  String get anNoOfficial;
+
+  /// No description provided for @anCompareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Available synchronized samples only. Coverage varies. No ranking.'**
+  String get anCompareNote;
+
+  /// No description provided for @anMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly repairs'**
+  String get anMonthly;
+
+  /// No description provided for @anMonthNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Distinct reports repaired that month / synchronized reports submitted by month end. The mean uses each report’s last dated repair that month. Later reopenings retain historical repairs.'**
+  String get anMonthNote;
+
+  /// No description provided for @anUnique.
+  ///
+  /// In en, this message translates to:
+  /// **'Distinct repaired reports'**
+  String get anUnique;
+
+  /// No description provided for @anRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly repair rate'**
+  String get anRate;
+
+  /// No description provided for @anExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export reports'**
+  String get anExport;
+
+  /// No description provided for @anPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Share PDF'**
+  String get anPdf;
+
+  /// No description provided for @anCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Share CSV'**
+  String get anCsv;
+
+  /// No description provided for @anExportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF summarizes the selection. CSV lists matching records. Only share with authorized recipients.'**
+  String get anExportNote;
+
+  /// No description provided for @anExportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not prepare or share the file. Check the selection and try again.'**
+  String get anExportError;
+
+  /// No description provided for @anExporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing report'**
+  String get anExporting;
+
+  /// No description provided for @anId.
+  ///
+  /// In en, this message translates to:
+  /// **'Report ID'**
+  String get anId;
+
+  /// No description provided for @anSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted on'**
+  String get anSubmitted;
+
+  /// No description provided for @anResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved on'**
+  String get anResolved;
+
+  /// No description provided for @anSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync state'**
+  String get anSource;
+
+  /// No description provided for @anMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get anMore;
+
+  /// No description provided for @anRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh local calculations'**
+  String get anRefresh;
+
+  /// No description provided for @anMonthStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Period starting'**
+  String get anMonthStart;
+
+  /// No description provided for @anNoDates.
+  ///
+  /// In en, this message translates to:
+  /// **'No valid dated observations in this selection.'**
+  String get anNoDates;
 }
 
 class _AppLocalizationsDelegate

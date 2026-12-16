@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../features/analytics/screens/analytics_screen.dart';
 import '../l10n/l10n.dart';
 import '../models/hazard_model.dart';
 import '../services/tflite_service.dart';
@@ -155,6 +156,8 @@ class HomeScreen extends StatelessWidget {
                 () => NearbyReportsScreen.open(context)),
             _link(Icons.leaderboard_rounded, l.homeScorecard, pal.success,
                 () => CityScorecardScreen.open(context)),
+            _link(Icons.analytics_outlined, l.anTitle, pal.primary,
+                () => AnalyticsScreen.open(context)),
             const SizedBox(height: 18),
 
             // নিজের আসল কার্যক্রম (বানানো সংখ্যা নয়)

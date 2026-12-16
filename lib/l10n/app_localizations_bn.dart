@@ -3053,4 +3053,277 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get prContribution => 'অন্যান্য অবদান';
+
+  @override
+  String get anTitle => 'বিশ্লেষণ ও প্রতিবেদন';
+
+  @override
+  String get anOverview => 'সারসংক্ষেপ';
+
+  @override
+  String get anMine => 'আমার জমা দেওয়া রিপোর্ট';
+
+  @override
+  String get anAssigned => 'শুধু নির্ধারিত কর্তৃপক্ষ';
+
+  @override
+  String get anScope => 'তথ্যের পরিধি';
+
+  @override
+  String get anNoSession =>
+      'এই সেশনে বিশ্লেষণ পাওয়া যাচ্ছে না। ফিরে গিয়ে আবার লগইন করুন।';
+
+  @override
+  String get anLoadError =>
+      'স্থানীয় তথ্য বিশ্লেষণ করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get anLoading => 'স্থানীয় তথ্য বিশ্লেষণ করা হচ্ছে';
+
+  @override
+  String get anCoverage =>
+      'শুধু এই ডিভাইসের তথ্য। ইতিহাস অসম্পূর্ণ হতে পারে। সব তারিখ বাংলাদেশ সময়ে (UTC+৬)।';
+
+  @override
+  String get anLast => 'ডিভাইসের সর্বশেষ সফল সিঙ্ক';
+
+  @override
+  String get anOffline => 'অফলাইন · সংরক্ষিত তথ্য';
+
+  @override
+  String get anCached => 'ডিভাইসে থাকা তথ্য';
+
+  @override
+  String get anGenerated => 'তৈরির সময়';
+
+  @override
+  String get anResults => 'মিল পাওয়া রিপোর্ট';
+
+  @override
+  String get anEmpty => 'এই বাছাইয়ের সঙ্গে কোনো রিপোর্ট মেলেনি।';
+
+  @override
+  String get anUndated => 'জমার বৈধ তারিখ নেই';
+
+  @override
+  String get anUnknown => 'তথ্য নেই';
+
+  @override
+  String get anOfficial => 'সিঙ্ক হওয়া রিপোর্ট';
+
+  @override
+  String get anLocal => 'আমার সিঙ্ক না হওয়া রিপোর্ট';
+
+  @override
+  String get anFailed => 'আপলোড ব্যর্থ';
+
+  @override
+  String get anLocalNote =>
+      'চার্টে বাছাই করা সব রিপোর্ট আছে। কর্মফল ও মেরামতের হিসাবে শুধু সিঙ্ক হওয়া তথ্য আছে।';
+
+  @override
+  String get anSearch => 'খোঁজ ও বাছাই';
+
+  @override
+  String get anQuery => 'রিপোর্ট খুঁজুন';
+
+  @override
+  String get anHint =>
+      'রিপোর্ট আইডি, ধরন, অবস্থা, তীব্রতা বা কর্তৃপক্ষের এলাকা লিখুন।';
+
+  @override
+  String get anClear => 'খোঁজ মুছুন';
+
+  @override
+  String get anQueryActive => 'খোঁজ প্রয়োগ করা হয়েছে';
+
+  @override
+  String get anAll => 'সব';
+
+  @override
+  String get anFilters => 'প্রয়োগ করা বাছাই';
+
+  @override
+  String get anPeriod => 'জমার তারিখ';
+
+  @override
+  String get anAllDates => 'সব উপলব্ধ তারিখ';
+
+  @override
+  String get anChoose => 'তারিখের সীমা বাছুন';
+
+  @override
+  String get anClearDates => 'তারিখের সীমা মুছুন';
+
+  @override
+  String get anType => 'ঝুঁকির ধরন';
+
+  @override
+  String get anStatus => 'অভিযোগের অবস্থা';
+
+  @override
+  String get anAuthority => 'কর্তৃপক্ষ';
+
+  @override
+  String get anApply => 'বাছাই প্রয়োগ করুন';
+
+  @override
+  String get anDueOnly => 'শুধু সময় পেরিয়েছে এমন অভিযোগ';
+
+  @override
+  String get anHistory => 'সময়ের সঙ্গে পরিবর্তন';
+
+  @override
+  String get anSeries =>
+      'জমা, মেরামত ও পুনরায় খোলার নিজস্ব তারিখ ব্যবহার করা হয়েছে। বাছাই জমার তারিখ অনুযায়ী। সপ্তাহ শুরু সোমবার। শুধু নথিভুক্ত সময় দেখানো হয়েছে।';
+
+  @override
+  String get anDay => 'দিন';
+
+  @override
+  String get anWeek => 'সপ্তাহ';
+
+  @override
+  String get anMonth => 'মাস';
+
+  @override
+  String get anFiled => 'জমা পড়েছে';
+
+  @override
+  String get anRepairEvents => 'মেরামতের ঘটনা';
+
+  @override
+  String get anReopenEvents => 'পুনরায় খোলার ঘটনা';
+
+  @override
+  String get anDistribution => 'বণ্টন';
+
+  @override
+  String get anPerf => 'অভিযোগ নিষ্পত্তির চিত্র';
+
+  @override
+  String get anSample => 'বৈধ নমুনা';
+
+  @override
+  String get anHours => 'ঘণ্টা';
+
+  @override
+  String get anAverage => 'জমা থেকে নিষ্পত্তির গড় সময়';
+
+  @override
+  String get anWork => 'গ্রহণ থেকে মেরামতের গড় সময়';
+
+  @override
+  String get anPendingAge => 'অপেক্ষার সময়';
+
+  @override
+  String get anMeanAge => 'গড় অপেক্ষার সময়';
+
+  @override
+  String get anOldest => 'দীর্ঘতম অপেক্ষার সময়';
+
+  @override
+  String get anAges => 'অপেক্ষার সময় অনুযায়ী';
+
+  @override
+  String get anBuckets => '১ দিনের কম · ১–৬ দিন · ৭–২৯ দিন · ৩০ দিন বা বেশি';
+
+  @override
+  String get anDeadline => 'সম্ভাব্য সমাপ্তি';
+
+  @override
+  String get anOverdue => 'সময় পেরিয়েছে';
+
+  @override
+  String get anDeadlines => 'বৈধ সময়সীমাসহ অমীমাংসিত';
+
+  @override
+  String get anRepairRate => 'বর্তমানে মেরামত হয়েছে / সিঙ্ক হয়েছে';
+
+  @override
+  String get anReopened => 'পুনরায় খোলা স্বতন্ত্র অভিযোগ';
+
+  @override
+  String get anReopenRate => 'পুনরায় খোলা / কখনও মেরামত হয়েছে';
+
+  @override
+  String get anDefinition =>
+      'বর্তমানে মেরামত হয়েছে বা মেরামত বা পুনরায় খোলার তথ্য আছে এমন অভিযোগ গণনাযোগ্য। একাধিকবার খুললেও হারে একবার গণনা করা হয়।';
+
+  @override
+  String get anMissingRepairs => 'নিষ্পত্তির বৈধ তারিখ ছাড়া মেরামত হয়েছে';
+
+  @override
+  String get anMissingReopens => 'তারিখবিহীন পুনরায় খোলার ঘটনা';
+
+  @override
+  String get anCompare => 'কর্তৃপক্ষের তুলনা';
+
+  @override
+  String get anOnlyOne =>
+      'একটি কর্তৃপক্ষের তথ্য আছে। একাধিক কর্তৃপক্ষের তুলনা সম্ভব নয়।';
+
+  @override
+  String get anNoOfficial => 'এই বাছাইয়ে সিঙ্ক হওয়া তথ্য নেই।';
+
+  @override
+  String get anCompareNote =>
+      'শুধু উপলব্ধ সিঙ্ক হওয়া নমুনা। তথ্যের পরিধি ভিন্ন হতে পারে। কোনো ক্রম নির্ধারণ করা হয়নি।';
+
+  @override
+  String get anMonthly => 'মাসিক মেরামত';
+
+  @override
+  String get anMonthNote =>
+      'সেই মাসে মেরামত হওয়া স্বতন্ত্র রিপোর্ট / মাসের শেষ পর্যন্ত জমা হওয়া সিঙ্ককৃত রিপোর্ট। গড়ে প্রতি রিপোর্টের ওই মাসের সর্বশেষ মেরামতের তারিখ ব্যবহৃত। পরে পুনরায় খুললেও ইতিহাস থাকে।';
+
+  @override
+  String get anUnique => 'মেরামত হওয়া স্বতন্ত্র রিপোর্ট';
+
+  @override
+  String get anRate => 'মাসিক মেরামতের হার';
+
+  @override
+  String get anExport => 'প্রতিবেদন রপ্তানি';
+
+  @override
+  String get anPdf => 'পিডিএফ শেয়ার করুন';
+
+  @override
+  String get anCsv => 'সিএসভি শেয়ার করুন';
+
+  @override
+  String get anExportNote =>
+      'পিডিএফে সারসংক্ষেপ এবং সিএসভিতে বাছাই করা রিপোর্ট থাকে। শুধু অনুমোদিত প্রাপকের সঙ্গে শেয়ার করুন।';
+
+  @override
+  String get anExportError =>
+      'ফাইল তৈরি বা শেয়ার করা যায়নি। বাছাই দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get anExporting => 'প্রতিবেদন তৈরি হচ্ছে';
+
+  @override
+  String get anId => 'রিপোর্ট আইডি';
+
+  @override
+  String get anSubmitted => 'জমার তারিখ';
+
+  @override
+  String get anResolved => 'নিষ্পত্তির তারিখ';
+
+  @override
+  String get anSource => 'সিঙ্কের অবস্থা';
+
+  @override
+  String get anMore => 'আরও দেখুন';
+
+  @override
+  String get anRefresh => 'স্থানীয় হিসাব হালনাগাদ করুন';
+
+  @override
+  String get anMonthStart => 'সময়ের শুরু';
+
+  @override
+  String get anNoDates => 'এই বাছাইয়ে বৈধ তারিখসহ কোনো তথ্য নেই।';
 }

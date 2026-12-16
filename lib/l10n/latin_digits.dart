@@ -2704,4 +2704,265 @@ class LatinDigitsLocalizations extends AppLocalizations {
 
   @override
   String get prContribution => latinDigits(_b.prContribution);
+
+  @override
+  String get anTitle => latinDigits(_b.anTitle);
+
+  @override
+  String get anOverview => latinDigits(_b.anOverview);
+
+  @override
+  String get anMine => latinDigits(_b.anMine);
+
+  @override
+  String get anAssigned => latinDigits(_b.anAssigned);
+
+  @override
+  String get anScope => latinDigits(_b.anScope);
+
+  @override
+  String get anNoSession => latinDigits(_b.anNoSession);
+
+  @override
+  String get anLoadError => latinDigits(_b.anLoadError);
+
+  @override
+  String get anLoading => latinDigits(_b.anLoading);
+
+  @override
+  String get anCoverage => latinDigits(_b.anCoverage);
+
+  @override
+  String get anLast => latinDigits(_b.anLast);
+
+  @override
+  String get anOffline => latinDigits(_b.anOffline);
+
+  @override
+  String get anCached => latinDigits(_b.anCached);
+
+  @override
+  String get anGenerated => latinDigits(_b.anGenerated);
+
+  @override
+  String get anResults => latinDigits(_b.anResults);
+
+  @override
+  String get anEmpty => latinDigits(_b.anEmpty);
+
+  @override
+  String get anUndated => latinDigits(_b.anUndated);
+
+  @override
+  String get anUnknown => latinDigits(_b.anUnknown);
+
+  @override
+  String get anOfficial => latinDigits(_b.anOfficial);
+
+  @override
+  String get anLocal => latinDigits(_b.anLocal);
+
+  @override
+  String get anFailed => latinDigits(_b.anFailed);
+
+  @override
+  String get anLocalNote => latinDigits(_b.anLocalNote);
+
+  @override
+  String get anSearch => latinDigits(_b.anSearch);
+
+  @override
+  String get anQuery => latinDigits(_b.anQuery);
+
+  @override
+  String get anHint => latinDigits(_b.anHint);
+
+  @override
+  String get anClear => latinDigits(_b.anClear);
+
+  @override
+  String get anQueryActive => latinDigits(_b.anQueryActive);
+
+  @override
+  String get anAll => latinDigits(_b.anAll);
+
+  @override
+  String get anFilters => latinDigits(_b.anFilters);
+
+  @override
+  String get anPeriod => latinDigits(_b.anPeriod);
+
+  @override
+  String get anAllDates => latinDigits(_b.anAllDates);
+
+  @override
+  String get anChoose => latinDigits(_b.anChoose);
+
+  @override
+  String get anClearDates => latinDigits(_b.anClearDates);
+
+  @override
+  String get anType => latinDigits(_b.anType);
+
+  @override
+  String get anStatus => latinDigits(_b.anStatus);
+
+  @override
+  String get anAuthority => latinDigits(_b.anAuthority);
+
+  @override
+  String get anApply => latinDigits(_b.anApply);
+
+  @override
+  String get anDueOnly => latinDigits(_b.anDueOnly);
+
+  @override
+  String get anHistory => latinDigits(_b.anHistory);
+
+  @override
+  String get anSeries => latinDigits(_b.anSeries);
+
+  @override
+  String get anDay => latinDigits(_b.anDay);
+
+  @override
+  String get anWeek => latinDigits(_b.anWeek);
+
+  @override
+  String get anMonth => latinDigits(_b.anMonth);
+
+  @override
+  String get anFiled => latinDigits(_b.anFiled);
+
+  @override
+  String get anRepairEvents => latinDigits(_b.anRepairEvents);
+
+  @override
+  String get anReopenEvents => latinDigits(_b.anReopenEvents);
+
+  @override
+  String get anDistribution => latinDigits(_b.anDistribution);
+
+  @override
+  String get anPerf => latinDigits(_b.anPerf);
+
+  @override
+  String get anSample => latinDigits(_b.anSample);
+
+  @override
+  String get anHours => latinDigits(_b.anHours);
+
+  @override
+  String get anAverage => latinDigits(_b.anAverage);
+
+  @override
+  String get anWork => latinDigits(_b.anWork);
+
+  @override
+  String get anPendingAge => latinDigits(_b.anPendingAge);
+
+  @override
+  String get anMeanAge => latinDigits(_b.anMeanAge);
+
+  @override
+  String get anOldest => latinDigits(_b.anOldest);
+
+  @override
+  String get anAges => latinDigits(_b.anAges);
+
+  @override
+  String get anBuckets => latinDigits(_b.anBuckets);
+
+  @override
+  String get anDeadline => latinDigits(_b.anDeadline);
+
+  @override
+  String get anOverdue => latinDigits(_b.anOverdue);
+
+  @override
+  String get anDeadlines => latinDigits(_b.anDeadlines);
+
+  @override
+  String get anRepairRate => latinDigits(_b.anRepairRate);
+
+  @override
+  String get anReopened => latinDigits(_b.anReopened);
+
+  @override
+  String get anReopenRate => latinDigits(_b.anReopenRate);
+
+  @override
+  String get anDefinition => latinDigits(_b.anDefinition);
+
+  @override
+  String get anMissingRepairs => latinDigits(_b.anMissingRepairs);
+
+  @override
+  String get anMissingReopens => latinDigits(_b.anMissingReopens);
+
+  @override
+  String get anCompare => latinDigits(_b.anCompare);
+
+  @override
+  String get anOnlyOne => latinDigits(_b.anOnlyOne);
+
+  @override
+  String get anNoOfficial => latinDigits(_b.anNoOfficial);
+
+  @override
+  String get anCompareNote => latinDigits(_b.anCompareNote);
+
+  @override
+  String get anMonthly => latinDigits(_b.anMonthly);
+
+  @override
+  String get anMonthNote => latinDigits(_b.anMonthNote);
+
+  @override
+  String get anUnique => latinDigits(_b.anUnique);
+
+  @override
+  String get anRate => latinDigits(_b.anRate);
+
+  @override
+  String get anExport => latinDigits(_b.anExport);
+
+  @override
+  String get anPdf => latinDigits(_b.anPdf);
+
+  @override
+  String get anCsv => latinDigits(_b.anCsv);
+
+  @override
+  String get anExportNote => latinDigits(_b.anExportNote);
+
+  @override
+  String get anExportError => latinDigits(_b.anExportError);
+
+  @override
+  String get anExporting => latinDigits(_b.anExporting);
+
+  @override
+  String get anId => latinDigits(_b.anId);
+
+  @override
+  String get anSubmitted => latinDigits(_b.anSubmitted);
+
+  @override
+  String get anResolved => latinDigits(_b.anResolved);
+
+  @override
+  String get anSource => latinDigits(_b.anSource);
+
+  @override
+  String get anMore => latinDigits(_b.anMore);
+
+  @override
+  String get anRefresh => latinDigits(_b.anRefresh);
+
+  @override
+  String get anMonthStart => latinDigits(_b.anMonthStart);
+
+  @override
+  String get anNoDates => latinDigits(_b.anNoDates);
 }

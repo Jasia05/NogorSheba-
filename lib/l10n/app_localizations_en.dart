@@ -3071,4 +3071,276 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prContribution => 'Other contributions';
+
+  @override
+  String get anTitle => 'Analytics & Reports';
+
+  @override
+  String get anOverview => 'Overview';
+
+  @override
+  String get anMine => 'My submitted reports';
+
+  @override
+  String get anAssigned => 'Assigned authority only';
+
+  @override
+  String get anScope => 'Data scope';
+
+  @override
+  String get anNoSession =>
+      'Analytics unavailable for this session. Return and sign in again.';
+
+  @override
+  String get anLoadError => 'Could not analyze local records. Please retry.';
+
+  @override
+  String get anLoading => 'Loading local analytics';
+
+  @override
+  String get anCoverage =>
+      'This device only. History may be incomplete. All dates use Bangladesh time (UTC+6).';
+
+  @override
+  String get anLast => 'Last successful device sync';
+
+  @override
+  String get anOffline => 'Offline · cached data';
+
+  @override
+  String get anCached => 'Local snapshot';
+
+  @override
+  String get anGenerated => 'Generated';
+
+  @override
+  String get anResults => 'Matching reports';
+
+  @override
+  String get anEmpty => 'No available reports match this selection.';
+
+  @override
+  String get anUndated => 'Missing valid submission dates';
+
+  @override
+  String get anUnknown => 'Unavailable';
+
+  @override
+  String get anOfficial => 'Synchronized reports';
+
+  @override
+  String get anLocal => 'My unsynced submissions';
+
+  @override
+  String get anFailed => 'Upload failed';
+
+  @override
+  String get anLocalNote =>
+      'Charts include matching submissions. Performance and repair events use synchronized records only.';
+
+  @override
+  String get anSearch => 'Search & filters';
+
+  @override
+  String get anQuery => 'Search reports';
+
+  @override
+  String get anHint =>
+      'Use a report ID, type, status, severity or authority area.';
+
+  @override
+  String get anClear => 'Clear search';
+
+  @override
+  String get anQueryActive => 'Search applied';
+
+  @override
+  String get anAll => 'All';
+
+  @override
+  String get anFilters => 'Applied filters';
+
+  @override
+  String get anPeriod => 'Submission dates';
+
+  @override
+  String get anAllDates => 'All available dates';
+
+  @override
+  String get anChoose => 'Choose date range';
+
+  @override
+  String get anClearDates => 'Clear date range';
+
+  @override
+  String get anType => 'Hazard type';
+
+  @override
+  String get anStatus => 'Complaint status';
+
+  @override
+  String get anAuthority => 'Authority';
+
+  @override
+  String get anApply => 'Apply filters';
+
+  @override
+  String get anDueOnly => 'Overdue only';
+
+  @override
+  String get anHistory => 'Historical trends';
+
+  @override
+  String get anSeries =>
+      'Submissions, repairs and reopenings use their own dates. Filters select by submission date. Weeks start Monday. Only recorded periods are shown.';
+
+  @override
+  String get anDay => 'Day';
+
+  @override
+  String get anWeek => 'Week';
+
+  @override
+  String get anMonth => 'Month';
+
+  @override
+  String get anFiled => 'Submitted';
+
+  @override
+  String get anRepairEvents => 'Repair events';
+
+  @override
+  String get anReopenEvents => 'Reopen events';
+
+  @override
+  String get anDistribution => 'Distribution';
+
+  @override
+  String get anPerf => 'Complaint performance';
+
+  @override
+  String get anSample => 'Valid samples';
+
+  @override
+  String get anHours => 'hours';
+
+  @override
+  String get anAverage => 'Mean submission to resolution';
+
+  @override
+  String get anWork => 'Mean acceptance to repair';
+
+  @override
+  String get anPendingAge => 'Pending age';
+
+  @override
+  String get anMeanAge => 'Mean pending age';
+
+  @override
+  String get anOldest => 'Longest pending age';
+
+  @override
+  String get anAges => 'Pending by age';
+
+  @override
+  String get anBuckets => 'Under 1 day · 1–6 days · 7–29 days · 30+ days';
+
+  @override
+  String get anDeadline => 'Estimated completion';
+
+  @override
+  String get anOverdue => 'Overdue';
+
+  @override
+  String get anDeadlines => 'Unresolved with valid deadlines';
+
+  @override
+  String get anRepairRate => 'Currently repaired / synchronized';
+
+  @override
+  String get anReopened => 'Unique reopened complaints';
+
+  @override
+  String get anReopenRate => 'Reopened / ever repaired';
+
+  @override
+  String get anDefinition =>
+      'Eligible complaints are repaired now or have repair or reopen evidence. The rate counts each complaint once, including repeat reopenings.';
+
+  @override
+  String get anMissingRepairs => 'Repaired without a valid resolution date';
+
+  @override
+  String get anMissingReopens => 'Reopen events without dates';
+
+  @override
+  String get anCompare => 'Authority comparison';
+
+  @override
+  String get anOnlyOne =>
+      'Only one authority is available. Cross-authority comparison is unavailable.';
+
+  @override
+  String get anNoOfficial => 'No synchronized records in this selection.';
+
+  @override
+  String get anCompareNote =>
+      'Available synchronized samples only. Coverage varies. No ranking.';
+
+  @override
+  String get anMonthly => 'Monthly repairs';
+
+  @override
+  String get anMonthNote =>
+      'Distinct reports repaired that month / synchronized reports submitted by month end. The mean uses each report’s last dated repair that month. Later reopenings retain historical repairs.';
+
+  @override
+  String get anUnique => 'Distinct repaired reports';
+
+  @override
+  String get anRate => 'Monthly repair rate';
+
+  @override
+  String get anExport => 'Export reports';
+
+  @override
+  String get anPdf => 'Share PDF';
+
+  @override
+  String get anCsv => 'Share CSV';
+
+  @override
+  String get anExportNote =>
+      'PDF summarizes the selection. CSV lists matching records. Only share with authorized recipients.';
+
+  @override
+  String get anExportError =>
+      'Could not prepare or share the file. Check the selection and try again.';
+
+  @override
+  String get anExporting => 'Preparing report';
+
+  @override
+  String get anId => 'Report ID';
+
+  @override
+  String get anSubmitted => 'Submitted on';
+
+  @override
+  String get anResolved => 'Resolved on';
+
+  @override
+  String get anSource => 'Sync state';
+
+  @override
+  String get anMore => 'Show more';
+
+  @override
+  String get anRefresh => 'Refresh local calculations';
+
+  @override
+  String get anMonthStart => 'Period starting';
+
+  @override
+  String get anNoDates => 'No valid dated observations in this selection.';
 }
