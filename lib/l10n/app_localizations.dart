@@ -4731,6 +4731,414 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get gisDone;
+
+  /// No description provided for @prTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal profile'**
+  String get prTitle;
+
+  /// No description provided for @prLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, phone, address and photo are saved on this device only. They do not sync to other devices.'**
+  String get prLocal;
+
+  /// No description provided for @prEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get prEdit;
+
+  /// No description provided for @prSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save on this device'**
+  String get prSave;
+
+  /// No description provided for @prSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved on this device.'**
+  String get prSaved;
+
+  /// No description provided for @prUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is unavailable. Return to the sign-in screen and try again.'**
+  String get prUnavailable;
+
+  /// No description provided for @prMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get prMissing;
+
+  /// No description provided for @prEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Not added'**
+  String get prEmpty;
+
+  /// No description provided for @prLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this device’s profile. Please retry.'**
+  String get prLoadError;
+
+  /// No description provided for @prWriteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your changes. Check the device storage and retry.'**
+  String get prWriteError;
+
+  /// No description provided for @prCleanup.
+  ///
+  /// In en, this message translates to:
+  /// **'Some old photo files could not be removed. Reopen the profile to retry.'**
+  String get prCleanup;
+
+  /// No description provided for @prDeleteWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deleted. Some local profile data may remain. Check this device’s app storage.'**
+  String get prDeleteWarning;
+
+  /// No description provided for @prIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Account details'**
+  String get prIdentity;
+
+  /// No description provided for @prRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Account role'**
+  String get prRole;
+
+  /// No description provided for @prJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get prJoined;
+
+  /// No description provided for @prContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Local contact details'**
+  String get prContact;
+
+  /// No description provided for @prPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get prPhone;
+
+  /// No description provided for @prAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get prAddress;
+
+  /// No description provided for @prNameError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name.'**
+  String get prNameError;
+
+  /// No description provided for @prPhoneError.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 7 to 15 digits, with an optional leading +.'**
+  String get prPhoneError;
+
+  /// No description provided for @prAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile picture'**
+  String get prAvatar;
+
+  /// No description provided for @prCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get prCamera;
+
+  /// No description provided for @prGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get prGallery;
+
+  /// No description provided for @prRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get prRemove;
+
+  /// No description provided for @prPhotoError.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo cannot be opened. Choose a smaller JPEG or PNG.'**
+  String get prPhotoError;
+
+  /// No description provided for @prPhotoMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved photo unavailable. Choose a new photo or remove it.'**
+  String get prPhotoMissing;
+
+  /// No description provided for @prPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied. Check camera or photo access in device settings.'**
+  String get prPermission;
+
+  /// No description provided for @prSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Account security'**
+  String get prSecurity;
+
+  /// No description provided for @prForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get prForgot;
+
+  /// No description provided for @prResetHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your registered email to request a password reset link.'**
+  String get prResetHelp;
+
+  /// No description provided for @prReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset link'**
+  String get prReset;
+
+  /// No description provided for @prResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'If this address is eligible, check your inbox and spam folder for a reset link.'**
+  String get prResetDone;
+
+  /// No description provided for @prReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to login'**
+  String get prReturn;
+
+  /// No description provided for @prChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get prChange;
+
+  /// No description provided for @prCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get prCurrent;
+
+  /// No description provided for @prNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get prNew;
+
+  /// No description provided for @prConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get prConfirm;
+
+  /// No description provided for @prRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your current password.'**
+  String get prRequired;
+
+  /// No description provided for @prMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get prMismatch;
+
+  /// No description provided for @prChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed.'**
+  String get prChanged;
+
+  /// No description provided for @prWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak password'**
+  String get prWeak;
+
+  /// No description provided for @prModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate password'**
+  String get prModerate;
+
+  /// No description provided for @prStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong password'**
+  String get prStrong;
+
+  /// No description provided for @prAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Try 12 or more characters with letters, numbers and symbols. This estimate is guidance. Firebase applies the account policy.'**
+  String get prAdvice;
+
+  /// No description provided for @prOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect. Check your internet and try again.'**
+  String get prOffline;
+
+  /// No description provided for @prWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not confirm your current password. Please retry.'**
+  String get prWrong;
+
+  /// No description provided for @prExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please log in again.'**
+  String get prExpired;
+
+  /// No description provided for @prPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'The account policy rejected this request. Check the password requirements or contact support.'**
+  String get prPolicy;
+
+  /// No description provided for @prFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete this request. Please try again later.'**
+  String get prFailed;
+
+  /// No description provided for @prVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Email verified'**
+  String get prVerified;
+
+  /// No description provided for @prOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Email unverified. Verification is optional and does not affect access.'**
+  String get prOptional;
+
+  /// No description provided for @prVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Send verification email'**
+  String get prVerify;
+
+  /// No description provided for @prResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend verification email'**
+  String get prResend;
+
+  /// No description provided for @prSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend in {seconds} seconds'**
+  String prSeconds(String seconds);
+
+  /// No description provided for @prRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh verification status'**
+  String get prRefresh;
+
+  /// No description provided for @prSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox or spam folder. Open the verification link, then refresh here.'**
+  String get prSent;
+
+  /// No description provided for @prActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'My activity'**
+  String get prActivity;
+
+  /// No description provided for @prScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on reports available on this device. Counts may change after sync.'**
+  String get prScope;
+
+  /// No description provided for @prNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity found on this device yet.'**
+  String get prNone;
+
+  /// No description provided for @prAuthored.
+  ///
+  /// In en, this message translates to:
+  /// **'My unique reports'**
+  String get prAuthored;
+
+  /// No description provided for @prSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Other reports I supported'**
+  String get prSupported;
+
+  /// No description provided for @prWitnessed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports I witnessed'**
+  String get prWitnessed;
+
+  /// No description provided for @prPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to sync'**
+  String get prPending;
+
+  /// No description provided for @prFailedSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed'**
+  String get prFailedSync;
+
+  /// No description provided for @prAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Acceptance recorded'**
+  String get prAccepted;
+
+  /// No description provided for @prAI.
+  ///
+  /// In en, this message translates to:
+  /// **'AI assessment recorded'**
+  String get prAI;
+
+  /// No description provided for @prConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Repairs I confirmed'**
+  String get prConfirmed;
+
+  /// No description provided for @prContribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Other contributions'**
+  String get prContribution;
 }
 
 class _AppLocalizationsDelegate

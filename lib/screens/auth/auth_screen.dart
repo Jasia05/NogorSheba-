@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../features/profile/screens/password_forms.dart';
+import '../../features/profile/widgets/security_widgets.dart';
 import '../../models/user_role.dart';
 import '../../l10n/l10n.dart';
 import '../../state/auth_controller.dart';
@@ -14,32 +16,37 @@ class AuthScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final room = MediaQuery.sizeOf(context).height -
+        MediaQuery.viewInsetsOf(context).bottom;
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         body: SafeArea(
           child: Column(
             children: [
-              const Align(
-                alignment: Alignment.centerRight,
-                child: Padding(
-                  padding: EdgeInsets.only(right: 12),
-                  child: LanguageToggle(),
+              if (room > 320)
+                const Align(
+                  alignment: Alignment.centerRight,
+                  child: Padding(
+                    padding: EdgeInsets.only(right: 12),
+                    child: LanguageToggle(),
+                  ),
                 ),
-              ),
-              const BrandLogo(size: 64),
-              const SizedBox(height: 10),
-              Text(
-                l.appTitle,
-                style: TextStyle(
-                    color: pal.text, fontSize: 22, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                l.authTagline,
-                style: TextStyle(color: pal.textMuted, fontSize: 14),
-              ),
-              const SizedBox(height: 20),
+              if (room > 500) ...[
+                const BrandLogo(size: 64),
+                const SizedBox(height: 10),
+                Text(
+                  l.appTitle,
+                  style: TextStyle(
+                      color: pal.text, fontSize: 22, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  l.authTagline,
+                  style: TextStyle(color: pal.textMuted, fontSize: 14),
+                ),
+                const SizedBox(height: 20),
+              ],
               // সার্ভারে যুক্ত না হলে কারণ ও "আবার চেষ্টা করুন"
               const BackendStatusBanner(),
               Container(
@@ -244,6 +251,7 @@ class _CitizenAuthFormState extends State<_CitizenAuthForm> {
               validator: AuthController.validatePassword,
               onFieldSubmitted: (_) => _submit(),
             ),
+            if (_isSignup) StrengthMeter(_passwordController),
             const SizedBox(height: 20),
             _submitButton(
               label: _isSignup ? l.signUp : l.logIn,
@@ -257,6 +265,7 @@ class _CitizenAuthFormState extends State<_CitizenAuthForm> {
                 style: TextStyle(color: pal.primary),
               ),
             ),
+            if (!_isSignup) ForgotPasswordLink(_idController),
             const SizedBox(height: 8),
             _infoHint(_isSignup ? l.authSignupNeedsNet : l.authLoginNeedsNet),
           ],
@@ -368,6 +377,7 @@ class _OfficerLoginFormState extends State<_OfficerLoginForm> {
               busy: _busy,
               onPressed: _submit,
             ),
+            ForgotPasswordLink(_emailController),
             const SizedBox(height: 16),
             _infoHint(l.officerAccountsNote),
           ],

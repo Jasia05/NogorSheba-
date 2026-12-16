@@ -2846,4 +2846,229 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gisDone => 'Done';
+
+  @override
+  String get prTitle => 'Personal profile';
+
+  @override
+  String get prLocal =>
+      'Your name, phone, address and photo are saved on this device only. They do not sync to other devices.';
+
+  @override
+  String get prEdit => 'Edit profile';
+
+  @override
+  String get prSave => 'Save on this device';
+
+  @override
+  String get prSaved => 'Profile saved on this device.';
+
+  @override
+  String get prUnavailable =>
+      'This account is unavailable. Return to the sign-in screen and try again.';
+
+  @override
+  String get prMissing => 'Unavailable';
+
+  @override
+  String get prEmpty => 'Not added';
+
+  @override
+  String get prLoadError =>
+      'Could not load this device’s profile. Please retry.';
+
+  @override
+  String get prWriteError =>
+      'Could not save your changes. Check the device storage and retry.';
+
+  @override
+  String get prCleanup =>
+      'Some old photo files could not be removed. Reopen the profile to retry.';
+
+  @override
+  String get prDeleteWarning =>
+      'Account deleted. Some local profile data may remain. Check this device’s app storage.';
+
+  @override
+  String get prIdentity => 'Account details';
+
+  @override
+  String get prRole => 'Account role';
+
+  @override
+  String get prJoined => 'Joined';
+
+  @override
+  String get prContact => 'Local contact details';
+
+  @override
+  String get prPhone => 'Phone number';
+
+  @override
+  String get prAddress => 'Address';
+
+  @override
+  String get prNameError => 'Enter your full name.';
+
+  @override
+  String get prPhoneError => 'Use 7 to 15 digits, with an optional leading +.';
+
+  @override
+  String get prAvatar => 'Profile picture';
+
+  @override
+  String get prCamera => 'Take photo';
+
+  @override
+  String get prGallery => 'Choose from gallery';
+
+  @override
+  String get prRemove => 'Remove photo';
+
+  @override
+  String get prPhotoError =>
+      'This photo cannot be opened. Choose a smaller JPEG or PNG.';
+
+  @override
+  String get prPhotoMissing =>
+      'Saved photo unavailable. Choose a new photo or remove it.';
+
+  @override
+  String get prPermission =>
+      'Permission denied. Check camera or photo access in device settings.';
+
+  @override
+  String get prSecurity => 'Account security';
+
+  @override
+  String get prForgot => 'Forgot password?';
+
+  @override
+  String get prResetHelp =>
+      'Enter your registered email to request a password reset link.';
+
+  @override
+  String get prReset => 'Send reset link';
+
+  @override
+  String get prResetDone =>
+      'If this address is eligible, check your inbox and spam folder for a reset link.';
+
+  @override
+  String get prReturn => 'Back to login';
+
+  @override
+  String get prChange => 'Change password';
+
+  @override
+  String get prCurrent => 'Current password';
+
+  @override
+  String get prNew => 'New password';
+
+  @override
+  String get prConfirm => 'Confirm new password';
+
+  @override
+  String get prRequired => 'Enter your current password.';
+
+  @override
+  String get prMismatch => 'Passwords do not match.';
+
+  @override
+  String get prChanged => 'Password changed.';
+
+  @override
+  String get prWeak => 'Weak password';
+
+  @override
+  String get prModerate => 'Moderate password';
+
+  @override
+  String get prStrong => 'Strong password';
+
+  @override
+  String get prAdvice =>
+      'Try 12 or more characters with letters, numbers and symbols. This estimate is guidance. Firebase applies the account policy.';
+
+  @override
+  String get prOffline =>
+      'Could not connect. Check your internet and try again.';
+
+  @override
+  String get prWrong =>
+      'Could not confirm your current password. Please retry.';
+
+  @override
+  String get prExpired => 'Your session has expired. Please log in again.';
+
+  @override
+  String get prPolicy =>
+      'The account policy rejected this request. Check the password requirements or contact support.';
+
+  @override
+  String get prFailed =>
+      'Could not complete this request. Please try again later.';
+
+  @override
+  String get prVerified => 'Email verified';
+
+  @override
+  String get prOptional =>
+      'Email unverified. Verification is optional and does not affect access.';
+
+  @override
+  String get prVerify => 'Send verification email';
+
+  @override
+  String get prResend => 'Resend verification email';
+
+  @override
+  String prSeconds(String seconds) {
+    return 'Resend in $seconds seconds';
+  }
+
+  @override
+  String get prRefresh => 'Refresh verification status';
+
+  @override
+  String get prSent =>
+      'Check your inbox or spam folder. Open the verification link, then refresh here.';
+
+  @override
+  String get prActivity => 'My activity';
+
+  @override
+  String get prScope =>
+      'Based on reports available on this device. Counts may change after sync.';
+
+  @override
+  String get prNone => 'No activity found on this device yet.';
+
+  @override
+  String get prAuthored => 'My unique reports';
+
+  @override
+  String get prSupported => 'Other reports I supported';
+
+  @override
+  String get prWitnessed => 'Reports I witnessed';
+
+  @override
+  String get prPending => 'Waiting to sync';
+
+  @override
+  String get prFailedSync => 'Sync failed';
+
+  @override
+  String get prAccepted => 'Acceptance recorded';
+
+  @override
+  String get prAI => 'AI assessment recorded';
+
+  @override
+  String get prConfirmed => 'Repairs I confirmed';
+
+  @override
+  String get prContribution => 'Other contributions';
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../features/profile/screens/personal_profile_screen.dart';
 import '../l10n/l10n.dart';
 import '../services/notification_service.dart';
 import '../state/app_settings.dart';
@@ -54,6 +55,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
         listenable: appSettings,
         builder: (context, _) => ListView(
           children: [
+            if (authController.isLoggedIn)
+              ListTile(
+                leading: Icon(Icons.account_circle_outlined, color: pal.primary),
+                title: Text(l.prTitle, style: _item),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => PersonalProfileScreen.open(context),
+              ),
             // চেহারা (থিম) — সবার উপরে, তিনটি বিকল্প
             _header(_both('Appearance', 'চেহারা')),
             _selector<ThemeMode>(

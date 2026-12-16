@@ -1,5 +1,6 @@
 import 'package:camera/camera.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuth;
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,6 +9,9 @@ import 'package:intl/date_symbol_data_local.dart';
 
 import 'config/app_theme.dart';
 import 'config/platform_features.dart';
+import 'features/profile/services/account_security.dart';
+import 'features/profile/services/firebase_account_security_backend.dart';
+import 'features/profile/services/profile_store.dart';
 import 'firebase_options.dart';
 import 'l10n/l10n.dart';
 
@@ -83,6 +87,18 @@ Future<void> main() async {
   // লগইন স্ক্রিন কারণসহ বার্তা ও "আবার চেষ্টা করুন" দেখায়।
   backendConnection.connector = _connectFirebase;
   await backendConnection.connect();
+  // Consume only an outstanding avatar request before any other picker opens.
+  final owner = authController.currentUser;
+  try {
+    await personalProfiles.recover(
+        owner?.id,
+        () =>
+            owner != null &&
+            identical(owner, authController.currentUser) &&
+            accountSecurity?.backend.current?.uid == owner.id);
+  } catch (_) {
+    // An unavailable or invalid result leaves the previous avatar in place.
+  }
   runApp(const RoadHazardApp());
   // মডেল আগেভাগে লোড (ড্যাশক্যাম/রিপোর্ট খোলার আগেই প্রস্তুত; ব্যর্থতা শুরুতেই লগে)
   if (PlatformFeatures.onDeviceAi) await TFLiteService().loadModel();
@@ -104,6 +120,8 @@ Future<void> _connectFirebase() async {
     FirebaseFirestore.instance.settings =
         const Settings(persistenceEnabled: false);
   }
+  accountSecurity ??=
+      AccountSecurity(FirebaseAccountSecurityBackend(FirebaseAuth.instance));
   authController.attachBackend(FirebaseAuthBackend());
   // ব্যবহারকারী-ভিত্তিক ভাষা ও নির্দেশনার অবস্থা (users/{uid})
   profileController.backend = FirebaseProfileBackend();

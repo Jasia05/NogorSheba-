@@ -1,0 +1,245 @@
+{
+  "base_commit": "fc33ab624763fa8b392fc8f0404442ff627d2c24",
+  "branch": "feature/phase02-profile-auth",
+  "repository": "https://github.com/rifa4026/NogorSheba-Phase01-Testing.git",
+  "counts": {
+    "before": 408,
+    "unchanged": 397,
+    "modified": 11,
+    "added": 26,
+    "deleted": 0,
+    "unexpected": 0,
+    "after": 434
+  },
+  "base_inventory": "delivery/phase02/BASELINE_SHA256.txt",
+  "hash_policy": "SHA-256 over raw Git blob bytes. A null before hash denotes an addition. The manifest and enclosing patch omit their own after hashes to avoid circular dependencies.",
+  "patch_excludes": [
+    "delivery/phase02/NogorSheba_Phase02.patch"
+  ],
+  "new_dependencies": 0,
+  "protected_paths_verified": 397,
+  "files": [
+    {
+      "path": "delivery/phase02/BASELINE_SHA256.txt",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "104afbf62672bb57a9827d2011fd71eeef18b0a00de7812c78a3b06a949d0e29"
+    },
+    {
+      "path": "delivery/phase02/CHANGE_MANIFEST.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": null
+    },
+    {
+      "path": "delivery/phase02/INTEGRITY.md",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "16b1e03d763be85e3128d3d5d5f1aebb7f013ab50e02da5db4e2f6802f8c4199"
+    },
+    {
+      "path": "delivery/phase02/NogorSheba_Phase02.patch",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": null
+    },
+    {
+      "path": "delivery/phase02/README.md",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "f5c3bd1ae42112ea68a508010ad96214d16633370eba86e9c7cac51c12d37884"
+    },
+    {
+      "path": "delivery/phase02/TESTING_GUIDE.md",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "c31e4dda360101fcfc3eccb25e83b929442ed6e5ae77b7f2085d2d2e7cf22932"
+    },
+    {
+      "path": "delivery/phase02/TEST_REPORT.md",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "43967845acaf7f77c70e023f3b4cb69d7087828bd1d9be774e1641bf2ce008f6"
+    },
+    {
+      "path": "delivery/phase02/VIVA.md",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "45bac2c6f8d15355f43d606c0d02f278b893e05427017a8879e7bf5d5209f104"
+    },
+    {
+      "path": "lib/features/profile/controllers/profile_controller.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "9d60c910a8795beb29706bd92b53b3315d79796ebbf31b16b81d88999c4ae6eb"
+    },
+    {
+      "path": "lib/features/profile/models/personal_profile.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "dcafb769ff125af8456d38db09f0090772e33e411ca08391ae44e578530468b8"
+    },
+    {
+      "path": "lib/features/profile/screens/password_forms.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "91b3adc3d6ee400ae94851e340502d464b854151a1204f2d9604f612efc22741"
+    },
+    {
+      "path": "lib/features/profile/screens/personal_profile_screen.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "bb168029c2ee7c5c097c7c090d9dd8a27e9fc86b5c76ddeb867dce05f1f38a1e"
+    },
+    {
+      "path": "lib/features/profile/services/account_security.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "24e251261fb8354511b8168ac7c7af10ee86b48c74ff580c20c6a95301f7b227"
+    },
+    {
+      "path": "lib/features/profile/services/firebase_account_security_backend.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "7cbede94d14b042624ca79b7fd6b61ae3021121dfc074329b6da6ecc5cede0d4"
+    },
+    {
+      "path": "lib/features/profile/services/password_strength.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "ccc89c18bd79d037cc26b65deaa54381c565ff24743e3011d0a048f6ede16f4c"
+    },
+    {
+      "path": "lib/features/profile/services/personal_activity.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "8e59411b60acafc546b597616b990cb10603e2b7e39a3f4bda0c1d82b361711c"
+    },
+    {
+      "path": "lib/features/profile/services/profile_images.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "45cd0ea1a394b342e5805e885ad0dc29ef267ca1b2c6096e5bdc6c17e95b3125"
+    },
+    {
+      "path": "lib/features/profile/services/profile_store.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "62691691d4a3afa0e4ec5078aa25e3fdc7e6a9176d79af058c24dfb54329b7fa"
+    },
+    {
+      "path": "lib/features/profile/widgets/profile_sections.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "ed5a6b9649728f0b80c7c61451afb2bb4300a646bf39e9a3760137059e1aba4b"
+    },
+    {
+      "path": "lib/features/profile/widgets/security_widgets.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "1ecc93d3ceb6d668000ced8388eaa5f2ee673c4661f265d55704d0d69f08d23f"
+    },
+    {
+      "path": "lib/l10n/app_bn.arb",
+      "change": "modified",
+      "before_sha256": "ce61819dc21cd4d1d3957e52e58ac7d7c87331e0089f4d1350770004c0c1ce41",
+      "after_sha256": "12f5b94868405a5e6c22239c5f3189cca4e007f0c164df359a9a3504bfc429f4"
+    },
+    {
+      "path": "lib/l10n/app_en.arb",
+      "change": "modified",
+      "before_sha256": "37daa258c5ad97d15f105c96e445e0b299581c3cd2ae1c098b568f085e42809d",
+      "after_sha256": "21c7a578de9bd7c31e1ce1558f32efb4d987709f6cec39cb2f8feb82761010bd"
+    },
+    {
+      "path": "lib/l10n/app_localizations.dart",
+      "change": "modified",
+      "before_sha256": "b4e8039b8203f41a5ea9f5aa687ff0e867ef1ded69cfc4927a7135f458d9ddd3",
+      "after_sha256": "e924080084edaa11ef71e100b5ca269ba81e5e93e552d736b92393504fb1231f"
+    },
+    {
+      "path": "lib/l10n/app_localizations_bn.dart",
+      "change": "modified",
+      "before_sha256": "cf7533d4675cebe18cca12d34eee798668880cf4541893787c305494e21602f8",
+      "after_sha256": "b702a58a26bab0b3e7c8c4bfee198852f1cec976fb1d9e477ea4abcfb0e883cd"
+    },
+    {
+      "path": "lib/l10n/app_localizations_en.dart",
+      "change": "modified",
+      "before_sha256": "4776fb903e6fa6f6430fad4948e193889d0e52ef7233a09d092769f0e5ae60c2",
+      "after_sha256": "9e509829e59a03676faf266120b5afe6f4f0fbf2b8afb0ee94924c8c1f6aab8e"
+    },
+    {
+      "path": "lib/l10n/latin_digits.dart",
+      "change": "modified",
+      "before_sha256": "ad8a9ec0b64cc24975c05abb4a62c3ebdff359584f83bb4a2544546a9e538da0",
+      "after_sha256": "4fecfea7f353b1e88a3b5404f2b58768eb4209af4c24073aa03f827837d7f875"
+    },
+    {
+      "path": "lib/main.dart",
+      "change": "modified",
+      "before_sha256": "741846d26df6f462858dbbcf4955667ee9754580694dac3d78c3f875a47d5820",
+      "after_sha256": "49f4f746ccb4d83adc06d745769a6a0f26fea58231f7a26d3d3ccc65043865ba"
+    },
+    {
+      "path": "lib/screens/auth/auth_screen.dart",
+      "change": "modified",
+      "before_sha256": "c14713cd600cb4a4b2910e98020f5b96fcdb645ee5ed931cb8c8183e0f1c40f3",
+      "after_sha256": "1aa5e3ef5acf91f485c2da68e78d1139ddc2754453c4d7d547c57bc46ad8d5ff"
+    },
+    {
+      "path": "lib/screens/privacy_screen.dart",
+      "change": "modified",
+      "before_sha256": "73eb7b0993be4ebda3b470f31000e534a42a7daec1d17eef3dddbbf6ee51d368",
+      "after_sha256": "1a40bcc4c670a514ce5d730f08558740d8c62d2b987870563b77ee9ddff6d001"
+    },
+    {
+      "path": "lib/screens/settings_screen.dart",
+      "change": "modified",
+      "before_sha256": "414f7e09af61b052ec27e68caf4825ab0a729fdcb63b4955670e094a261174aa",
+      "after_sha256": "203e360a20d69cda1fec5b1cc33c6c34fa0da87a870ee6a0fe972552e6768f08"
+    },
+    {
+      "path": "lib/services/account_deletion.dart",
+      "change": "modified",
+      "before_sha256": "8b0bc51511a7c52cf5768773a1cd09d630468bb30b252d5f9b58c1e12e922f7d",
+      "after_sha256": "49ab9a2ce2c96e26e41c238fbe0f2416716871b315da6b31c8b259fb909ade4a"
+    },
+    {
+      "path": "test/features/profile/firebase_adapter_test.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "3ad2733ed922943ec26cd253a75562d8fe6b90fafcd5303c3cf91fcaf8f7f5b8"
+    },
+    {
+      "path": "test/features/profile/fixtures.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "0eb91c6cfd0a10156179f51e0c71bdba60caa85d61b6312b497669353f46dc57"
+    },
+    {
+      "path": "test/features/profile/personal_activity_test.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "d595374664546c986ca186c13b1e2811ec2de352205c5bc6711418458112f087"
+    },
+    {
+      "path": "test/features/profile/profile_store_test.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "5d205c4ac751fb6085aaa2e8621307606ea1728d3324296e52564625fb6337d4"
+    },
+    {
+      "path": "test/features/profile/profile_widget_test.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "e3b2acd4d53cf14b0ba2f2e15e7403a147735a9d417f4c10baeb5c2bd4024ba1"
+    },
+    {
+      "path": "test/features/profile/session_security_test.dart",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "5ee955151406fc392d930196ca76165f6340b0d3847e03a5234c6aac7efe2558"
+    }
+  ]
+}

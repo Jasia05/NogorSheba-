@@ -2830,4 +2830,227 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gisDone => 'সম্পন্ন';
+
+  @override
+  String get prTitle => 'ব্যক্তিগত প্রোফাইল';
+
+  @override
+  String get prLocal =>
+      'আপনার নাম, ফোন, ঠিকানা ও ছবি শুধু এই ডিভাইসে থাকে। এগুলো অন্য ডিভাইসে সিঙ্ক হয় না।';
+
+  @override
+  String get prEdit => 'প্রোফাইল সম্পাদনা';
+
+  @override
+  String get prSave => 'এই ডিভাইসে সংরক্ষণ করুন';
+
+  @override
+  String get prSaved => 'এই ডিভাইসে প্রোফাইল সংরক্ষিত হয়েছে।';
+
+  @override
+  String get prUnavailable =>
+      'এই অ্যাকাউন্টের তথ্য পাওয়া যাচ্ছে না। লগইন স্ক্রিন থেকে আবার চেষ্টা করুন।';
+
+  @override
+  String get prMissing => 'পাওয়া যায়নি';
+
+  @override
+  String get prEmpty => 'যোগ করা হয়নি';
+
+  @override
+  String get prLoadError =>
+      'এই ডিভাইসের প্রোফাইল লোড করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get prWriteError =>
+      'পরিবর্তন সংরক্ষণ করা যায়নি। ডিভাইসে জায়গা আছে কি না দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get prCleanup =>
+      'কিছু পুরোনো ছবির ফাইল মোছা যায়নি। আবার চেষ্টা করতে প্রোফাইল খুলুন।';
+
+  @override
+  String get prDeleteWarning =>
+      'অ্যাকাউন্ট মুছে গেছে। প্রোফাইলের কিছু তথ্য এই ডিভাইসে থেকে যেতে পারে। অ্যাপের স্টোরেজ পরীক্ষা করুন।';
+
+  @override
+  String get prIdentity => 'অ্যাকাউন্টের তথ্য';
+
+  @override
+  String get prRole => 'অ্যাকাউন্টের ধরন';
+
+  @override
+  String get prJoined => 'যোগদানের তারিখ';
+
+  @override
+  String get prContact => 'এই ডিভাইসে যোগাযোগের তথ্য';
+
+  @override
+  String get prPhone => 'ফোন নম্বর';
+
+  @override
+  String get prAddress => 'ঠিকানা';
+
+  @override
+  String get prNameError => 'আপনার পুরো নাম লিখুন।';
+
+  @override
+  String get prPhoneError => '৭ থেকে ১৫টি অঙ্ক লিখুন। শুরুতে + দিতে পারেন।';
+
+  @override
+  String get prAvatar => 'প্রোফাইল ছবি';
+
+  @override
+  String get prCamera => 'ছবি তুলুন';
+
+  @override
+  String get prGallery => 'গ্যালারি থেকে বাছুন';
+
+  @override
+  String get prRemove => 'ছবি সরান';
+
+  @override
+  String get prPhotoError => 'ছবিটি খোলা যাচ্ছে না। ছোট JPEG বা PNG ছবি বাছুন।';
+
+  @override
+  String get prPhotoMissing =>
+      'সংরক্ষিত ছবি পাওয়া যায়নি। নতুন ছবি বাছুন বা আগেরটি সরান।';
+
+  @override
+  String get prPermission =>
+      'অনুমতি পাওয়া যায়নি। ডিভাইসের সেটিংসে ক্যামেরা বা ছবির অনুমতি দেখুন।';
+
+  @override
+  String get prSecurity => 'অ্যাকাউন্টের নিরাপত্তা';
+
+  @override
+  String get prForgot => 'পাসওয়ার্ড ভুলে গেছেন?';
+
+  @override
+  String get prResetHelp =>
+      'পাসওয়ার্ড পরিবর্তনের লিংক পেতে নিবন্ধিত ইমেইল লিখুন।';
+
+  @override
+  String get prReset => 'লিংক পাঠান';
+
+  @override
+  String get prResetDone =>
+      'এই ঠিকানায় লিংক পাঠানো সম্ভব হলে তা ইনবক্স বা স্প্যাম ফোল্ডারে পাবেন।';
+
+  @override
+  String get prReturn => 'লগইনে ফিরুন';
+
+  @override
+  String get prChange => 'পাসওয়ার্ড পরিবর্তন';
+
+  @override
+  String get prCurrent => 'বর্তমান পাসওয়ার্ড';
+
+  @override
+  String get prNew => 'নতুন পাসওয়ার্ড';
+
+  @override
+  String get prConfirm => 'নতুন পাসওয়ার্ড আবার লিখুন';
+
+  @override
+  String get prRequired => 'বর্তমান পাসওয়ার্ড লিখুন।';
+
+  @override
+  String get prMismatch => 'পাসওয়ার্ড দুটি মেলেনি।';
+
+  @override
+  String get prChanged => 'পাসওয়ার্ড পরিবর্তন হয়েছে।';
+
+  @override
+  String get prWeak => 'দুর্বল পাসওয়ার্ড';
+
+  @override
+  String get prModerate => 'মাঝারি পাসওয়ার্ড';
+
+  @override
+  String get prStrong => 'শক্তিশালী পাসওয়ার্ড';
+
+  @override
+  String get prAdvice =>
+      'অক্ষর, সংখ্যা ও প্রতীক মিলিয়ে অন্তত ১২টি অক্ষর ব্যবহার করে দেখুন। এটি একটি পরামর্শ। অ্যাকাউন্টের নিয়ম প্রয়োগ করে Firebase।';
+
+  @override
+  String get prOffline =>
+      'সংযোগ করা যায়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।';
+
+  @override
+  String get prWrong =>
+      'বর্তমান পাসওয়ার্ড যাচাই করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get prExpired => 'আপনার সেশনের মেয়াদ শেষ। আবার লগইন করুন।';
+
+  @override
+  String get prPolicy =>
+      'অ্যাকাউন্টের নিয়মে অনুরোধটি গ্রহণ করা যায়নি। পাসওয়ার্ডের শর্ত দেখুন অথবা সহায়তা নিন।';
+
+  @override
+  String get prFailed => 'অনুরোধটি সম্পন্ন করা যায়নি। পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get prVerified => 'ইমেইল যাচাই করা হয়েছে';
+
+  @override
+  String get prOptional =>
+      'ইমেইল যাচাই করা হয়নি। যাচাই করা ঐচ্ছিক। অ্যাপ ব্যবহারে কোনো বাধা নেই।';
+
+  @override
+  String get prVerify => 'যাচাইয়ের ইমেইল পাঠান';
+
+  @override
+  String get prResend => 'যাচাইয়ের ইমেইল আবার পাঠান';
+
+  @override
+  String prSeconds(String seconds) {
+    return '$seconds সেকেন্ড পরে আবার পাঠান';
+  }
+
+  @override
+  String get prRefresh => 'যাচাইয়ের অবস্থা আবার দেখুন';
+
+  @override
+  String get prSent =>
+      'ইনবক্স বা স্প্যাম ফোল্ডার দেখুন। যাচাইয়ের লিংক খুলে এখানে ফিরে অবস্থা আবার দেখুন।';
+
+  @override
+  String get prActivity => 'আমার কার্যক্রম';
+
+  @override
+  String get prScope =>
+      'এই ডিভাইসে থাকা রিপোর্টের হিসাব। সিঙ্কের পরে সংখ্যা বদলাতে পারে।';
+
+  @override
+  String get prNone => 'এই ডিভাইসে এখনও কোনো কার্যক্রম পাওয়া যায়নি।';
+
+  @override
+  String get prAuthored => 'আমার স্বতন্ত্র রিপোর্ট';
+
+  @override
+  String get prSupported => 'অন্যের যে রিপোর্টে সমর্থন দিয়েছি';
+
+  @override
+  String get prWitnessed => 'যে ঘটনাগুলো আমিও দেখেছি';
+
+  @override
+  String get prPending => 'সিঙ্কের অপেক্ষায়';
+
+  @override
+  String get prFailedSync => 'সিঙ্ক ব্যর্থ';
+
+  @override
+  String get prAccepted => 'গ্রহণের তথ্য আছে';
+
+  @override
+  String get prAI => 'এআই মূল্যায়ন আছে';
+
+  @override
+  String get prConfirmed => 'যে মেরামত নিশ্চিত করেছি';
+
+  @override
+  String get prContribution => 'অন্যান্য অবদান';
 }

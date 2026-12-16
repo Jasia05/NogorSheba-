@@ -2499,4 +2499,209 @@ class LatinDigitsLocalizations extends AppLocalizations {
 
   @override
   String get gisDone => latinDigits(_b.gisDone);
+
+  @override
+  String get prTitle => latinDigits(_b.prTitle);
+
+  @override
+  String get prLocal => latinDigits(_b.prLocal);
+
+  @override
+  String get prEdit => latinDigits(_b.prEdit);
+
+  @override
+  String get prSave => latinDigits(_b.prSave);
+
+  @override
+  String get prSaved => latinDigits(_b.prSaved);
+
+  @override
+  String get prUnavailable => latinDigits(_b.prUnavailable);
+
+  @override
+  String get prMissing => latinDigits(_b.prMissing);
+
+  @override
+  String get prEmpty => latinDigits(_b.prEmpty);
+
+  @override
+  String get prLoadError => latinDigits(_b.prLoadError);
+
+  @override
+  String get prWriteError => latinDigits(_b.prWriteError);
+
+  @override
+  String get prCleanup => latinDigits(_b.prCleanup);
+
+  @override
+  String get prDeleteWarning => latinDigits(_b.prDeleteWarning);
+
+  @override
+  String get prIdentity => latinDigits(_b.prIdentity);
+
+  @override
+  String get prRole => latinDigits(_b.prRole);
+
+  @override
+  String get prJoined => latinDigits(_b.prJoined);
+
+  @override
+  String get prContact => latinDigits(_b.prContact);
+
+  @override
+  String get prPhone => latinDigits(_b.prPhone);
+
+  @override
+  String get prAddress => latinDigits(_b.prAddress);
+
+  @override
+  String get prNameError => latinDigits(_b.prNameError);
+
+  @override
+  String get prPhoneError => latinDigits(_b.prPhoneError);
+
+  @override
+  String get prAvatar => latinDigits(_b.prAvatar);
+
+  @override
+  String get prCamera => latinDigits(_b.prCamera);
+
+  @override
+  String get prGallery => latinDigits(_b.prGallery);
+
+  @override
+  String get prRemove => latinDigits(_b.prRemove);
+
+  @override
+  String get prPhotoError => latinDigits(_b.prPhotoError);
+
+  @override
+  String get prPhotoMissing => latinDigits(_b.prPhotoMissing);
+
+  @override
+  String get prPermission => latinDigits(_b.prPermission);
+
+  @override
+  String get prSecurity => latinDigits(_b.prSecurity);
+
+  @override
+  String get prForgot => latinDigits(_b.prForgot);
+
+  @override
+  String get prResetHelp => latinDigits(_b.prResetHelp);
+
+  @override
+  String get prReset => latinDigits(_b.prReset);
+
+  @override
+  String get prResetDone => latinDigits(_b.prResetDone);
+
+  @override
+  String get prReturn => latinDigits(_b.prReturn);
+
+  @override
+  String get prChange => latinDigits(_b.prChange);
+
+  @override
+  String get prCurrent => latinDigits(_b.prCurrent);
+
+  @override
+  String get prNew => latinDigits(_b.prNew);
+
+  @override
+  String get prConfirm => latinDigits(_b.prConfirm);
+
+  @override
+  String get prRequired => latinDigits(_b.prRequired);
+
+  @override
+  String get prMismatch => latinDigits(_b.prMismatch);
+
+  @override
+  String get prChanged => latinDigits(_b.prChanged);
+
+  @override
+  String get prWeak => latinDigits(_b.prWeak);
+
+  @override
+  String get prModerate => latinDigits(_b.prModerate);
+
+  @override
+  String get prStrong => latinDigits(_b.prStrong);
+
+  @override
+  String get prAdvice => latinDigits(_b.prAdvice);
+
+  @override
+  String get prOffline => latinDigits(_b.prOffline);
+
+  @override
+  String get prWrong => latinDigits(_b.prWrong);
+
+  @override
+  String get prExpired => latinDigits(_b.prExpired);
+
+  @override
+  String get prPolicy => latinDigits(_b.prPolicy);
+
+  @override
+  String get prFailed => latinDigits(_b.prFailed);
+
+  @override
+  String get prVerified => latinDigits(_b.prVerified);
+
+  @override
+  String get prOptional => latinDigits(_b.prOptional);
+
+  @override
+  String get prVerify => latinDigits(_b.prVerify);
+
+  @override
+  String get prResend => latinDigits(_b.prResend);
+
+  @override
+  String prSeconds(String seconds) =>
+      latinDigits(_b.prSeconds(seconds));
+
+  @override
+  String get prRefresh => latinDigits(_b.prRefresh);
+
+  @override
+  String get prSent => latinDigits(_b.prSent);
+
+  @override
+  String get prActivity => latinDigits(_b.prActivity);
+
+  @override
+  String get prScope => latinDigits(_b.prScope);
+
+  @override
+  String get prNone => latinDigits(_b.prNone);
+
+  @override
+  String get prAuthored => latinDigits(_b.prAuthored);
+
+  @override
+  String get prSupported => latinDigits(_b.prSupported);
+
+  @override
+  String get prWitnessed => latinDigits(_b.prWitnessed);
+
+  @override
+  String get prPending => latinDigits(_b.prPending);
+
+  @override
+  String get prFailedSync => latinDigits(_b.prFailedSync);
+
+  @override
+  String get prAccepted => latinDigits(_b.prAccepted);
+
+  @override
+  String get prAI => latinDigits(_b.prAI);
+
+  @override
+  String get prConfirmed => latinDigits(_b.prConfirmed);
+
+  @override
+  String get prContribution => latinDigits(_b.prContribution);
 }

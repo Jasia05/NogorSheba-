@@ -50,6 +50,8 @@ abstract class PrivacyBackend {
   Future<void> deleteAuthUser();
 }
 
+class DeletionSessionChanged implements Exception {}
+
 /// সব মুছে ফেলা: আগে পাসওয়ার্ড যাচাই, তারপর সার্ভারের তথ্য, অ্যাকাউন্ট, শেষে এই ফোনের সব।
 /// সার্ভারের কোনো ধাপ ব্যর্থ হলে থেমে যায় (অ্যাকাউন্ট থাকে, আবার চেষ্টা করা যায়)।
 Future<DeletionPlan> deleteAccountAndData({
@@ -59,20 +61,34 @@ Future<DeletionPlan> deleteAccountAndData({
   required String password,
   RecentDetectionsStore? recent,
   bool wipePhoneFiles = true,
+  bool Function()? sameOwner,
+  Future<void> Function(String uid)? afterAuthDeletion,
 }) async {
+  // Never apply a pending deletion to a replacement session.
+  void checkSession() {
+    if (sameOwner != null && !sameOwner()) throw DeletionSessionChanged();
+  }
+
+  checkSession();
   await backend.reauthenticate(password);
   final plan = planAccountDeletion(store.all, uid);
   for (final r in plan.delete) {
+    checkSession();
     await backend.deleteReport(r);
   }
   for (final r in plan.anonymize) {
+    checkSession();
     await backend.anonymizeReport(r);
   }
   for (final r in plan.unwitness) {
+    checkSession();
     await backend.removeWitness(r, uid);
   }
+  checkSession();
   await backend.deleteUserStats(uid);
+  checkSession();
   await backend.deleteAuthUser();
+  await afterAuthDeletion?.call(uid);
 
   // এই ফোনের সব কিছু
   store.removeReports(store.all.map((r) => r.id).toList());
