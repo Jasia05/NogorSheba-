@@ -127,18 +127,21 @@ Future<void> _connectFirebase() async {
   profileController.backend = FirebaseProfileBackend();
   await authController.restoreSession();
   if (syncService == null) {
+    final notifications = NotificationService.instance;
     final sync = SyncService(
       hazardStore,
       FirebaseSyncBackend(),
+      sessionUid: () => authController.currentUser?.id,
+      sessionChanges: accountSecurity!.backend.sessions,
+      onSessionChanged: notifications.sessionChanged,
+      onPulled: notifications.pulled,
       resolveAddress: (lat, lng) async =>
           (await AddressService.instance.reverseGeocode(lat, lng))?.address,
     );
     await sync.start();
     syncService = sync;
     // লগইন করলেই sync
-    authController.addListener(() {
-      if (authController.isLoggedIn) sync.syncNow();
-    });
+    authController.addListener(sync.accountChanged);
   }
 }
 

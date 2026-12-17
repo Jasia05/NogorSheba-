@@ -3178,4 +3178,82 @@ class LatinDigitsLocalizations extends AppLocalizations {
 
   @override
   String get srSources => latinDigits(_b.srSources);
+
+  @override
+  String get offLink => latinDigits(_b.offLink);
+
+  @override
+  String get offBack => latinDigits(_b.offBack);
+
+  @override
+  String get offDisabled => latinDigits(_b.offDisabled);
+
+  @override
+  String get offWaiting => latinDigits(_b.offWaiting);
+
+  @override
+  String get offRunning => latinDigits(_b.offRunning);
+
+  @override
+  String get offRemote => latinDigits(_b.offRemote);
+
+  @override
+  String get offFailed => latinDigits(_b.offFailed);
+
+  @override
+  String get offNever => latinDigits(_b.offNever);
+
+  @override
+  String get offOld => latinDigits(_b.offOld);
+
+  @override
+  String get offJust => latinDigits(_b.offJust);
+
+  @override
+  String get offMin => latinDigits(_b.offMin);
+
+  @override
+  String get offHour => latinDigits(_b.offHour);
+
+  @override
+  String get offDays => latinDigits(_b.offDays);
+
+  @override
+  String get offGIS => latinDigits(_b.offGIS);
+
+  @override
+  String get offMap => latinDigits(_b.offMap);
+
+  @override
+  String get offClear => latinDigits(_b.offClear);
+
+  @override
+  String get offCache => latinDigits(_b.offCache);
+
+  @override
+  String get offDone => latinDigits(_b.offDone);
+
+  @override
+  String get offError => latinDigits(_b.offError);
+
+  @override
+  String get offPermission => latinDigits(_b.offPermission);
+
+  @override
+  String get offAllow => latinDigits(_b.offAllow);
+
+  @override
+  String get offNotice => latinDigits(_b.offNotice);
+
+  @override
+  String get offReopen => latinDigits(_b.offReopen);
+
+  @override
+  String get offNearby => latinDigits(_b.offNearby);
+
+  @override
+  String get offCaution => latinDigits(_b.offCaution);
+
+  @override
+  String get offHint => latinDigits(_b.offHint);
 }

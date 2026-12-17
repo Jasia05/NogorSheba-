@@ -731,6 +731,7 @@ class _HeatmapTab extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
+                Text(tr.gisAttribution,style:TextStyle(fontSize:11,color:pal.text)),
                 for (final s in ComplaintStatus.values)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 2),

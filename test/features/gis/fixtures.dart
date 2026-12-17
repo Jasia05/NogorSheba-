@@ -38,6 +38,9 @@ HazardReport report(String id,
         status: status,
         authority: authority,
         source: source,
+        // Phase 01 shared map fixtures represent synchronized server reports.
+        uploaded: true,
+        syncStatus: SyncStatus.synced,
         reporterId: 'private-reporter',
         witnessUids: ['private-witness']);
 

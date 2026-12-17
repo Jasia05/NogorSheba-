@@ -6087,6 +6087,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OSRM · FOSSGIS\nhttps://project-osrm.org/\nhttps://routing.openstreetmap.de/about.html\n\n© OpenStreetMap contributors · ODbL\nhttps://www.openstreetmap.org/copyright\nReport a map error\nhttps://www.openstreetmap.org/fixthemap\n\nNominatim\nhttps://operations.osmfoundation.org/policies/nominatim/'**
   String get srSources;
+
+  /// No description provided for @offLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Network connected · internet not verified'**
+  String get offLink;
+
+  /// No description provided for @offBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection restored'**
+  String get offBack;
+
+  /// No description provided for @offDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Network disabled in app'**
+  String get offDisabled;
+
+  /// No description provided for @offWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync pending'**
+  String get offWaiting;
+
+  /// No description provided for @offRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get offRunning;
+
+  /// No description provided for @offRemote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync service unreachable'**
+  String get offRemote;
+
+  /// No description provided for @offFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync incomplete · showing local data'**
+  String get offFailed;
+
+  /// No description provided for @offNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No successful sync recorded'**
+  String get offNever;
+
+  /// No description provided for @offOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Data may be stale'**
+  String get offOld;
+
+  /// No description provided for @offJust.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get offJust;
+
+  /// No description provided for @offMin.
+  ///
+  /// In en, this message translates to:
+  /// **'minutes ago'**
+  String get offMin;
+
+  /// No description provided for @offHour.
+  ///
+  /// In en, this message translates to:
+  /// **'hours ago'**
+  String get offHour;
+
+  /// No description provided for @offDays.
+  ///
+  /// In en, this message translates to:
+  /// **'days ago'**
+  String get offDays;
+
+  /// No description provided for @offGIS.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved shared hazards only. Private drafts and demos excluded. Conditions may have changed.'**
+  String get offGIS;
+
+  /// No description provided for @offMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Basemap incomplete. Blank areas have no tiles.'**
+  String get offMap;
+
+  /// No description provided for @offClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear map cache'**
+  String get offClear;
+
+  /// No description provided for @offCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Only recently viewed map tiles, up to 32 MiB. Reports and photos are kept.'**
+  String get offCache;
+
+  /// No description provided for @offDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Map cache cleared'**
+  String get offDone;
+
+  /// No description provided for @offError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not clear map cache'**
+  String get offError;
+
+  /// No description provided for @offPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications not allowed. Check system settings.'**
+  String get offPermission;
+
+  /// No description provided for @offAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get offAllow;
+
+  /// No description provided for @offNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app to review the update.'**
+  String get offNotice;
+
+  /// No description provided for @offReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Report reopened'**
+  String get offReopen;
+
+  /// No description provided for @offNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'High risk nearby'**
+  String get offNearby;
+
+  /// No description provided for @offCaution.
+  ///
+  /// In en, this message translates to:
+  /// **'May be on another road. Stay alert. Stop before using the phone.'**
+  String get offCaution;
+
+  /// No description provided for @offHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Also warn about saved high-risk hazards within 100 m with a recent GPS fix while the app is open. Refresh Reports near me while stopped. Ride mode uses its own alerts.'**
+  String get offHint;
 }
 
 class _AppLocalizationsDelegate

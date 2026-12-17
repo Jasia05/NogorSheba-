@@ -3552,4 +3552,86 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get srSources =>
       'OSRM · FOSSGIS\nhttps://project-osrm.org/\nhttps://routing.openstreetmap.de/about.html\n\n© OpenStreetMap অবদানকারীরা · ODbL\nhttps://www.openstreetmap.org/copyright\nম্যাপের ভুল জানান\nhttps://www.openstreetmap.org/fixthemap\n\nNominatim\nhttps://operations.osmfoundation.org/policies/nominatim/';
+
+  @override
+  String get offLink => 'নেটওয়ার্ক সংযুক্ত · ইন্টারনেট যাচাই হয়নি';
+
+  @override
+  String get offBack => 'সংযোগ ফিরেছে';
+
+  @override
+  String get offDisabled => 'অ্যাপে নেটওয়ার্ক বন্ধ';
+
+  @override
+  String get offWaiting => 'সিঙ্ক বাকি';
+
+  @override
+  String get offRunning => 'সিঙ্ক হচ্ছে…';
+
+  @override
+  String get offRemote => 'সিঙ্ক সার্ভারে পৌঁছানো যাচ্ছে না';
+
+  @override
+  String get offFailed => 'সিঙ্ক অসম্পূর্ণ · স্থানীয় তথ্য দেখানো হচ্ছে';
+
+  @override
+  String get offNever => 'সফল সিঙ্কের রেকর্ড নেই';
+
+  @override
+  String get offOld => 'তথ্য পুরোনো হতে পারে';
+
+  @override
+  String get offJust => 'এইমাত্র';
+
+  @override
+  String get offMin => 'মিনিট আগে';
+
+  @override
+  String get offHour => 'ঘণ্টা আগে';
+
+  @override
+  String get offDays => 'দিন আগে';
+
+  @override
+  String get offGIS =>
+      'শুধু সংরক্ষিত শেয়ার করা ঝুঁকি। ব্যক্তিগত খসড়া ও ডেমো বাদ। পরিস্থিতি বদলাতে পারে।';
+
+  @override
+  String get offMap => 'মূল মানচিত্র অসম্পূর্ণ। ফাঁকা অংশে টাইল নেই।';
+
+  @override
+  String get offClear => 'মানচিত্রের ক্যাশ মুছুন';
+
+  @override
+  String get offCache =>
+      'শুধু সম্প্রতি দেখা মানচিত্রের টাইল, সর্বোচ্চ ৩২ মিবি। রিপোর্ট ও ছবি থাকবে।';
+
+  @override
+  String get offDone => 'মানচিত্রের ক্যাশ মোছা হয়েছে';
+
+  @override
+  String get offError => 'মানচিত্রের ক্যাশ মোছা যায়নি';
+
+  @override
+  String get offPermission => 'নোটিফিকেশনের অনুমতি নেই। ফোনের সেটিংস দেখুন।';
+
+  @override
+  String get offAllow => 'নোটিফিকেশনের অনুমতি দিন';
+
+  @override
+  String get offNotice => 'বিস্তারিত জানতে অ্যাপ খুলুন।';
+
+  @override
+  String get offReopen => 'রিপোর্ট আবার খোলা হয়েছে';
+
+  @override
+  String get offNearby => 'কাছাকাছি উচ্চ ঝুঁকি';
+
+  @override
+  String get offCaution =>
+      'অন্য রাস্তায়ও হতে পারে। সতর্ক থাকুন। ফোন ব্যবহারের আগে থামুন।';
+
+  @override
+  String get offHint =>
+      'অ্যাপ খোলা থাকলে সাম্প্রতিক জিপিএস দিয়ে ১০০ মিটারের মধ্যে সংরক্ষিত উচ্চ ঝুঁকির সতর্কতাও পাবেন। থেমে আশেপাশের রিপোর্ট রিফ্রেশ করুন। যাত্রা মোডের সতর্কতা আলাদা।';
 }

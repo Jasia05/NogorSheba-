@@ -55,6 +55,9 @@ class GisController extends ChangeNotifier {
   bool get loading => authorized && result == null && !failed;
   bool _eligible(HazardReport r) =>
       r.isOnMap &&
+      r.uploaded &&
+      r.isSynced &&
+      !r.hasPendingChanges &&
       !isDemoReport(r) &&
       (authority == null || r.authority == authority);
 
@@ -63,7 +66,11 @@ class GisController extends ChangeNotifier {
   bool canOpen(String id) {
     if (!authorized) return false;
     final matches = store.all.where((r) => r.id == id).take(2).toList();
-    return matches.length == 1 && _eligible(matches.single);
+    return id.trim().isNotEmpty &&
+        matches.length == 1 &&
+        _eligible(matches.single) &&
+        matches.single.latitude.abs() <= 90 &&
+        matches.single.longitude.abs() <= 180;
   }
 
   void _refresh() {

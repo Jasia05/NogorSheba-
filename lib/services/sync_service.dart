@@ -6,6 +6,8 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:flutter/widgets.dart';
+import '../config/network_config.dart';
 import '../config/app_constants.dart';
 import '../models/hazard_model.dart';
 import '../state/hazard_store.dart';
@@ -71,8 +73,53 @@ abstract class SyncBackend {
 /// (lat, lng) → পড়ার মতো ঠিকানা; না পেলে null।
 typedef AddressResolver = Future<String?> Function(double lat, double lng);
 
-class SyncService extends ChangeNotifier {
-  SyncService(this._store, this._backend, {this.resolveAddress});
+class SyncService extends ChangeNotifier with WidgetsBindingObserver {
+  SyncService(this._store, this._backend,
+      {this.resolveAddress,
+      this.clock = DateTime.now,
+      this.readLink,
+      this.linkChanges,
+      this.sessionUid,
+      this.sessionChanges,
+      this.onSessionChanged,
+      this.onPulled});
+
+  final DateTime Function() clock;
+  final Future<List<ConnectivityResult>> Function()? readLink;
+  final Stream<List<ConnectivityResult>>? linkChanges;
+  final String? Function()? sessionUid;
+  final Stream<String?>? sessionChanges;
+  final VoidCallback? onSessionChanged;
+  StreamSubscription<String?>? _sessions;
+  bool _appEnabled = AppNetwork.enabled;
+  final void Function(String uid)? onPulled;
+  String? get _uid {
+    final id = _backend.currentUid;
+    return sessionUid == null || sessionUid!() == id ? id : null;
+  }
+
+  String? _account;
+  int _epoch = 0, _linkVersion = 0;
+  bool _started = false, _closed = false, _connected = false;
+  bool restored = false, unreachable = false;
+  Timer? _restoreTimer;
+  DateTime? _success;
+  DateTime? get lastSyncAt {
+    final value = _success;
+    if (_account != _uid || value == null || value.isAfter(clock())) {
+      return null;
+    }
+    return value;
+  }
+
+  bool _current(int epoch) =>
+      !_closed &&
+      epoch == _epoch &&
+      _account == _uid &&
+      (!_started || AppNetwork.enabled);
+  void _guard(int epoch) {
+    if (!_current(epoch)) throw StateError('Session changed');
+  }
 
   /// অফলাইনে জমা রিপোর্টের ঠিকানা sync-এর সময় পূরণ করতে।
   final AddressResolver? resolveAddress;
@@ -96,15 +143,15 @@ class SyncService extends ChangeNotifier {
   DateTime? _nextAttemptAt;
 
   bool isSyncing = false;
-  DateTime? lastSyncAt;
   String? lastError;
 
-  bool get isOnline => _online;
+  bool get isOnline => _online && AppNetwork.enabled;
 
   /// সার্ভারে একই/প্রায় একই ছবির অন্য রিপোর্ট থাকলে তার id (না থাকলে null)।
   /// নেটওয়ার্ক না থাকলে exception।
   Future<String?> findDuplicatePhotoOnline(String hash,
       {String? excludeId}) async {
+    if (_started && !isOnline) throw const SocketException("Offline");
     final candidates =
         await _backend.findPhotosByHash(hash).timeout(kSyncRequestTimeout);
     for (final c in candidates) {
@@ -117,40 +164,125 @@ class SyncService extends ChangeNotifier {
   }
 
   /// Firestore-এ রাখা ছবি নামানো।
-  Future<Uint8List?> downloadPhoto(String url) => _backend.downloadPhoto(url);
-  int get pendingCount => _store.pendingSync.length;
-  int get failedCount =>
-      _store.pendingSync.where((r) => r.syncStatus == SyncStatus.failed).length;
+  Future<Uint8List?> downloadPhoto(String url) async =>
+      _started && !isOnline ? null : _backend.downloadPhoto(url);
+  bool _inScope(HazardReport r) =>
+      _uid != null && (r.uploaded || r.reporterId == _uid);
+  int get pendingCount => _store.pendingSync.where(_inScope).length;
+  int get failedCount => _store.pendingSync
+      .where((r) => _inScope(r) && r.syncStatus == SyncStatus.failed)
+      .length;
   int get syncedCount => _store.all
-      .where((r) => r.isUserSubmitted && r.syncStatus == SyncStatus.synced)
+      .where((r) => r.isUserSubmitted && r.uploaded && r.isSynced)
       .length;
 
   Future<void> start() async {
+    if (_started || _closed) return;
+    _started = true;
+    WidgetsBinding.instance.addObserver(this);
+    AppNetwork.setting.addListener(_settingChanged);
+    _store.addListener(_onStoreChanged);
+    _sessions = sessionChanges?.listen((_) => accountChanged(),
+        onError: (Object _) => accountChanged());
+    await accountChanged();
+    if (_closed) return;
+    _connectivitySub = (linkChanges ?? _connectivity.onConnectivityChanged)
+        .listen(_link, onError: (Object _) => _link([]));
+    _periodicTimer = Timer.periodic(kSyncPeriodic, (_) {
+      if (isOnline) syncNow();
+    });
+    await refreshLink();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) refreshLink();
+  }
+
+  Future<void> refreshLink() async {
+    final stamp = ++_linkVersion;
+    try {
+      final info = await (readLink ?? _connectivity.checkConnectivity)();
+      if (!_closed && stamp == _linkVersion) _link(info);
+    } catch (_) {
+      if (!_closed && stamp == _linkVersion) _link([]);
+    }
+  }
+
+  bool _observed = false;
+  void _link(List<ConnectivityResult> values) {
+    _linkVersion++;
+    _connected = _isOnline(values);
+    _settingChanged();
+  }
+
+  void _settingChanged() {
+    final next = _connected && AppNetwork.enabled;
+    if (_closed) return;
+    final changed = _appEnabled != AppNetwork.enabled;
+    _appEnabled = AppNetwork.enabled;
+    if (_observed && _online == next && !changed) return;
+    if (!_appEnabled) _invalidate();
+    restored = _observed && next;
+    _observed = true;
+    _online = next;
+    _restoreTimer?.cancel();
+    if (restored) {
+      _restoreTimer = Timer(const Duration(seconds: 8), () {
+        restored = false;
+        notifyListeners();
+      });
+    }
+    notifyListeners();
+    if (next) {
+      _failureStreak = 0;
+      _nextAttemptAt = null;
+      syncNow();
+    }
+  }
+
+  void _invalidate() {
+    _epoch++;
+    _retryTimer?.cancel();
+    _debounceTimer?.cancel();
+    _watchSub?.cancel();
+    _watchedUid = null;
+    isSyncing = false;
+    _failureStreak = 0;
+    _nextAttemptAt = null;
+  }
+
+  Future<void> accountChanged() async {
+    if (_closed) return;
+    onSessionChanged?.call();
+    if (_account == _uid) return;
+    _invalidate();
+    _account = _uid;
+    _addressTried.clear();
+    lastError = null;
+    unreachable = false;
+    _success = null;
+    notifyListeners();
+    final id = _account, epoch = _epoch;
+    if (id == null) return;
     try {
       final prefs = await SharedPreferences.getInstance();
-      final last = prefs.getString(_prefLastSync);
-      if (last != null) lastSyncAt = DateTime.tryParse(last);
-    } catch (_) {}
-
-    _online = _isOnline(await _connectivity.checkConnectivity());
-    _connectivitySub = _connectivity.onConnectivityChanged.listen((results) {
-      final wasOnline = _online;
-      _online = _isOnline(results);
-      notifyListeners();
-      if (_online && !wasOnline) {
-        // ইন্টারনেট ফিরে এলে সাথে সাথে চেষ্টা (backoff রিসেট)
-        _failureStreak = 0;
-        _nextAttemptAt = null;
-        syncNow();
+      final text = prefs.getString('$_prefLastSync:$id');
+      final parsed = DateTime.tryParse(text ?? '');
+      if (!_closed &&
+          epoch == _epoch &&
+          _uid == id &&
+          _success == null &&
+          parsed != null &&
+          parsed.isUtc &&
+          parsed.toIso8601String() == text &&
+          parsed.year >= 2000 &&
+          !parsed.isAfter(clock())) {
+        _success = parsed.toLocal();
+        notifyListeners();
       }
-    });
-    // নতুন রিপোর্ট/পরিবর্তন হলে একটু পরে sync
-    _store.addListener(_onStoreChanged);
-    // অন্যদের পরিবর্তন (officer গ্রহণ/মেরামত) জানতে নিয়মিত sync
-    _periodicTimer = Timer.periodic(kSyncPeriodic, (_) {
-      if (_online) syncNow();
-    });
-    if (_online) syncNow();
+    } catch (_) {}
+    if (_current(epoch) && isOnline) syncNow();
   }
 
   static bool _isOnline(List<ConnectivityResult> results) =>
@@ -167,54 +299,78 @@ class SyncService extends ChangeNotifier {
 
   /// এখনই sync (বাটন থেকে বা স্বয়ংক্রিয়ভাবে)। সফল হলে true।
   Future<bool> syncNow() async {
-    if (isSyncing) return false;
-    final uid = _backend.currentUid;
-    if (uid == null) return false;
-    _watch(uid);
+    if (_closed || (_started && !isOnline)) return false;
+    final uid = _uid;
+    if (uid == null || isSyncing) return false;
+    if (!_started) _account = uid;
+    final epoch = _epoch;
+    if (!_current(epoch)) return false;
     _retryTimer?.cancel();
     isSyncing = true;
     lastError = null;
+    unreachable = false;
     notifyListeners();
 
     var ok = true;
     try {
-      ok = await _pushAll();
-      await _fillMissingAddresses();
-      await _pull();
+      _watch(uid);
+      ok = await _pushAll(uid, epoch);
+      _guard(epoch);
+      final enriched = await _fillMissingAddresses(epoch);
+      _guard(epoch);
+      await _pull(epoch);
+      _guard(epoch);
+      onPulled?.call(uid);
+      ok = ok && enriched && pendingCount == 0;
     } catch (e) {
+      if (!_current(epoch)) return false;
       ok = false;
+      unreachable |= _unreachable(e);
       lastError = _friendly(e);
-      debugPrint("⚠️ Sync failed: $e");
     }
-
-    isSyncing = false;
+    if (!_current(epoch)) return false;
     if (ok) {
       _failureStreak = 0;
       _nextAttemptAt = null;
-      lastSyncAt = DateTime.now();
+      final success = clock();
+      _success = success;
       try {
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setString(_prefLastSync, lastSyncAt!.toIso8601String());
+        if (_current(epoch)) {
+          await prefs.setString(
+              '$_prefLastSync:$uid', success.toUtc().toIso8601String());
+        }
       } catch (_) {}
     } else {
+      lastError ??= tr.syncFailedRetry;
       _scheduleRetry();
     }
+    if (!_current(epoch)) return false;
+    isSyncing = false;
     notifyListeners();
     return ok;
   }
 
-  Future<bool> _pushAll() async {
-    final uid = _backend.currentUid!;
+  static bool _unreachable(Object error) =>
+      error is TimeoutException ||
+      error is SocketException ||
+      error.toString().contains('unavailable') ||
+      error.toString().contains('network');
+
+  Future<bool> _pushAll(String uid, int epoch) async {
     var allOk = true;
-    for (final report in _store.pendingSync) {
+    for (final report in _store.pendingSync.where(_inScope)) {
+      _guard(epoch);
       try {
-        await _push(report, uid).timeout(kSyncRequestTimeout);
+        await _push(report, uid, epoch).timeout(kSyncRequestTimeout);
+        _guard(epoch);
         deleteOriginalIfUploaded(report);
         _store.markPushResult(report, success: true);
       } catch (e) {
+        _guard(epoch);
         allOk = false;
+        unreachable |= _unreachable(e);
         lastError = _friendly(e);
-        debugPrint("⚠️ Sync push failed for ${report.id}: $e");
         _store.markPushResult(report, success: false);
       }
     }
@@ -223,7 +379,7 @@ class SyncService extends ChangeNotifier {
 
   /// একটি রিপোর্টের বাকি সব পরিবর্তন পাঠানো। প্রতিটি ধাপ সফল হলে তখনই
   /// লোকালে চিহ্নিত হয়, তাই মাঝপথে ব্যর্থ হলে পরের বার বাকিটুকুই পাঠানো হবে।
-  Future<void> _push(HazardReport r, String uid) async {
+  Future<void> _push(HazardReport r, String uid, int epoch) async {
     final isMine = r.reporterId == uid;
 
     if (!r.uploaded) {
@@ -234,7 +390,10 @@ class SyncService extends ChangeNotifier {
         _addressTried.add(r.id);
         try {
           r.address = await resolveAddress!(r.latitude, r.longitude);
-        } catch (_) {}
+          _guard(epoch);
+        } catch (_) {
+          _guard(epoch);
+        }
       }
       // অফলাইনে জমা হলে সার্ভারের ছবিগুলোর সাথে duplicate যাচাই এখন; মিললে
       // আটকানো নয় (ফোনে আগেই জমা হয়ে গেছে), officer-এর জন্য চিহ্ন দেওয়া
@@ -243,13 +402,16 @@ class SyncService extends ChangeNotifier {
         try {
           r.duplicatePhotoOf ??=
               await findDuplicatePhotoOnline(hash, excludeId: r.id);
+          _guard(epoch);
           r.photoCheck = 'online';
         } catch (e) {
-          debugPrint("Duplicate-photo check skipped for ${r.id}: $e");
+          _guard(epoch);
+          debugPrint("Duplicate-photo check unavailable");
         }
       }
       // তৈরি করার সময় confirmationCount ও status পুরোটাই যায়
       await _backend.createReport(r);
+      _guard(epoch);
       r
         ..uploaded = true
         ..pendingConfirmations = 0
@@ -258,17 +420,21 @@ class SyncService extends ChangeNotifier {
     if (r.pendingConfirmations > 0) {
       final count = r.pendingConfirmations;
       await _backend.addConfirmations(r, count);
+      _guard(epoch);
       r.pendingConfirmations -= count;
     }
     if (r.statusDirty) {
       await _backend.pushStatus(r);
+      _guard(epoch);
       r.statusDirty = false;
     }
     if (r.verdictDirty) {
       try {
         await _backend.pushVerdict(r);
+        _guard(epoch);
         r.verdictDirty = false;
       } catch (e) {
+        _guard(epoch);
         // সার্ভার আটকালে (৭ দিন পেরিয়েছে বা আগেই উত্তর দেওয়া) বারবার নয়;
         // পরের pull সার্ভারের অবস্থা ফিরিয়ে আনে
         if (e.toString().contains('permission-denied')) {
@@ -287,14 +453,18 @@ class SyncService extends ChangeNotifier {
           photoId: '${r.id}_reopen_${r.reopenCount}',
           reportId: r.id,
           kind: 'reopen');
+      _guard(epoch);
       await _backend.setPhotoUrls(r, reopenPhotoUrl: r.reopenPhotoUrl);
+      _guard(epoch);
     }
     final witness = r.pendingWitness;
     if (witness != null) {
       try {
         await _backend.addWitness(r, witness);
+        _guard(epoch);
         r.pendingWitness = null;
       } catch (e) {
+        _guard(epoch);
         // সার্ভার আটকালে (যেমন অন্য ফোন থেকে আগেই নিশ্চিত করা, বা রিপোর্ট বন্ধ)
         // বারবার চেষ্টা না করে বাদ; লোকাল গণনাও ফেরত
         if (e.toString().contains('permission-denied')) {
@@ -319,12 +489,15 @@ class SyncService extends ChangeNotifier {
           photoId: r.photoVersion == 0 ? r.id : '${r.id}_v${r.photoVersion}',
           reportId: r.id,
           kind: 'report');
+      _guard(epoch);
       await _backend.setPhotoUrls(r, photoUrl: r.photoUrl);
+      _guard(epoch);
     }
     // আবার ঝাপসা করা হলে পুরোনো (কম ঝাপসা) ছবি সার্ভার থেকে মুছে ফেলা
     final previous = r.previousPhotoUrl;
     if (previous != null && r.photoUrl != null) {
       await _backend.deletePhoto(previous);
+      _guard(epoch);
       r.previousPhotoUrl = null;
     }
     if (r.needsRepairPhotoUpload) {
@@ -333,8 +506,10 @@ class SyncService extends ChangeNotifier {
           photoId: '${r.id}_repair_${DateTime.now().millisecondsSinceEpoch}',
           reportId: r.id,
           kind: 'repair');
+      _guard(epoch);
       await _backend.setPhotoUrls(r,
           afterRepairPhotoUrl: r.afterRepairPhotoUrl);
+      _guard(epoch);
     }
   }
 
@@ -346,16 +521,17 @@ class SyncService extends ChangeNotifier {
       final f = File(original);
       if (f.existsSync()) f.deleteSync();
     } catch (e) {
-      debugPrint("Couldn't delete original photo: $e");
+      debugPrint("Couldn't delete original photo");
     }
     r.photoOriginalPath = null;
   }
 
   /// আপলোড হয়ে গেছে কিন্তু ঠিকানা নেই (তখন geocoder পাওয়া যায়নি) — নিজের রিপোর্টে
   /// সেশনে একবার চেষ্টা।
-  Future<void> _fillMissingAddresses() async {
+  Future<bool> _fillMissingAddresses(int epoch) async {
+    var ok = true;
     final uid = _backend.currentUid, resolver = resolveAddress;
-    if (uid == null || resolver == null) return;
+    if (uid == null || resolver == null) return true;
     for (final r in _store.all.where((r) =>
         r.isUserSubmitted &&
         r.uploaded &&
@@ -364,22 +540,30 @@ class SyncService extends ChangeNotifier {
         !_addressTried.contains(r.id))) {
       _addressTried.add(r.id);
       try {
+        _guard(epoch);
         final address = await resolver(r.latitude, r.longitude);
+        _guard(epoch);
         if (address == null) continue;
         r.address = address;
         await _backend.setAddress(r).timeout(kSyncRequestTimeout);
+        _guard(epoch);
         _store.markPushResult(r, success: true);
       } catch (e) {
-        debugPrint("Address fill failed for ${r.id}: $e");
+        _guard(epoch);
+        unreachable |= _unreachable(e);
+        ok = false;
       }
     }
+    return ok;
   }
 
-  Future<void> _pull() async {
+  Future<void> _pull(int epoch) async {
     final prefs = await SharedPreferences.getInstance();
     var since = prefs.getInt(_prefLastPull);
     while (true) {
+      _guard(epoch);
       final page = await _backend.pullSince(since).timeout(kSyncRequestTimeout);
+      _guard(epoch);
       _store.applyRemote(page.reports);
       if (page.newestMicros == null ||
           page.reports.length < kSyncPullPageSize) {
@@ -398,10 +582,11 @@ class SyncService extends ChangeNotifier {
     if (_watchedUid == uid) return;
     _watchSub?.cancel();
     _watchedUid = uid;
+    final epoch = _epoch;
     _watchSub = _backend.watchMyReports(uid).skip(1).listen((_) {
-      if (_online && !isSyncing) syncNow();
+      if (_current(epoch) && isOnline && !isSyncing) syncNow();
     }, onError: (Object e) {
-      debugPrint("Report listener stopped: $e");
+      if (!_current(epoch)) return;
       _watchedUid = null;
     });
   }
@@ -436,11 +621,19 @@ class SyncService extends ChangeNotifier {
     if (text.contains('unavailable') || text.contains('network')) {
       return tr.syncNoConnection;
     }
-    return text.length > 120 ? '${text.substring(0, 120)}…' : text;
+    return tr.syncFailedRetry;
   }
 
   @override
   void dispose() {
+    _closed = true;
+    _epoch++;
+    if (_started) {
+      WidgetsBinding.instance.removeObserver(this);
+      AppNetwork.setting.removeListener(_settingChanged);
+    }
+    _restoreTimer?.cancel();
+    _sessions?.cancel();
     _connectivitySub?.cancel();
     _retryTimer?.cancel();
     _debounceTimer?.cancel();

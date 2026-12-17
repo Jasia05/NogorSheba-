@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../../offline/widgets/freshness.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -354,6 +355,8 @@ class _IntelligenceState extends State<HazardIntelligenceScreen> {
                                   Padding(
                                       padding: Space.page,
                                       child: _status(data)),
+                                  Padding(padding: Space.page, child: Text(tr.offGIS)),
+                                  Padding(padding: Space.page, child: Freshness(sync)),
                                   if (!online)
                                     Padding(
                                         padding: Space.page,

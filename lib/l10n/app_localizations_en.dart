@@ -3569,4 +3569,87 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get srSources =>
       'OSRM · FOSSGIS\nhttps://project-osrm.org/\nhttps://routing.openstreetmap.de/about.html\n\n© OpenStreetMap contributors · ODbL\nhttps://www.openstreetmap.org/copyright\nReport a map error\nhttps://www.openstreetmap.org/fixthemap\n\nNominatim\nhttps://operations.osmfoundation.org/policies/nominatim/';
+
+  @override
+  String get offLink => 'Network connected · internet not verified';
+
+  @override
+  String get offBack => 'Connection restored';
+
+  @override
+  String get offDisabled => 'Network disabled in app';
+
+  @override
+  String get offWaiting => 'Sync pending';
+
+  @override
+  String get offRunning => 'Syncing…';
+
+  @override
+  String get offRemote => 'Sync service unreachable';
+
+  @override
+  String get offFailed => 'Sync incomplete · showing local data';
+
+  @override
+  String get offNever => 'No successful sync recorded';
+
+  @override
+  String get offOld => 'Data may be stale';
+
+  @override
+  String get offJust => 'Just now';
+
+  @override
+  String get offMin => 'minutes ago';
+
+  @override
+  String get offHour => 'hours ago';
+
+  @override
+  String get offDays => 'days ago';
+
+  @override
+  String get offGIS =>
+      'Saved shared hazards only. Private drafts and demos excluded. Conditions may have changed.';
+
+  @override
+  String get offMap => 'Basemap incomplete. Blank areas have no tiles.';
+
+  @override
+  String get offClear => 'Clear map cache';
+
+  @override
+  String get offCache =>
+      'Only recently viewed map tiles, up to 32 MiB. Reports and photos are kept.';
+
+  @override
+  String get offDone => 'Map cache cleared';
+
+  @override
+  String get offError => 'Could not clear map cache';
+
+  @override
+  String get offPermission =>
+      'Notifications not allowed. Check system settings.';
+
+  @override
+  String get offAllow => 'Allow notifications';
+
+  @override
+  String get offNotice => 'Open the app to review the update.';
+
+  @override
+  String get offReopen => 'Report reopened';
+
+  @override
+  String get offNearby => 'High risk nearby';
+
+  @override
+  String get offCaution =>
+      'May be on another road. Stay alert. Stop before using the phone.';
+
+  @override
+  String get offHint =>
+      'Also warn about saved high-risk hazards within 100 m with a recent GPS fix while the app is open. Refresh Reports near me while stopped. Ride mode uses its own alerts.';
 }

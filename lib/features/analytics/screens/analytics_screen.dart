@@ -1,3 +1,4 @@
+import '../../offline/widgets/freshness.dart';
 import 'package:flutter/material.dart';
 import '../../../config/app_theme.dart';
 import '../../../config/design_tokens.dart';
@@ -138,7 +139,9 @@ class _AnalyticsState extends State<AnalyticsScreen> {
       Panel(
           v.scope,
           [
-            for (final line in v.contextLines.skip(2))
+            Freshness(controller.sync),
+            // Freshness already renders the account-specific success time.
+            for (final line in v.contextLines.skip(2).where((e) => e.label != l.anLast))
               Padding(
                   padding: const EdgeInsets.only(bottom: Space.sm),
                   child: Text([
