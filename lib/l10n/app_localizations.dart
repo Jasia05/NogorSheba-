@@ -5661,6 +5661,432 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No valid dated observations in this selection.'**
   String get anNoDates;
+
+  /// No description provided for @srTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart routes'**
+  String get srTitle;
+
+  /// No description provided for @srStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get srStart;
+
+  /// No description provided for @srEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get srEnd;
+
+  /// No description provided for @srSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to plan a route.'**
+  String get srSession;
+
+  /// No description provided for @srFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find routes'**
+  String get srFind;
+
+  /// No description provided for @srLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting driving routes…'**
+  String get srLoading;
+
+  /// No description provided for @srPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an endpoint, then tap the map.'**
+  String get srPick;
+
+  /// No description provided for @srLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Map point'**
+  String get srLocation;
+
+  /// No description provided for @srPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'OSRM receives both points and may log them. Use public locations only.'**
+  String get srPrivate;
+
+  /// No description provided for @srSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Place search'**
+  String get srSearch;
+
+  /// No description provided for @srPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Public landmark or city'**
+  String get srPublic;
+
+  /// No description provided for @srSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get srSubmit;
+
+  /// No description provided for @srNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Search sends the place name to public Nominatim. Never enter personal details or a private address.'**
+  String get srNotice;
+
+  /// No description provided for @srDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Public search is off. Choose points on the map.'**
+  String get srDisabled;
+
+  /// No description provided for @srSearchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter only a public name in English or Bangla, without numbers or contact details.'**
+  String get srSearchError;
+
+  /// No description provided for @srSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching places…'**
+  String get srSearching;
+
+  /// No description provided for @srEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching public places.'**
+  String get srEmpty;
+
+  /// No description provided for @srBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to map'**
+  String get srBack;
+
+  /// No description provided for @srOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. New routes and place searches require internet. Map tiles may be missing.'**
+  String get srOffline;
+
+  /// No description provided for @srOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Previously retrieved route. Hazard estimates use current local reports.'**
+  String get srOld;
+
+  /// No description provided for @srTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Request timed out. Try again later.'**
+  String get srTimeout;
+
+  /// No description provided for @srBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Service rate limit. Wait before trying again.'**
+  String get srBusy;
+
+  /// No description provided for @srProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Service unavailable. Check your connection.'**
+  String get srProvider;
+
+  /// No description provided for @srInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The provider returned unusable data.'**
+  String get srInvalid;
+
+  /// No description provided for @srNoRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'No driving route found. Try different points.'**
+  String get srNoRoute;
+
+  /// No description provided for @srUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternatives unavailable. Retry for a single route.'**
+  String get srUnsupported;
+
+  /// No description provided for @srAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Local risk analysis failed. Retry the calculation.'**
+  String get srAnalysis;
+
+  /// No description provided for @srSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two different points.'**
+  String get srSame;
+
+  /// No description provided for @srCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare routes'**
+  String get srCompare;
+
+  /// No description provided for @srDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Route details'**
+  String get srDetails;
+
+  /// No description provided for @srOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'One route returned. No alternative available.'**
+  String get srOnly;
+
+  /// No description provided for @srRoutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Available routes'**
+  String get srRoutes;
+
+  /// No description provided for @srRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get srRoute;
+
+  /// No description provided for @srFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest'**
+  String get srFast;
+
+  /// No description provided for @srShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortest'**
+  String get srShort;
+
+  /// No description provided for @srLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest estimated risk'**
+  String get srLeast;
+
+  /// No description provided for @srBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced choice'**
+  String get srBalance;
+
+  /// No description provided for @srReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances known exposure (60%), extra time (25%) and extra distance (15%).'**
+  String get srReason;
+
+  /// No description provided for @srSimilar.
+  ///
+  /// In en, this message translates to:
+  /// **'No meaningful difference in estimated risk.'**
+  String get srSimilar;
+
+  /// No description provided for @srTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Large detour. Review the extra travel before choosing.'**
+  String get srTrade;
+
+  /// No description provided for @srNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Insufficient hazard data'**
+  String get srNone;
+
+  /// No description provided for @srLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower known risk'**
+  String get srLow;
+
+  /// No description provided for @srMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate known risk'**
+  String get srMedium;
+
+  /// No description provided for @srHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher known risk'**
+  String get srHigh;
+
+  /// No description provided for @srCoverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on available synced map reports only. Coverage may be incomplete. No route is guaranteed safe.'**
+  String get srCoverage;
+
+  /// No description provided for @srScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Exposure score'**
+  String get srScore;
+
+  /// No description provided for @srCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Known hazards'**
+  String get srCount;
+
+  /// No description provided for @srSevere.
+  ///
+  /// In en, this message translates to:
+  /// **'High severity'**
+  String get srSevere;
+
+  /// No description provided for @srNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest to route'**
+  String get srNear;
+
+  /// No description provided for @srNoHits.
+  ///
+  /// In en, this message translates to:
+  /// **'No known matches in this corridor.'**
+  String get srNoHits;
+
+  /// No description provided for @srWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance from route'**
+  String get srWithin;
+
+  /// No description provided for @srCorridor.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis corridor on either side. Nearby reports may be on parallel roads.'**
+  String get srCorridor;
+
+  /// No description provided for @srExtraKm.
+  ///
+  /// In en, this message translates to:
+  /// **'Beyond shortest'**
+  String get srExtraKm;
+
+  /// No description provided for @srExtraTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Beyond fastest'**
+  String get srExtraTime;
+
+  /// No description provided for @srKm.
+  ///
+  /// In en, this message translates to:
+  /// **'km'**
+  String get srKm;
+
+  /// No description provided for @srMin.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get srMin;
+
+  /// No description provided for @srWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning warnings'**
+  String get srWarnings;
+
+  /// No description provided for @srDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan while stopped. These are not live driving instructions.'**
+  String get srDrive;
+
+  /// No description provided for @srSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get srSelected;
+
+  /// No description provided for @srUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Select route'**
+  String get srUse;
+
+  /// No description provided for @srLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold line · selected route'**
+  String get srLegend;
+
+  /// No description provided for @srOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Show dotted alternatives'**
+  String get srOthers;
+
+  /// No description provided for @srFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit route on map'**
+  String get srFit;
+
+  /// No description provided for @srRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh routes'**
+  String get srRefresh;
+
+  /// No description provided for @srCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Data sources and map corrections'**
+  String get srCredits;
+
+  /// No description provided for @srUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison needs rated hazard data for all routes.'**
+  String get srUnavailable;
+
+  /// No description provided for @srDelta.
+  ///
+  /// In en, this message translates to:
+  /// **'Exposure points vs fastest'**
+  String get srDelta;
+
+  /// No description provided for @srStopSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off public search for this session'**
+  String get srStopSearch;
+
+  /// No description provided for @srMapOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Map selection works without sending a place name.'**
+  String get srMapOnly;
+
+  /// No description provided for @srAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'© OpenStreetMap contributors · ODbL · OSRM'**
+  String get srAttribution;
+
+  /// No description provided for @srSources.
+  ///
+  /// In en, this message translates to:
+  /// **'OSRM · FOSSGIS\nhttps://project-osrm.org/\nhttps://routing.openstreetmap.de/about.html\n\n© OpenStreetMap contributors · ODbL\nhttps://www.openstreetmap.org/copyright\nReport a map error\nhttps://www.openstreetmap.org/fixthemap\n\nNominatim\nhttps://operations.osmfoundation.org/policies/nominatim/'**
+  String get srSources;
 }
 
 class _AppLocalizationsDelegate

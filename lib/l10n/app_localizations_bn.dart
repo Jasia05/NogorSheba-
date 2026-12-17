@@ -3326,4 +3326,230 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get anNoDates => 'এই বাছাইয়ে বৈধ তারিখসহ কোনো তথ্য নেই।';
+
+  @override
+  String get srTitle => 'স্মার্ট রুট';
+
+  @override
+  String get srStart => 'শুরু';
+
+  @override
+  String get srEnd => 'গন্তব্য';
+
+  @override
+  String get srSession => 'রুট পরিকল্পনার জন্য আবার লগইন করুন।';
+
+  @override
+  String get srFind => 'রুট খুঁজুন';
+
+  @override
+  String get srLoading => 'গাড়ির রুট খোঁজা হচ্ছে…';
+
+  @override
+  String get srPick => 'শুরু বা গন্তব্য বেছে ম্যাপে চাপুন।';
+
+  @override
+  String get srLocation => 'ম্যাপের স্থান';
+
+  @override
+  String get srPrivate =>
+      'OSRM দুটি স্থানের তথ্য পায় ও রাখতে পারে। শুধু সর্বজনীন স্থান ব্যবহার করুন।';
+
+  @override
+  String get srSearch => 'স্থান খুঁজুন';
+
+  @override
+  String get srPublic => 'পরিচিত স্থাপনা বা শহর';
+
+  @override
+  String get srSubmit => 'খুঁজুন';
+
+  @override
+  String get srNotice =>
+      'নামটি পাবলিক Nominatim সেবায় যাবে। ব্যক্তিগত তথ্য বা বাড়ির ঠিকানা দেবেন না।';
+
+  @override
+  String get srDisabled => 'পাবলিক অনুসন্ধান বন্ধ। ম্যাপে স্থান বেছে নিন।';
+
+  @override
+  String get srSearchError =>
+      'শুধু বাংলা বা ইংরেজিতে সর্বজনীন স্থানের নাম দিন। সংখ্যা বা যোগাযোগের তথ্য দেবেন না।';
+
+  @override
+  String get srSearching => 'স্থান খোঁজা হচ্ছে…';
+
+  @override
+  String get srEmpty => 'মিল আছে এমন স্থান পাওয়া যায়নি।';
+
+  @override
+  String get srBack => 'ম্যাপে ফিরুন';
+
+  @override
+  String get srOffline =>
+      'অফলাইন। নতুন রুট ও স্থান খুঁজতে ইন্টারনেট লাগে। ম্যাপের কিছু অংশ নাও দেখা যেতে পারে।';
+
+  @override
+  String get srOld =>
+      'আগে পাওয়া রুট। ঝুঁকির হিসাব ডিভাইসের বর্তমান রিপোর্ট থেকে।';
+
+  @override
+  String get srTimeout => 'সময় শেষ। পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get srBusy => 'সেবার অনুরোধ সীমা শেষ। অপেক্ষা করে আবার চেষ্টা করুন।';
+
+  @override
+  String get srProvider => 'সেবা পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ দেখুন।';
+
+  @override
+  String get srInvalid => 'সেবা থেকে পাওয়া তথ্য ব্যবহার করা যায়নি।';
+
+  @override
+  String get srNoRoute => 'গাড়ির রুট পাওয়া যায়নি। অন্য স্থান বেছে নিন।';
+
+  @override
+  String get srUnsupported =>
+      'বিকল্প পাওয়া যাচ্ছে না। একটি রুটের জন্য আবার চেষ্টা করুন।';
+
+  @override
+  String get srAnalysis => 'ডিভাইসে ঝুঁকি বিশ্লেষণ ব্যর্থ। আবার হিসাব করুন।';
+
+  @override
+  String get srSame => 'দুটি ভিন্ন স্থান বেছে নিন।';
+
+  @override
+  String get srCompare => 'রুট তুলনা করুন';
+
+  @override
+  String get srDetails => 'রুটের বিবরণ';
+
+  @override
+  String get srOnly => 'একটি রুট পাওয়া গেছে। বিকল্প নেই।';
+
+  @override
+  String get srRoutes => 'প্রাপ্ত রুট';
+
+  @override
+  String get srRoute => 'রুট';
+
+  @override
+  String get srFast => 'দ্রুততম';
+
+  @override
+  String get srShort => 'সংক্ষিপ্ততম';
+
+  @override
+  String get srLeast => 'আনুমানিক ঝুঁকি সর্বনিম্ন';
+
+  @override
+  String get srBalance => 'ভারসাম্যপূর্ণ পছন্দ';
+
+  @override
+  String get srReason =>
+      'জানা ঝুঁকি (৬০%), বাড়তি সময় (২৫%) ও বাড়তি দূরত্ব (১৫%) বিবেচনা করা হয়েছে।';
+
+  @override
+  String get srSimilar => 'আনুমানিক ঝুঁকিতে উল্লেখযোগ্য পার্থক্য নেই।';
+
+  @override
+  String get srTrade => 'অনেকটা ঘুরপথ। বাছাইয়ের আগে বাড়তি পথ দেখুন।';
+
+  @override
+  String get srNone => 'ঝুঁকির তথ্য অপর্যাপ্ত';
+
+  @override
+  String get srLow => 'জানা ঝুঁকি কম';
+
+  @override
+  String get srMedium => 'জানা ঝুঁকি মাঝারি';
+
+  @override
+  String get srHigh => 'জানা ঝুঁকি বেশি';
+
+  @override
+  String get srCoverage =>
+      'শুধু ম্যাপের প্রাপ্ত সিঙ্ক করা রিপোর্টের ভিত্তিতে। তথ্য অসম্পূর্ণ হতে পারে। কোনো রুটের নিরাপত্তা নিশ্চিত নয়।';
+
+  @override
+  String get srScore => 'ঝুঁকি সূচক';
+
+  @override
+  String get srCount => 'জানা বিপদ';
+
+  @override
+  String get srSevere => 'উচ্চ তীব্রতা';
+
+  @override
+  String get srNear => 'রুটের সবচেয়ে কাছে';
+
+  @override
+  String get srNoHits => 'এই সীমায় পরিচিত বিপদ পাওয়া যায়নি।';
+
+  @override
+  String get srWithin => 'রুট থেকে দূরত্ব';
+
+  @override
+  String get srCorridor =>
+      'রুটের দুই পাশে বিশ্লেষণের সীমা। কাছের রিপোর্ট পাশের রাস্তায়ও হতে পারে।';
+
+  @override
+  String get srExtraKm => 'সংক্ষিপ্ততম পথের চেয়ে বেশি';
+
+  @override
+  String get srExtraTime => 'দ্রুততম পথের চেয়ে বেশি';
+
+  @override
+  String get srKm => 'কিমি';
+
+  @override
+  String get srMin => 'মিনিট';
+
+  @override
+  String get srWarnings => 'পরিকল্পনার সতর্কতা';
+
+  @override
+  String get srDrive =>
+      'থেমে পরিকল্পনা করুন। এটি সরাসরি গাড়ি চালানোর নির্দেশনা নয়।';
+
+  @override
+  String get srSelected => 'নির্বাচিত';
+
+  @override
+  String get srUse => 'রুট বাছুন';
+
+  @override
+  String get srLegend => 'মোটা রেখা · নির্বাচিত রুট';
+
+  @override
+  String get srOthers => 'বিন্দু রেখায় বিকল্প দেখান';
+
+  @override
+  String get srFit => 'ম্যাপে পুরো রুট দেখুন';
+
+  @override
+  String get srRefresh => 'রুট আবার আনুন';
+
+  @override
+  String get srCredits => 'তথ্যসূত্র ও ম্যাপ সংশোধন';
+
+  @override
+  String get srUnavailable =>
+      'তুলনার জন্য সব রুটের ঝুঁকি নির্ধারণের তথ্য প্রয়োজন।';
+
+  @override
+  String get srDelta => 'দ্রুততম রুটের তুলনায় ঝুঁকি সূচকের পার্থক্য';
+
+  @override
+  String get srStopSearch => 'এই সেশনের জন্য পাবলিক অনুসন্ধান বন্ধ করুন';
+
+  @override
+  String get srMapOnly =>
+      'স্থানের নাম না পাঠিয়েও ম্যাপে স্থান বাছাই করা যায়।';
+
+  @override
+  String get srAttribution => '© OpenStreetMap অবদানকারীরা · ODbL · OSRM';
+
+  @override
+  String get srSources =>
+      'OSRM · FOSSGIS\nhttps://project-osrm.org/\nhttps://routing.openstreetmap.de/about.html\n\n© OpenStreetMap অবদানকারীরা · ODbL\nhttps://www.openstreetmap.org/copyright\nম্যাপের ভুল জানান\nhttps://www.openstreetmap.org/fixthemap\n\nNominatim\nhttps://operations.osmfoundation.org/policies/nominatim/';
 }

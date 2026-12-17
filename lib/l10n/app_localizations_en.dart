@@ -3343,4 +3343,230 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get anNoDates => 'No valid dated observations in this selection.';
+
+  @override
+  String get srTitle => 'Smart routes';
+
+  @override
+  String get srStart => 'Start';
+
+  @override
+  String get srEnd => 'Destination';
+
+  @override
+  String get srSession => 'Sign in again to plan a route.';
+
+  @override
+  String get srFind => 'Find routes';
+
+  @override
+  String get srLoading => 'Getting driving routes…';
+
+  @override
+  String get srPick => 'Select an endpoint, then tap the map.';
+
+  @override
+  String get srLocation => 'Map point';
+
+  @override
+  String get srPrivate =>
+      'OSRM receives both points and may log them. Use public locations only.';
+
+  @override
+  String get srSearch => 'Place search';
+
+  @override
+  String get srPublic => 'Public landmark or city';
+
+  @override
+  String get srSubmit => 'Search';
+
+  @override
+  String get srNotice =>
+      'Search sends the place name to public Nominatim. Never enter personal details or a private address.';
+
+  @override
+  String get srDisabled => 'Public search is off. Choose points on the map.';
+
+  @override
+  String get srSearchError =>
+      'Enter only a public name in English or Bangla, without numbers or contact details.';
+
+  @override
+  String get srSearching => 'Searching places…';
+
+  @override
+  String get srEmpty => 'No matching public places.';
+
+  @override
+  String get srBack => 'Back to map';
+
+  @override
+  String get srOffline =>
+      'Offline. New routes and place searches require internet. Map tiles may be missing.';
+
+  @override
+  String get srOld =>
+      'Previously retrieved route. Hazard estimates use current local reports.';
+
+  @override
+  String get srTimeout => 'Request timed out. Try again later.';
+
+  @override
+  String get srBusy => 'Service rate limit. Wait before trying again.';
+
+  @override
+  String get srProvider => 'Service unavailable. Check your connection.';
+
+  @override
+  String get srInvalid => 'The provider returned unusable data.';
+
+  @override
+  String get srNoRoute => 'No driving route found. Try different points.';
+
+  @override
+  String get srUnsupported =>
+      'Alternatives unavailable. Retry for a single route.';
+
+  @override
+  String get srAnalysis => 'Local risk analysis failed. Retry the calculation.';
+
+  @override
+  String get srSame => 'Choose two different points.';
+
+  @override
+  String get srCompare => 'Compare routes';
+
+  @override
+  String get srDetails => 'Route details';
+
+  @override
+  String get srOnly => 'One route returned. No alternative available.';
+
+  @override
+  String get srRoutes => 'Available routes';
+
+  @override
+  String get srRoute => 'Route';
+
+  @override
+  String get srFast => 'Fastest';
+
+  @override
+  String get srShort => 'Shortest';
+
+  @override
+  String get srLeast => 'Lowest estimated risk';
+
+  @override
+  String get srBalance => 'Balanced choice';
+
+  @override
+  String get srReason =>
+      'Balances known exposure (60%), extra time (25%) and extra distance (15%).';
+
+  @override
+  String get srSimilar => 'No meaningful difference in estimated risk.';
+
+  @override
+  String get srTrade =>
+      'Large detour. Review the extra travel before choosing.';
+
+  @override
+  String get srNone => 'Insufficient hazard data';
+
+  @override
+  String get srLow => 'Lower known risk';
+
+  @override
+  String get srMedium => 'Moderate known risk';
+
+  @override
+  String get srHigh => 'Higher known risk';
+
+  @override
+  String get srCoverage =>
+      'Based on available synced map reports only. Coverage may be incomplete. No route is guaranteed safe.';
+
+  @override
+  String get srScore => 'Exposure score';
+
+  @override
+  String get srCount => 'Known hazards';
+
+  @override
+  String get srSevere => 'High severity';
+
+  @override
+  String get srNear => 'Nearest to route';
+
+  @override
+  String get srNoHits => 'No known matches in this corridor.';
+
+  @override
+  String get srWithin => 'Distance from route';
+
+  @override
+  String get srCorridor =>
+      'Analysis corridor on either side. Nearby reports may be on parallel roads.';
+
+  @override
+  String get srExtraKm => 'Beyond shortest';
+
+  @override
+  String get srExtraTime => 'Beyond fastest';
+
+  @override
+  String get srKm => 'km';
+
+  @override
+  String get srMin => 'min';
+
+  @override
+  String get srWarnings => 'Planning warnings';
+
+  @override
+  String get srDrive =>
+      'Plan while stopped. These are not live driving instructions.';
+
+  @override
+  String get srSelected => 'Selected';
+
+  @override
+  String get srUse => 'Select route';
+
+  @override
+  String get srLegend => 'Bold line · selected route';
+
+  @override
+  String get srOthers => 'Show dotted alternatives';
+
+  @override
+  String get srFit => 'Fit route on map';
+
+  @override
+  String get srRefresh => 'Refresh routes';
+
+  @override
+  String get srCredits => 'Data sources and map corrections';
+
+  @override
+  String get srUnavailable =>
+      'Comparison needs rated hazard data for all routes.';
+
+  @override
+  String get srDelta => 'Exposure points vs fastest';
+
+  @override
+  String get srStopSearch => 'Turn off public search for this session';
+
+  @override
+  String get srMapOnly => 'Map selection works without sending a place name.';
+
+  @override
+  String get srAttribution => '© OpenStreetMap contributors · ODbL · OSRM';
+
+  @override
+  String get srSources =>
+      'OSRM · FOSSGIS\nhttps://project-osrm.org/\nhttps://routing.openstreetmap.de/about.html\n\n© OpenStreetMap contributors · ODbL\nhttps://www.openstreetmap.org/copyright\nReport a map error\nhttps://www.openstreetmap.org/fixthemap\n\nNominatim\nhttps://operations.osmfoundation.org/policies/nominatim/';
 }

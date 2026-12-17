@@ -2965,4 +2965,217 @@ class LatinDigitsLocalizations extends AppLocalizations {
 
   @override
   String get anNoDates => latinDigits(_b.anNoDates);
+
+  @override
+  String get srTitle => latinDigits(_b.srTitle);
+
+  @override
+  String get srStart => latinDigits(_b.srStart);
+
+  @override
+  String get srEnd => latinDigits(_b.srEnd);
+
+  @override
+  String get srSession => latinDigits(_b.srSession);
+
+  @override
+  String get srFind => latinDigits(_b.srFind);
+
+  @override
+  String get srLoading => latinDigits(_b.srLoading);
+
+  @override
+  String get srPick => latinDigits(_b.srPick);
+
+  @override
+  String get srLocation => latinDigits(_b.srLocation);
+
+  @override
+  String get srPrivate => latinDigits(_b.srPrivate);
+
+  @override
+  String get srSearch => latinDigits(_b.srSearch);
+
+  @override
+  String get srPublic => latinDigits(_b.srPublic);
+
+  @override
+  String get srSubmit => latinDigits(_b.srSubmit);
+
+  @override
+  String get srNotice => latinDigits(_b.srNotice);
+
+  @override
+  String get srDisabled => latinDigits(_b.srDisabled);
+
+  @override
+  String get srSearchError => latinDigits(_b.srSearchError);
+
+  @override
+  String get srSearching => latinDigits(_b.srSearching);
+
+  @override
+  String get srEmpty => latinDigits(_b.srEmpty);
+
+  @override
+  String get srBack => latinDigits(_b.srBack);
+
+  @override
+  String get srOffline => latinDigits(_b.srOffline);
+
+  @override
+  String get srOld => latinDigits(_b.srOld);
+
+  @override
+  String get srTimeout => latinDigits(_b.srTimeout);
+
+  @override
+  String get srBusy => latinDigits(_b.srBusy);
+
+  @override
+  String get srProvider => latinDigits(_b.srProvider);
+
+  @override
+  String get srInvalid => latinDigits(_b.srInvalid);
+
+  @override
+  String get srNoRoute => latinDigits(_b.srNoRoute);
+
+  @override
+  String get srUnsupported => latinDigits(_b.srUnsupported);
+
+  @override
+  String get srAnalysis => latinDigits(_b.srAnalysis);
+
+  @override
+  String get srSame => latinDigits(_b.srSame);
+
+  @override
+  String get srCompare => latinDigits(_b.srCompare);
+
+  @override
+  String get srDetails => latinDigits(_b.srDetails);
+
+  @override
+  String get srOnly => latinDigits(_b.srOnly);
+
+  @override
+  String get srRoutes => latinDigits(_b.srRoutes);
+
+  @override
+  String get srRoute => latinDigits(_b.srRoute);
+
+  @override
+  String get srFast => latinDigits(_b.srFast);
+
+  @override
+  String get srShort => latinDigits(_b.srShort);
+
+  @override
+  String get srLeast => latinDigits(_b.srLeast);
+
+  @override
+  String get srBalance => latinDigits(_b.srBalance);
+
+  @override
+  String get srReason => latinDigits(_b.srReason);
+
+  @override
+  String get srSimilar => latinDigits(_b.srSimilar);
+
+  @override
+  String get srTrade => latinDigits(_b.srTrade);
+
+  @override
+  String get srNone => latinDigits(_b.srNone);
+
+  @override
+  String get srLow => latinDigits(_b.srLow);
+
+  @override
+  String get srMedium => latinDigits(_b.srMedium);
+
+  @override
+  String get srHigh => latinDigits(_b.srHigh);
+
+  @override
+  String get srCoverage => latinDigits(_b.srCoverage);
+
+  @override
+  String get srScore => latinDigits(_b.srScore);
+
+  @override
+  String get srCount => latinDigits(_b.srCount);
+
+  @override
+  String get srSevere => latinDigits(_b.srSevere);
+
+  @override
+  String get srNear => latinDigits(_b.srNear);
+
+  @override
+  String get srNoHits => latinDigits(_b.srNoHits);
+
+  @override
+  String get srWithin => latinDigits(_b.srWithin);
+
+  @override
+  String get srCorridor => latinDigits(_b.srCorridor);
+
+  @override
+  String get srExtraKm => latinDigits(_b.srExtraKm);
+
+  @override
+  String get srExtraTime => latinDigits(_b.srExtraTime);
+
+  @override
+  String get srKm => latinDigits(_b.srKm);
+
+  @override
+  String get srMin => latinDigits(_b.srMin);
+
+  @override
+  String get srWarnings => latinDigits(_b.srWarnings);
+
+  @override
+  String get srDrive => latinDigits(_b.srDrive);
+
+  @override
+  String get srSelected => latinDigits(_b.srSelected);
+
+  @override
+  String get srUse => latinDigits(_b.srUse);
+
+  @override
+  String get srLegend => latinDigits(_b.srLegend);
+
+  @override
+  String get srOthers => latinDigits(_b.srOthers);
+
+  @override
+  String get srFit => latinDigits(_b.srFit);
+
+  @override
+  String get srRefresh => latinDigits(_b.srRefresh);
+
+  @override
+  String get srCredits => latinDigits(_b.srCredits);
+
+  @override
+  String get srUnavailable => latinDigits(_b.srUnavailable);
+
+  @override
+  String get srDelta => latinDigits(_b.srDelta);
+
+  @override
+  String get srStopSearch => latinDigits(_b.srStopSearch);
+
+  @override
+  String get srMapOnly => latinDigits(_b.srMapOnly);
+
+  @override
+  String get srAttribution => latinDigits(_b.srAttribution);
+
+  @override
+  String get srSources => latinDigits(_b.srSources);
 }
