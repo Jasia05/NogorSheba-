@@ -48,7 +48,10 @@ class TileStore {
     await folder.create(recursive: true);
     final files = <String, FileStat>{};
     await for (final f in folder.list(followLinks: false)) {
-      if (f is File && f.path.endsWith('.tile')) files[f.path] = await f.stat();
+      if (f is File && f.path.endsWith('.tile')) {
+        final path = '${folder.path}/${f.uri.pathSegments.last}';
+        files[path] = await f.stat();
+      }
     }
     final paths = files.keys.toList()
       ..sort((a, b) => files[a]!.modified.compareTo(files[b]!.modified));
