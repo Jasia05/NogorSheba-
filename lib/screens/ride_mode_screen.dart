@@ -9,6 +9,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../config/app_constants.dart';
 import '../models/hazard_model.dart';
 import '../services/hazard_alert_service.dart';
+import '../services/notification_service.dart';
 import '../services/ride_alerts.dart';
 import '../state/app_settings.dart';
 import '../state/hazard_store.dart';
@@ -66,6 +67,7 @@ class _RideModeScreenState extends State<RideModeScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    NotificationService.instance.riding = true;
     hazardStore.addListener(_onHazardsChanged);
     _enableWakelock();
     _alerts.init();
@@ -111,6 +113,7 @@ class _RideModeScreenState extends State<RideModeScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    NotificationService.instance.riding = false;
     hazardStore.removeListener(_onHazardsChanged);
     _noFixTimer?.cancel();
     WakelockPlus.disable();
@@ -250,6 +253,7 @@ class _RideModeScreenState extends State<RideModeScreen>
   }
 
   void _warn(RideHazard h) {
+    NotificationService.instance.rideWarning(h.report.id);
     final type = h.report.type;
     _alerts.announce((lang) => lang == VoiceLanguage.bangla
         ? rideWarningBangla(type, h.meters)

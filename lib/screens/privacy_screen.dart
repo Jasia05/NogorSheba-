@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import '../config/app_constants.dart';
 import '../l10n/l10n.dart';
 import '../models/user_role.dart';
+import '../features/profile/services/account_security.dart';
+import '../features/profile/services/profile_store.dart';
 import '../services/account_deletion.dart';
 import '../services/firebase_privacy_backend.dart';
 import '../services/sync_service.dart';
@@ -90,6 +92,11 @@ class PrivacyScreen extends StatelessWidget {
           .showSnackBar(SnackBar(content: Text(l.privDeleteOffline)));
       return;
     }
+    final owner = authController.currentUser;
+    if (owner == null) return;
+    bool sameOwner() =>
+        identical(owner, authController.currentUser) &&
+        accountSecurity?.backend.current?.uid == owner.id;
     final password = await showDialog<String>(
         context: context, builder: (_) => const _DeleteDialog());
     if (password == null || !context.mounted) return;
@@ -97,17 +104,25 @@ class PrivacyScreen extends StatelessWidget {
     final navigator = Navigator.of(context);
     messenger.showSnackBar(SnackBar(content: Text(l.privDeleting)));
     try {
+      var cleaned = true;
       await deleteAccountAndData(
         backend: FirebasePrivacyBackend(),
         store: hazardStore,
-        uid: authController.currentUser!.id,
+        uid: owner.id,
+        sameOwner: sameOwner,
         password: password,
         recent: recentDetections,
+        afterAuthDeletion: (uid) async {
+          cleaned = await personalProfiles.erase(uid);
+        },
       );
       await syncService?.resetPullCursor();
       navigator.popUntil((r) => r.isFirst);
       await authController.logout();
-      messenger.showSnackBar(SnackBar(content: Text(tr.privDeleted)));
+      messenger.showSnackBar(SnackBar(
+          content: Text(cleaned ? tr.privDeleted : tr.prDeleteWarning)));
+    } on DeletionSessionChanged {
+      messenger.showSnackBar(SnackBar(content: Text(tr.prUnavailable)));
     } on FirebaseAuthException catch (e) {
       messenger.showSnackBar(SnackBar(
           content: Text(l.privDeleteFailed(

@@ -2,6 +2,7 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
+import '../services/notification_service.dart';
 import '../state/app_navigation.dart';
 
 import 'citizen_report_screen.dart';
@@ -49,7 +50,9 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
       setState(() => _currentIndex = tab);
     }
     final reportId = appNavigation.takeReportRequest();
-    if (reportId != null) ReportDetailsScreen.open(context, reportId);
+    if (reportId != null && NotificationService.instance.canOpen(reportId)) {
+      ReportDetailsScreen.open(context, reportId);
+    }
   }
 
   @override

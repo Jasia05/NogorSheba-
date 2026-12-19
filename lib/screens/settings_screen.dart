@@ -1,5 +1,9 @@
+import '../features/offline/widgets/freshness.dart';
 import 'package:flutter/material.dart';
 
+import '../features/profile/screens/personal_profile_screen.dart';
+import '../features/offline/services/tile_http.dart';
+import '../services/sync_service.dart';
 import '../l10n/l10n.dart';
 import '../services/notification_service.dart';
 import '../state/app_settings.dart';
@@ -43,6 +47,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  Future<bool> _permission() async {
+    final granted = await NotificationService.instance.requestPermission();
+    if (!granted && mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.offPermission)));
+    }
+    return granted;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -54,6 +67,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
         listenable: appSettings,
         builder: (context, _) => ListView(
           children: [
+            if (authController.isLoggedIn)
+              ListTile(
+                leading:
+                    Icon(Icons.account_circle_outlined, color: pal.primary),
+                title: Text(l.prTitle, style: _item),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => PersonalProfileScreen.open(context),
+              ),
             // চেহারা (থিম) — সবার উপরে, তিনটি বিকল্প
             _header(_both('Appearance', 'চেহারা')),
             _selector<ThemeMode>(
@@ -93,8 +114,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SwitchListTile(
               value: appSettings.notifyMyReports,
               onChanged: (on) async {
-                if (on) await NotificationService.instance.requestPermission();
-                appSettings.setNotifyMyReports(on);
+                if (on && !await _permission()) return;
+                if (mounted) appSettings.setNotifyMyReports(on);
               },
               title: Text(l.notifyMine, style: _item),
               subtitle: Text(l.notifyMineSub, style: _sub),
@@ -102,13 +123,36 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SwitchListTile(
               value: appSettings.notifyNearby,
               onChanged: (on) async {
-                if (on) await NotificationService.instance.requestPermission();
-                appSettings.setNotifyNearby(on);
+                if (on && !await _permission()) return;
+                if (mounted) appSettings.setNotifyNearby(on);
               },
               title: Text(l.notifyNearby, style: _item),
               subtitle: Text(l.notifyNearbySub, style: _sub),
             ),
             _note(l.notifyNote),
+            _note(l.offHint),
+            ListTile(
+                leading: const Icon(Icons.notifications_active_outlined),
+                title: Text(l.offAllow),
+                onTap: _permission),
+            ListTile(
+                leading: const Icon(Icons.sync), title: Freshness(syncService)),
+            ListTile(
+                leading: const Icon(Icons.layers_clear_outlined),
+                title: Text(l.offClear),
+                subtitle: Text(l.offCache),
+                onTap: () async {
+                  var message = l.offDone;
+                  try {
+                    await TileHttp.shared.clear();
+                  } catch (_) {
+                    message = l.offError;
+                  }
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context)
+                        .showSnackBar(SnackBar(content: Text(message)));
+                  }
+                }),
             _header(l.privacyTitle),
             ListTile(
               leading: Icon(Icons.privacy_tip_rounded, color: pal.primary),

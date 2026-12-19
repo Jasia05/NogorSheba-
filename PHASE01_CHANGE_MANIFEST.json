@@ -1,0 +1,226 @@
+{
+  "base_archive_sha256": "9023230c2ab680c915293f48aa036158bd37f6ac89dca355721e3d91b0a228cd",
+  "relative_to": "directory containing pubspec.yaml",
+  "counts": {
+    "original": 376,
+    "unchanged": 368,
+    "modified": 8,
+    "added": 26,
+    "deleted": 0,
+    "final": 402
+  },
+  "digest_note": "The manifest omits its own digest to avoid a recursive checksum. Its content is covered by both ZIP and patch verification.",
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "status": "added",
+      "purpose": "Full file inventory, integration and rollback.",
+      "sha256": "59290708c4ee51aae66b0a0886d167f4428a48152b7b1412f2564d6d9244e0cb"
+    },
+    {
+      "path": "PHASE01_CHANGE_MANIFEST.json",
+      "status": "added",
+      "purpose": "Machine-readable review paths, change types, purposes and hashes."
+    },
+    {
+      "path": "PHASE01_CHECKLIST.md",
+      "status": "added",
+      "purpose": "Task-level implementation and verification status.",
+      "sha256": "416108234de8112b51cec8fc4d2d03d17fb15ffb1ea2b56ef1eae9535e30ad41"
+    },
+    {
+      "path": "PHASE01_FILE_INTEGRITY_REPORT.md",
+      "status": "added",
+      "purpose": "SHA-256 accounting of every original file.",
+      "sha256": "20d0e1d79e2d103930e0d061bee4207184f96248fb68a4d16ef38d0cfea20b91"
+    },
+    {
+      "path": "PHASE01_TEST_REPORT.md",
+      "status": "added",
+      "purpose": "Baseline and final evidence including outstanding checks.",
+      "sha256": "9c183b21fe4014b849b2cb06409c20b10a0d743561c11a059466786bbd0c4255"
+    },
+    {
+      "path": "TESTING_GUIDE.md",
+      "status": "added",
+      "purpose": "Windows PowerShell and physical Android verification steps.",
+      "sha256": "6abf40f6e5054d513ab3622e6a41254848edfa8e58059932b5b5424288a074f7"
+    },
+    {
+      "path": "docs/phase_00_baseline.md",
+      "status": "added",
+      "purpose": "Original architecture, dependencies, failures and pre-existing concerns.",
+      "sha256": "3496011e44be3c031a54a2285aaf2a6f7df184968870f3ff08b5f2b73ee60513"
+    },
+    {
+      "path": "docs/phase_01_gis_analysis.md",
+      "status": "added",
+      "purpose": "Algorithm, worked examples, test evidence, complexity and limitations.",
+      "sha256": "a69ec9b8a1292f1376f0b2a094d8cafeceaa453207a59a12ec7ec74111f573a9"
+    },
+    {
+      "path": "docs/phase_01_viva.md",
+      "status": "added",
+      "purpose": "37 oral defense questions and answers.",
+      "sha256": "d5c9850479e674e9b76b1b9a4ea4414195f2ce1ef6ac6fa807ded0c8bad9f7bc"
+    },
+    {
+      "path": "lib/features/gis/controllers/gis_controller.dart",
+      "status": "added",
+      "purpose": "Scope snapshots, invalidate on account changes, debounce and reject stale calculations.",
+      "sha256": "b7116c64120ade5979f939c3f4a5b7ccba5b5f0d866987f664e0522dc3f1316e"
+    },
+    {
+      "path": "lib/features/gis/models/gis_analysis.dart",
+      "status": "added",
+      "purpose": "Immutable results, prefilters, risk selection, membership accounting and ranking.",
+      "sha256": "721cb4d107026b242805820eb2e02baeea6a84636f6b94ac3f1c223db28a8b4d"
+    },
+    {
+      "path": "lib/features/gis/screens/hazard_intelligence_screen.dart",
+      "status": "added",
+      "purpose": "Map controls, modes, offline states and guarded detail navigation.",
+      "sha256": "34000f7cbf500540b0fb290368d52f0636090035e86692ae060bb9ce888e1d34"
+    },
+    {
+      "path": "lib/features/gis/services/dbscan_service.dart",
+      "status": "added",
+      "purpose": "Meter-based DBSCAN, spatial index, membership and spherical extent.",
+      "sha256": "7b4557cdb3db63e060c13aa3f7f118cf70b7635859ba053d2f53b92494e5ba3e"
+    },
+    {
+      "path": "lib/features/gis/services/density_grid.dart",
+      "status": "added",
+      "purpose": "Bounded viewport grid and additive radial kernel.",
+      "sha256": "1be7316337c5ecd988c5acf1e9a1ed2151419eb48a4de9fb5934cee56e27b01d"
+    },
+    {
+      "path": "lib/features/gis/services/risk_scoring_service.dart",
+      "status": "added",
+      "purpose": "Individual and zone risk, evidence, factor breakdown and statistics.",
+      "sha256": "2a38f21d3057700f760113c85098449c88cb064cd6822d811d434e642a888644"
+    },
+    {
+      "path": "lib/features/gis/widgets/gis_details.dart",
+      "status": "added",
+      "purpose": "Directory, ranked zones, statistics, individual details and focus controls.",
+      "sha256": "b46e62894343ad7a84bdf97d5537c0b1b106f4d885fe8a8aa38ba82fe917904d"
+    },
+    {
+      "path": "lib/features/gis/widgets/hazard_filter_sheet.dart",
+      "status": "added",
+      "purpose": "Type, rating and risk selection, hide singles, clustering controls and opacity.",
+      "sha256": "34508c0d8567b6064f0ceef2c6e6b4b503380f000e515ee25b13cd2ddcd82a1c"
+    },
+    {
+      "path": "lib/features/gis/widgets/hazard_heatmap_layer.dart",
+      "status": "added",
+      "purpose": "Camera projection, interpolated density rendering and legend.",
+      "sha256": "54b33b76171e50a71d2c7f2a30ffe1e2967db4c16b6d4de52eb2f28d3bb73e50"
+    },
+    {
+      "path": "lib/features/gis/widgets/hazard_layers.dart",
+      "status": "added",
+      "purpose": "Meter-based circles, count badges, selected outlines and critical pins.",
+      "sha256": "174351570a818e86535d2056bd49cf6558d41642398d27c7f5506ce78bd698b3"
+    },
+    {
+      "path": "lib/features/gis/widgets/risk_legend.dart",
+      "status": "added",
+      "purpose": "Localized risk labels, theme cues, explanations and counts.",
+      "sha256": "bb9fa9130bb8a26b3cb24935fa5b4c9b2a68187a1983500f75d020a45b69b09e"
+    },
+    {
+      "path": "lib/l10n/app_bn.arb",
+      "status": "modified",
+      "purpose": "Add matching Bangla translations.",
+      "original_sha256": "fcc9e5b6d9f86971f8b8fdb82b9cec93f17b779513cb0b9a5589cc5f731bb91d",
+      "sha256": "ce61819dc21cd4d1d3957e52e58ac7d7c87331e0089f4d1350770004c0c1ce41"
+    },
+    {
+      "path": "lib/l10n/app_en.arb",
+      "status": "modified",
+      "purpose": "Add 77 English GIS messages and typed placeholders.",
+      "original_sha256": "3ff7e691fb6f1f1e0b4b0ce5a1087b9141e667995fe2963c82c743773c5db41a",
+      "sha256": "37daa258c5ad97d15f105c96e445e0b299581c3cd2ae1c098b568f085e42809d"
+    },
+    {
+      "path": "lib/l10n/app_localizations.dart",
+      "status": "modified",
+      "purpose": "Regenerate the typed localization interface.",
+      "original_sha256": "74d22673dea92d60873f4e7cba4e0dddb684f48a9bdcb0efd06057614a94b3ca",
+      "sha256": "b4e8039b8203f41a5ea9f5aa687ff0e867ef1ded69cfc4927a7135f458d9ddd3"
+    },
+    {
+      "path": "lib/l10n/app_localizations_bn.dart",
+      "status": "modified",
+      "purpose": "Regenerate the Bangla implementation.",
+      "original_sha256": "cf935c90a1c8986728bcd5b68e8b21a8ef4024a2b4566c626c11bf565d6d4287",
+      "sha256": "cf7533d4675cebe18cca12d34eee798668880cf4541893787c305494e21602f8"
+    },
+    {
+      "path": "lib/l10n/app_localizations_en.dart",
+      "status": "modified",
+      "purpose": "Regenerate the English implementation.",
+      "original_sha256": "6d75abd4d713d0cfb9e3c8a2a1fdcb565adb42dd62ed43f02d87924ed865eee1",
+      "sha256": "4776fb903e6fa6f6430fad4948e193889d0e52ef7233a09d092769f0e5ae60c2"
+    },
+    {
+      "path": "lib/l10n/latin_digits.dart",
+      "status": "modified",
+      "purpose": "Regenerate the project’s alternate digit wrapper.",
+      "original_sha256": "5220ae7a08aef3326f876daacf63daf3c79b4c206961114c647e13285324b591",
+      "sha256": "ad8a9ec0b64cc24975c05abb4a62c3ebdff359584f83bb4a2544546a9e538da0"
+    },
+    {
+      "path": "lib/screens/hazard_map_screen.dart",
+      "status": "modified",
+      "purpose": "Open Hazard Intelligence from the citizen route map. Adds one import and one action.",
+      "original_sha256": "f7b6c8529df4b7ec570438231d87d6360530a30a01687ea387cea8b8a422420f",
+      "sha256": "b28142bb05996292e6ffa050d96d003d40d7ce0f48f6225fa7a333e1fd91c185"
+    },
+    {
+      "path": "lib/screens/municipal/municipal_dashboard_screen.dart",
+      "status": "modified",
+      "purpose": "Open the authority-scoped route on the original Heatmap tab. Adds one import and one positioned action.",
+      "original_sha256": "e8859a45f3ed2402eb6eeac737a8c9dc0d5ff106bf28578a4527b9846bc1af26",
+      "sha256": "8533c072791c7b6034656f18404bb90be0a5b9662707773ac7cd260c74f6ae77"
+    },
+    {
+      "path": "test/features/gis/dbscan_test.dart",
+      "status": "added",
+      "purpose": "Neighborhood, boundary, connectivity, accounting and identity checks.",
+      "sha256": "2ec40f973f303bdfa7eb8a48ca911d36ab6a7b6e89d5a6a37a5bbebb886d79a8"
+    },
+    {
+      "path": "test/features/gis/density_and_filters_test.dart",
+      "status": "added",
+      "purpose": "Density grid, filtering order, ranking, timing samples and dense isolate.",
+      "sha256": "3c596d1cb73be7dbc525abb5204912c4212faccf53d4d0c75893405a07a92beb"
+    },
+    {
+      "path": "test/features/gis/fixtures.dart",
+      "status": "added",
+      "purpose": "Isolated session and report builders used only by tests.",
+      "sha256": "8118ab9d268d6d0938f93faef49df42f8259e2e5c454a7f80964f22f8b5b0221"
+    },
+    {
+      "path": "test/features/gis/gis_controller_test.dart",
+      "status": "added",
+      "purpose": "Scope, session invalidation, store updates, stale results, reset and retry.",
+      "sha256": "1ded6aab6e10d3561a041259be8a5388a265ed9e2c7257538c064307f23b8016"
+    },
+    {
+      "path": "test/features/gis/gis_screen_test.dart",
+      "status": "added",
+      "purpose": "Role navigation, sheets, filters, modes, rendered pixels, localization and narrow layout.",
+      "sha256": "d2f26ead0a1f1e907e485c164d9db2c872d36482d2c3f431a1b566439589500a"
+    },
+    {
+      "path": "test/features/gis/risk_scoring_test.dart",
+      "status": "added",
+      "purpose": "Four-factor scores, category boundaries, evidence, type and time checks.",
+      "sha256": "4190b199b6d2ed11db4b14de3110775d4ceebfa511eaad2b6ddbec73a4dba4fe"
+    }
+  ]
+}

@@ -2583,4 +2583,1073 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get phoneOnlyProof =>
       'Marking a complaint repaired needs a proof photo taken on site with the phone app. Everything else works here.';
+
+  @override
+  String get gisTitle => 'Hazard Intelligence';
+
+  @override
+  String get gisZones => 'Risk zones';
+
+  @override
+  String get gisHeat => 'Density heatmap';
+
+  @override
+  String get gisPoints => 'Individual hazards';
+
+  @override
+  String get gisLegend => 'Map guide';
+
+  @override
+  String get gisList => 'Browse hazards';
+
+  @override
+  String get gisTop => 'High-risk zones';
+
+  @override
+  String gisCount(String n) {
+    return '$n hazards';
+  }
+
+  @override
+  String gisZoneCount(String n) {
+    return '$n zones';
+  }
+
+  @override
+  String gisSingleCount(String n) {
+    return '$n unclustered';
+  }
+
+  @override
+  String gisHighCount(String n) {
+    return '$n high or critical';
+  }
+
+  @override
+  String gisZone(String n) {
+    return 'Zone $n';
+  }
+
+  @override
+  String get gisFocus => 'Show on map';
+
+  @override
+  String get gisFit => 'Fit visible hazards';
+
+  @override
+  String get gisCenter => 'Recenter map';
+
+  @override
+  String get gisPlus => 'Zoom in';
+
+  @override
+  String get gisMinus => 'Zoom out';
+
+  @override
+  String get gisLow => 'Low';
+
+  @override
+  String get gisModerate => 'Moderate';
+
+  @override
+  String get gisHigh => 'High';
+
+  @override
+  String get gisCritical => 'Critical';
+
+  @override
+  String get gisUnknown => 'Insufficient information';
+
+  @override
+  String get gisUnrated => 'Unrated';
+
+  @override
+  String get gisRisk => 'Risk level';
+
+  @override
+  String gisScore(String n) {
+    return '$n/100';
+  }
+
+  @override
+  String get gisPeakAlert => 'Includes a severity 5 hazard';
+
+  @override
+  String get gisScale =>
+      'Approximate zones only. Scores are estimates and cannot guarantee safety.';
+
+  @override
+  String get gisEligibility =>
+      'Accepted, unresolved reports only. Pending, repaired, demo and dashcam-only entries are excluded.';
+
+  @override
+  String get gisShapes =>
+      'Numbers show zone size in reports. Pins mark individual hazards. A red alert flags severity 5. Use the list to reach overlapping locations.';
+
+  @override
+  String get gisOffline => 'Local data · Map tiles may be unavailable';
+
+  @override
+  String get gisTiles =>
+      'If the base map is unavailable, browse the local list.';
+
+  @override
+  String get gisAttribution => '© OpenStreetMap contributors';
+
+  @override
+  String get gisEmpty => 'No eligible hazards on this device';
+
+  @override
+  String get gisFiltered => 'No hazards match these filters';
+
+  @override
+  String get gisNoHigh => 'No visible high or critical zones';
+
+  @override
+  String gisExcluded(String n) {
+    return 'Skipped $n invalid or duplicate records';
+  }
+
+  @override
+  String get gisAccess =>
+      'Session or permission changed. Reopen the map from your account.';
+
+  @override
+  String get gisStale => 'Data changed. Reopen the list for current results.';
+
+  @override
+  String get gisFailure => 'Local analysis could not finish.';
+
+  @override
+  String get gisRetry => 'Try again';
+
+  @override
+  String get gisLoading => 'Analyzing local reports';
+
+  @override
+  String get gisCore => 'Core points';
+
+  @override
+  String get gisBorder => 'Border points';
+
+  @override
+  String get gisEvidence => 'Additional confirmations';
+
+  @override
+  String get gisBase => 'Total confirmations including submissions';
+
+  @override
+  String get gisWitness => 'Witness entries';
+
+  @override
+  String get gisEvidenceNote =>
+      'Counts can overlap across reports. They do not measure unique people.';
+
+  @override
+  String get gisAverage => 'Mean rated severity';
+
+  @override
+  String get gisMaximum => 'Maximum severity';
+
+  @override
+  String get gisDensity => 'Local density';
+
+  @override
+  String get gisLatest => 'Last observed';
+
+  @override
+  String get gisFuture => 'Future observation time capped at analysis time';
+
+  @override
+  String get gisRadius => 'Approximate radius';
+
+  @override
+  String gisMeters(String n) {
+    return '$n m';
+  }
+
+  @override
+  String get gisLocation => 'Coordinates';
+
+  @override
+  String get gisMembers => 'Hazards in this zone';
+
+  @override
+  String get gisExplain => 'How the score was calculated';
+
+  @override
+  String gisDriver(String factor) {
+    return 'Largest contribution from $factor';
+  }
+
+  @override
+  String gisFactor(String name, String value, String points) {
+    return '$name · $value% → $points points';
+  }
+
+  @override
+  String get gisPartial =>
+      'Only rated hazards contribute to severity. Some ratings are missing.';
+
+  @override
+  String get gisSingleNote =>
+      'Individual scores use the reported severity and additional confirmations. Density contributes zero.';
+
+  @override
+  String get gisFilters => 'Filters & clustering';
+
+  @override
+  String get gisAll => 'All';
+
+  @override
+  String get gisReset => 'Reset filters';
+
+  @override
+  String get gisDefaults => 'Restore clustering defaults';
+
+  @override
+  String get gisSingles => 'Show unclustered hazards';
+
+  @override
+  String get gisEpsilon => 'Search radius (ε)';
+
+  @override
+  String get gisMinPts => 'Minimum points';
+
+  @override
+  String get gisDistanceHint =>
+      'A larger radius connects hazards farther apart.';
+
+  @override
+  String get gisPointsHint =>
+      'A higher minimum requires more nearby reports, counting the point itself.';
+
+  @override
+  String get gisFilterHint =>
+      'Type and severity apply first. Risk filters keep whole zones and individual unclustered hazards in every view.';
+
+  @override
+  String get gisSparse => 'Sparse';
+
+  @override
+  String get gisDense => 'Dense';
+
+  @override
+  String get gisOpacity => 'Heatmap opacity';
+
+  @override
+  String get gisHeatHint =>
+      'Greater intensity means more nearby reports at this zoom. It does not measure risk.';
+
+  @override
+  String get gisHidden => 'Unclustered hidden';
+
+  @override
+  String get gisDone => 'Done';
+
+  @override
+  String get prTitle => 'Personal profile';
+
+  @override
+  String get prLocal =>
+      'Your name, phone, address and photo are saved on this device only. They do not sync to other devices.';
+
+  @override
+  String get prEdit => 'Edit profile';
+
+  @override
+  String get prSave => 'Save on this device';
+
+  @override
+  String get prSaved => 'Profile saved on this device.';
+
+  @override
+  String get prUnavailable =>
+      'This account is unavailable. Return to the sign-in screen and try again.';
+
+  @override
+  String get prMissing => 'Unavailable';
+
+  @override
+  String get prEmpty => 'Not added';
+
+  @override
+  String get prLoadError =>
+      'Could not load this device’s profile. Please retry.';
+
+  @override
+  String get prWriteError =>
+      'Could not save your changes. Check the device storage and retry.';
+
+  @override
+  String get prCleanup =>
+      'Some old photo files could not be removed. Reopen the profile to retry.';
+
+  @override
+  String get prDeleteWarning =>
+      'Account deleted. Some local profile data may remain. Check this device’s app storage.';
+
+  @override
+  String get prIdentity => 'Account details';
+
+  @override
+  String get prRole => 'Account role';
+
+  @override
+  String get prJoined => 'Joined';
+
+  @override
+  String get prContact => 'Local contact details';
+
+  @override
+  String get prPhone => 'Phone number';
+
+  @override
+  String get prAddress => 'Address';
+
+  @override
+  String get prNameError => 'Enter your full name.';
+
+  @override
+  String get prPhoneError => 'Use 7 to 15 digits, with an optional leading +.';
+
+  @override
+  String get prAvatar => 'Profile picture';
+
+  @override
+  String get prCamera => 'Take photo';
+
+  @override
+  String get prGallery => 'Choose from gallery';
+
+  @override
+  String get prRemove => 'Remove photo';
+
+  @override
+  String get prPhotoError =>
+      'This photo cannot be opened. Choose a smaller JPEG or PNG.';
+
+  @override
+  String get prPhotoMissing =>
+      'Saved photo unavailable. Choose a new photo or remove it.';
+
+  @override
+  String get prPermission =>
+      'Permission denied. Check camera or photo access in device settings.';
+
+  @override
+  String get prSecurity => 'Account security';
+
+  @override
+  String get prForgot => 'Forgot password?';
+
+  @override
+  String get prResetHelp =>
+      'Enter your registered email to request a password reset link.';
+
+  @override
+  String get prReset => 'Send reset link';
+
+  @override
+  String get prResetDone =>
+      'If this address is eligible, check your inbox and spam folder for a reset link.';
+
+  @override
+  String get prReturn => 'Back to login';
+
+  @override
+  String get prChange => 'Change password';
+
+  @override
+  String get prCurrent => 'Current password';
+
+  @override
+  String get prNew => 'New password';
+
+  @override
+  String get prConfirm => 'Confirm new password';
+
+  @override
+  String get prRequired => 'Enter your current password.';
+
+  @override
+  String get prMismatch => 'Passwords do not match.';
+
+  @override
+  String get prChanged => 'Password changed.';
+
+  @override
+  String get prWeak => 'Weak password';
+
+  @override
+  String get prModerate => 'Moderate password';
+
+  @override
+  String get prStrong => 'Strong password';
+
+  @override
+  String get prAdvice =>
+      'Try 12 or more characters with letters, numbers and symbols. This estimate is guidance. Firebase applies the account policy.';
+
+  @override
+  String get prOffline =>
+      'Could not connect. Check your internet and try again.';
+
+  @override
+  String get prWrong =>
+      'Could not confirm your current password. Please retry.';
+
+  @override
+  String get prExpired => 'Your session has expired. Please log in again.';
+
+  @override
+  String get prPolicy =>
+      'The account policy rejected this request. Check the password requirements or contact support.';
+
+  @override
+  String get prFailed =>
+      'Could not complete this request. Please try again later.';
+
+  @override
+  String get prVerified => 'Email verified';
+
+  @override
+  String get prOptional =>
+      'Email unverified. Verification is optional and does not affect access.';
+
+  @override
+  String get prVerify => 'Send verification email';
+
+  @override
+  String get prResend => 'Resend verification email';
+
+  @override
+  String prSeconds(String seconds) {
+    return 'Resend in $seconds seconds';
+  }
+
+  @override
+  String get prRefresh => 'Refresh verification status';
+
+  @override
+  String get prSent =>
+      'Check your inbox or spam folder. Open the verification link, then refresh here.';
+
+  @override
+  String get prActivity => 'My activity';
+
+  @override
+  String get prScope =>
+      'Based on reports available on this device. Counts may change after sync.';
+
+  @override
+  String get prNone => 'No activity found on this device yet.';
+
+  @override
+  String get prAuthored => 'My unique reports';
+
+  @override
+  String get prSupported => 'Other reports I supported';
+
+  @override
+  String get prWitnessed => 'Reports I witnessed';
+
+  @override
+  String get prPending => 'Waiting to sync';
+
+  @override
+  String get prFailedSync => 'Sync failed';
+
+  @override
+  String get prAccepted => 'Acceptance recorded';
+
+  @override
+  String get prAI => 'AI assessment recorded';
+
+  @override
+  String get prConfirmed => 'Repairs I confirmed';
+
+  @override
+  String get prContribution => 'Other contributions';
+
+  @override
+  String get anTitle => 'Analytics & Reports';
+
+  @override
+  String get anOverview => 'Overview';
+
+  @override
+  String get anMine => 'My submitted reports';
+
+  @override
+  String get anAssigned => 'Assigned authority only';
+
+  @override
+  String get anScope => 'Data scope';
+
+  @override
+  String get anNoSession =>
+      'Analytics unavailable for this session. Return and sign in again.';
+
+  @override
+  String get anLoadError => 'Could not analyze local records. Please retry.';
+
+  @override
+  String get anLoading => 'Loading local analytics';
+
+  @override
+  String get anCoverage =>
+      'This device only. History may be incomplete. All dates use Bangladesh time (UTC+6).';
+
+  @override
+  String get anLast => 'Last successful device sync';
+
+  @override
+  String get anOffline => 'Offline · cached data';
+
+  @override
+  String get anCached => 'Local snapshot';
+
+  @override
+  String get anGenerated => 'Generated';
+
+  @override
+  String get anResults => 'Matching reports';
+
+  @override
+  String get anEmpty => 'No available reports match this selection.';
+
+  @override
+  String get anUndated => 'Missing valid submission dates';
+
+  @override
+  String get anUnknown => 'Unavailable';
+
+  @override
+  String get anOfficial => 'Synchronized reports';
+
+  @override
+  String get anLocal => 'My unsynced submissions';
+
+  @override
+  String get anFailed => 'Upload failed';
+
+  @override
+  String get anLocalNote =>
+      'Charts include matching submissions. Performance and repair events use synchronized records only.';
+
+  @override
+  String get anSearch => 'Search & filters';
+
+  @override
+  String get anQuery => 'Search reports';
+
+  @override
+  String get anHint =>
+      'Use a report ID, type, status, severity or authority area.';
+
+  @override
+  String get anClear => 'Clear search';
+
+  @override
+  String get anQueryActive => 'Search applied';
+
+  @override
+  String get anAll => 'All';
+
+  @override
+  String get anFilters => 'Applied filters';
+
+  @override
+  String get anPeriod => 'Submission dates';
+
+  @override
+  String get anAllDates => 'All available dates';
+
+  @override
+  String get anChoose => 'Choose date range';
+
+  @override
+  String get anClearDates => 'Clear date range';
+
+  @override
+  String get anType => 'Hazard type';
+
+  @override
+  String get anStatus => 'Complaint status';
+
+  @override
+  String get anAuthority => 'Authority';
+
+  @override
+  String get anApply => 'Apply filters';
+
+  @override
+  String get anDueOnly => 'Overdue only';
+
+  @override
+  String get anHistory => 'Historical trends';
+
+  @override
+  String get anSeries =>
+      'Submissions, repairs and reopenings use their own dates. Filters select by submission date. Weeks start Monday. Only recorded periods are shown.';
+
+  @override
+  String get anDay => 'Day';
+
+  @override
+  String get anWeek => 'Week';
+
+  @override
+  String get anMonth => 'Month';
+
+  @override
+  String get anFiled => 'Submitted';
+
+  @override
+  String get anRepairEvents => 'Repair events';
+
+  @override
+  String get anReopenEvents => 'Reopen events';
+
+  @override
+  String get anDistribution => 'Distribution';
+
+  @override
+  String get anPerf => 'Complaint performance';
+
+  @override
+  String get anSample => 'Valid samples';
+
+  @override
+  String get anHours => 'hours';
+
+  @override
+  String get anAverage => 'Mean submission to resolution';
+
+  @override
+  String get anWork => 'Mean acceptance to repair';
+
+  @override
+  String get anPendingAge => 'Pending age';
+
+  @override
+  String get anMeanAge => 'Mean pending age';
+
+  @override
+  String get anOldest => 'Longest pending age';
+
+  @override
+  String get anAges => 'Pending by age';
+
+  @override
+  String get anBuckets => 'Under 1 day · 1–6 days · 7–29 days · 30+ days';
+
+  @override
+  String get anDeadline => 'Estimated completion';
+
+  @override
+  String get anOverdue => 'Overdue';
+
+  @override
+  String get anDeadlines => 'Unresolved with valid deadlines';
+
+  @override
+  String get anRepairRate => 'Currently repaired / synchronized';
+
+  @override
+  String get anReopened => 'Unique reopened complaints';
+
+  @override
+  String get anReopenRate => 'Reopened / ever repaired';
+
+  @override
+  String get anDefinition =>
+      'Eligible complaints are repaired now or have repair or reopen evidence. The rate counts each complaint once, including repeat reopenings.';
+
+  @override
+  String get anMissingRepairs => 'Repaired without a valid resolution date';
+
+  @override
+  String get anMissingReopens => 'Reopen events without dates';
+
+  @override
+  String get anCompare => 'Authority comparison';
+
+  @override
+  String get anOnlyOne =>
+      'Only one authority is available. Cross-authority comparison is unavailable.';
+
+  @override
+  String get anNoOfficial => 'No synchronized records in this selection.';
+
+  @override
+  String get anCompareNote =>
+      'Available synchronized samples only. Coverage varies. No ranking.';
+
+  @override
+  String get anMonthly => 'Monthly repairs';
+
+  @override
+  String get anMonthNote =>
+      'Distinct reports repaired that month / synchronized reports submitted by month end. The mean uses each report’s last dated repair that month. Later reopenings retain historical repairs.';
+
+  @override
+  String get anUnique => 'Distinct repaired reports';
+
+  @override
+  String get anRate => 'Monthly repair rate';
+
+  @override
+  String get anExport => 'Export reports';
+
+  @override
+  String get anPdf => 'Share PDF';
+
+  @override
+  String get anCsv => 'Share CSV';
+
+  @override
+  String get anExportNote =>
+      'PDF summarizes the selection. CSV lists matching records. Only share with authorized recipients.';
+
+  @override
+  String get anExportError =>
+      'Could not prepare or share the file. Check the selection and try again.';
+
+  @override
+  String get anExporting => 'Preparing report';
+
+  @override
+  String get anId => 'Report ID';
+
+  @override
+  String get anSubmitted => 'Submitted on';
+
+  @override
+  String get anResolved => 'Resolved on';
+
+  @override
+  String get anSource => 'Sync state';
+
+  @override
+  String get anMore => 'Show more';
+
+  @override
+  String get anRefresh => 'Refresh local calculations';
+
+  @override
+  String get anMonthStart => 'Period starting';
+
+  @override
+  String get anNoDates => 'No valid dated observations in this selection.';
+
+  @override
+  String get srTitle => 'Smart routes';
+
+  @override
+  String get srStart => 'Start';
+
+  @override
+  String get srEnd => 'Destination';
+
+  @override
+  String get srSession => 'Sign in again to plan a route.';
+
+  @override
+  String get srFind => 'Find routes';
+
+  @override
+  String get srLoading => 'Getting driving routes…';
+
+  @override
+  String get srPick => 'Select an endpoint, then tap the map.';
+
+  @override
+  String get srLocation => 'Map point';
+
+  @override
+  String get srPrivate =>
+      'OSRM receives both points and may log them. Use public locations only.';
+
+  @override
+  String get srSearch => 'Place search';
+
+  @override
+  String get srPublic => 'Public landmark or city';
+
+  @override
+  String get srSubmit => 'Search';
+
+  @override
+  String get srNotice =>
+      'Search sends the place name to public Nominatim. Never enter personal details or a private address.';
+
+  @override
+  String get srDisabled => 'Public search is off. Choose points on the map.';
+
+  @override
+  String get srSearchError =>
+      'Enter only a public name in English or Bangla, without numbers or contact details.';
+
+  @override
+  String get srSearching => 'Searching places…';
+
+  @override
+  String get srEmpty => 'No matching public places.';
+
+  @override
+  String get srBack => 'Back to map';
+
+  @override
+  String get srOffline =>
+      'Offline. New routes and place searches require internet. Map tiles may be missing.';
+
+  @override
+  String get srOld =>
+      'Previously retrieved route. Hazard estimates use current local reports.';
+
+  @override
+  String get srTimeout => 'Request timed out. Try again later.';
+
+  @override
+  String get srBusy => 'Service rate limit. Wait before trying again.';
+
+  @override
+  String get srProvider => 'Service unavailable. Check your connection.';
+
+  @override
+  String get srInvalid => 'The provider returned unusable data.';
+
+  @override
+  String get srNoRoute => 'No driving route found. Try different points.';
+
+  @override
+  String get srUnsupported =>
+      'Alternatives unavailable. Retry for a single route.';
+
+  @override
+  String get srAnalysis => 'Local risk analysis failed. Retry the calculation.';
+
+  @override
+  String get srSame => 'Choose two different points.';
+
+  @override
+  String get srCompare => 'Compare routes';
+
+  @override
+  String get srDetails => 'Route details';
+
+  @override
+  String get srOnly => 'One route returned. No alternative available.';
+
+  @override
+  String get srRoutes => 'Available routes';
+
+  @override
+  String get srRoute => 'Route';
+
+  @override
+  String get srFast => 'Fastest';
+
+  @override
+  String get srShort => 'Shortest';
+
+  @override
+  String get srLeast => 'Lowest estimated risk';
+
+  @override
+  String get srBalance => 'Balanced choice';
+
+  @override
+  String get srReason =>
+      'Balances known exposure (60%), extra time (25%) and extra distance (15%).';
+
+  @override
+  String get srSimilar => 'No meaningful difference in estimated risk.';
+
+  @override
+  String get srTrade =>
+      'Large detour. Review the extra travel before choosing.';
+
+  @override
+  String get srNone => 'Insufficient hazard data';
+
+  @override
+  String get srLow => 'Lower known risk';
+
+  @override
+  String get srMedium => 'Moderate known risk';
+
+  @override
+  String get srHigh => 'Higher known risk';
+
+  @override
+  String get srCoverage =>
+      'Based on available synced map reports only. Coverage may be incomplete. No route is guaranteed safe.';
+
+  @override
+  String get srScore => 'Exposure score';
+
+  @override
+  String get srCount => 'Known hazards';
+
+  @override
+  String get srSevere => 'High severity';
+
+  @override
+  String get srNear => 'Nearest to route';
+
+  @override
+  String get srNoHits => 'No known matches in this corridor.';
+
+  @override
+  String get srWithin => 'Distance from route';
+
+  @override
+  String get srCorridor =>
+      'Analysis corridor on either side. Nearby reports may be on parallel roads.';
+
+  @override
+  String get srExtraKm => 'Beyond shortest';
+
+  @override
+  String get srExtraTime => 'Beyond fastest';
+
+  @override
+  String get srKm => 'km';
+
+  @override
+  String get srMin => 'min';
+
+  @override
+  String get srWarnings => 'Planning warnings';
+
+  @override
+  String get srDrive =>
+      'Plan while stopped. These are not live driving instructions.';
+
+  @override
+  String get srSelected => 'Selected';
+
+  @override
+  String get srUse => 'Select route';
+
+  @override
+  String get srLegend => 'Bold line · selected route';
+
+  @override
+  String get srOthers => 'Show dotted alternatives';
+
+  @override
+  String get srFit => 'Fit route on map';
+
+  @override
+  String get srRefresh => 'Refresh routes';
+
+  @override
+  String get srCredits => 'Data sources and map corrections';
+
+  @override
+  String get srUnavailable =>
+      'Comparison needs rated hazard data for all routes.';
+
+  @override
+  String get srDelta => 'Exposure points vs fastest';
+
+  @override
+  String get srStopSearch => 'Turn off public search for this session';
+
+  @override
+  String get srMapOnly => 'Map selection works without sending a place name.';
+
+  @override
+  String get srAttribution => '© OpenStreetMap contributors · ODbL · OSRM';
+
+  @override
+  String get srSources =>
+      'OSRM · FOSSGIS\nhttps://project-osrm.org/\nhttps://routing.openstreetmap.de/about.html\n\n© OpenStreetMap contributors · ODbL\nhttps://www.openstreetmap.org/copyright\nReport a map error\nhttps://www.openstreetmap.org/fixthemap\n\nNominatim\nhttps://operations.osmfoundation.org/policies/nominatim/';
+
+  @override
+  String get offLink => 'Network connected · internet not verified';
+
+  @override
+  String get offBack => 'Connection restored';
+
+  @override
+  String get offDisabled => 'Network disabled in app';
+
+  @override
+  String get offWaiting => 'Sync pending';
+
+  @override
+  String get offRunning => 'Syncing…';
+
+  @override
+  String get offRemote => 'Sync service unreachable';
+
+  @override
+  String get offFailed => 'Sync incomplete · showing local data';
+
+  @override
+  String get offNever => 'No successful sync recorded';
+
+  @override
+  String get offOld => 'Data may be stale';
+
+  @override
+  String get offJust => 'Just now';
+
+  @override
+  String get offMin => 'minutes ago';
+
+  @override
+  String get offHour => 'hours ago';
+
+  @override
+  String get offDays => 'days ago';
+
+  @override
+  String get offGIS =>
+      'Saved shared hazards only. Private drafts and demos excluded. Conditions may have changed.';
+
+  @override
+  String get offMap => 'Basemap incomplete. Blank areas have no tiles.';
+
+  @override
+  String get offClear => 'Clear map cache';
+
+  @override
+  String get offCache =>
+      'Only recently viewed map tiles, up to 32 MiB. Reports and photos are kept.';
+
+  @override
+  String get offDone => 'Map cache cleared';
+
+  @override
+  String get offError => 'Could not clear map cache';
+
+  @override
+  String get offPermission =>
+      'Notifications not allowed. Check system settings.';
+
+  @override
+  String get offAllow => 'Allow notifications';
+
+  @override
+  String get offNotice => 'Open the app to review the update.';
+
+  @override
+  String get offReopen => 'Report reopened';
+
+  @override
+  String get offNearby => 'High risk nearby';
+
+  @override
+  String get offCaution =>
+      'May be on another road. Stay alert. Stop before using the phone.';
+
+  @override
+  String get offHint =>
+      'Also warn about saved high-risk hazards within 100 m with a recent GPS fix while the app is open. Refresh Reports near me while stopped. Ride mode uses its own alerts.';
 }

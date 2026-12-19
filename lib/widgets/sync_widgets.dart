@@ -1,15 +1,14 @@
+import '../features/offline/widgets/freshness.dart';
 import 'package:flutter/material.dart';
 
+import '../config/network_config.dart';
 import '../l10n/l10n.dart';
 import '../models/hazard_model.dart';
 import '../services/sync_service.dart';
 import '../config/app_theme.dart';
 
-String _lastSyncText(SyncService sync) {
-  final last = sync.lastSyncAt;
-  return tr.syncLastSync(
-      last == null ? tr.syncNever : dateFmt('dd MMM, hh:mm a').format(last));
-}
+String _lastSyncText(SyncService sync) =>
+    lastSuccess(tr, sync.lastSyncAt, sync.clock());
 
 /// Pending/synced সংখ্যা, শেষ sync-এর সময় ও "Sync now" বাটন।
 class SyncStatusPanel extends StatelessWidget {
@@ -46,10 +45,7 @@ class SyncStatusPanel extends StatelessWidget {
                       color: failed > 0 ? pal.warning : pal.textMuted,
                       fontSize: 13),
                 ),
-                Text(
-                  "${sync.isOnline ? l.syncOnline : l.syncOffline} · ${_lastSyncText(sync)}",
-                  style: TextStyle(color: pal.textMuted, fontSize: 12),
-                ),
+                Freshness(sync),
                 if (sync.lastError != null)
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 260),
@@ -161,13 +157,26 @@ class OfflineBanner extends StatelessWidget {
       builder: (context, _) {
         final l = context.l10n;
         final n = sync.pendingCount;
-        if (sync.isOnline && n == 0) return const SizedBox.shrink();
+        if (sync.isOnline &&
+            n == 0 &&
+            sync.lastError == null &&
+            !sync.restored) {
+          return const SizedBox.shrink();
+        }
         final offline = !sync.isOnline;
-        final text = offline
-            ? l.bannerOffline(n, num0(n))
-            : sync.isSyncing
-                ? l.bannerSending(num0(n))
-                : l.bannerWaiting(n, num0(n));
+        final text = !AppNetwork.enabled
+            ? l.offDisabled
+            : sync.unreachable
+                ? l.offRemote
+                : sync.lastError != null && !offline
+                    ? l.offFailed
+                    : sync.restored && n == 0
+                        ? l.offBack
+                        : offline
+                            ? l.bannerOffline(n, num0(n))
+                            : sync.isSyncing
+                                ? l.bannerSending(num0(n))
+                                : l.bannerWaiting(n, num0(n));
         return Semantics(
           liveRegion: true,
           child: Material(

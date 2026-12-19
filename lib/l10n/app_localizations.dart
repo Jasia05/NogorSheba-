@@ -4269,6 +4269,1980 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Marking a complaint repaired needs a proof photo taken on site with the phone app. Everything else works here.'**
   String get phoneOnlyProof;
+
+  /// No description provided for @gisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hazard Intelligence'**
+  String get gisTitle;
+
+  /// No description provided for @gisZones.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk zones'**
+  String get gisZones;
+
+  /// No description provided for @gisHeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Density heatmap'**
+  String get gisHeat;
+
+  /// No description provided for @gisPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Individual hazards'**
+  String get gisPoints;
+
+  /// No description provided for @gisLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Map guide'**
+  String get gisLegend;
+
+  /// No description provided for @gisList.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse hazards'**
+  String get gisList;
+
+  /// No description provided for @gisTop.
+  ///
+  /// In en, this message translates to:
+  /// **'High-risk zones'**
+  String get gisTop;
+
+  /// No description provided for @gisCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} hazards'**
+  String gisCount(String n);
+
+  /// No description provided for @gisZoneCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} zones'**
+  String gisZoneCount(String n);
+
+  /// No description provided for @gisSingleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} unclustered'**
+  String gisSingleCount(String n);
+
+  /// No description provided for @gisHighCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} high or critical'**
+  String gisHighCount(String n);
+
+  /// No description provided for @gisZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone {n}'**
+  String gisZone(String n);
+
+  /// No description provided for @gisFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on map'**
+  String get gisFocus;
+
+  /// No description provided for @gisFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit visible hazards'**
+  String get gisFit;
+
+  /// No description provided for @gisCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Recenter map'**
+  String get gisCenter;
+
+  /// No description provided for @gisPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get gisPlus;
+
+  /// No description provided for @gisMinus.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get gisMinus;
+
+  /// No description provided for @gisLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get gisLow;
+
+  /// No description provided for @gisModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get gisModerate;
+
+  /// No description provided for @gisHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get gisHigh;
+
+  /// No description provided for @gisCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical'**
+  String get gisCritical;
+
+  /// No description provided for @gisUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Insufficient information'**
+  String get gisUnknown;
+
+  /// No description provided for @gisUnrated.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrated'**
+  String get gisUnrated;
+
+  /// No description provided for @gisRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk level'**
+  String get gisRisk;
+
+  /// No description provided for @gisScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}/100'**
+  String gisScore(String n);
+
+  /// No description provided for @gisPeakAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes a severity 5 hazard'**
+  String get gisPeakAlert;
+
+  /// No description provided for @gisScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate zones only. Scores are estimates and cannot guarantee safety.'**
+  String get gisScale;
+
+  /// No description provided for @gisEligibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted, unresolved reports only. Pending, repaired, demo and dashcam-only entries are excluded.'**
+  String get gisEligibility;
+
+  /// No description provided for @gisShapes.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers show zone size in reports. Pins mark individual hazards. A red alert flags severity 5. Use the list to reach overlapping locations.'**
+  String get gisShapes;
+
+  /// No description provided for @gisOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Local data · Map tiles may be unavailable'**
+  String get gisOffline;
+
+  /// No description provided for @gisTiles.
+  ///
+  /// In en, this message translates to:
+  /// **'If the base map is unavailable, browse the local list.'**
+  String get gisTiles;
+
+  /// No description provided for @gisAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'© OpenStreetMap contributors'**
+  String get gisAttribution;
+
+  /// No description provided for @gisEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No eligible hazards on this device'**
+  String get gisEmpty;
+
+  /// No description provided for @gisFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'No hazards match these filters'**
+  String get gisFiltered;
+
+  /// No description provided for @gisNoHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'No visible high or critical zones'**
+  String get gisNoHigh;
+
+  /// No description provided for @gisExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped {n} invalid or duplicate records'**
+  String gisExcluded(String n);
+
+  /// No description provided for @gisAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Session or permission changed. Reopen the map from your account.'**
+  String get gisAccess;
+
+  /// No description provided for @gisStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Data changed. Reopen the list for current results.'**
+  String get gisStale;
+
+  /// No description provided for @gisFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Local analysis could not finish.'**
+  String get gisFailure;
+
+  /// No description provided for @gisRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get gisRetry;
+
+  /// No description provided for @gisLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing local reports'**
+  String get gisLoading;
+
+  /// No description provided for @gisCore.
+  ///
+  /// In en, this message translates to:
+  /// **'Core points'**
+  String get gisCore;
+
+  /// No description provided for @gisBorder.
+  ///
+  /// In en, this message translates to:
+  /// **'Border points'**
+  String get gisBorder;
+
+  /// No description provided for @gisEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional confirmations'**
+  String get gisEvidence;
+
+  /// No description provided for @gisBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Total confirmations including submissions'**
+  String get gisBase;
+
+  /// No description provided for @gisWitness.
+  ///
+  /// In en, this message translates to:
+  /// **'Witness entries'**
+  String get gisWitness;
+
+  /// No description provided for @gisEvidenceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts can overlap across reports. They do not measure unique people.'**
+  String get gisEvidenceNote;
+
+  /// No description provided for @gisAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean rated severity'**
+  String get gisAverage;
+
+  /// No description provided for @gisMaximum.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum severity'**
+  String get gisMaximum;
+
+  /// No description provided for @gisDensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Local density'**
+  String get gisDensity;
+
+  /// No description provided for @gisLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Last observed'**
+  String get gisLatest;
+
+  /// No description provided for @gisFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Future observation time capped at analysis time'**
+  String get gisFuture;
+
+  /// No description provided for @gisRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate radius'**
+  String get gisRadius;
+
+  /// No description provided for @gisMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} m'**
+  String gisMeters(String n);
+
+  /// No description provided for @gisLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates'**
+  String get gisLocation;
+
+  /// No description provided for @gisMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Hazards in this zone'**
+  String get gisMembers;
+
+  /// No description provided for @gisExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'How the score was calculated'**
+  String get gisExplain;
+
+  /// No description provided for @gisDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest contribution from {factor}'**
+  String gisDriver(String factor);
+
+  /// No description provided for @gisFactor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {value}% → {points} points'**
+  String gisFactor(String name, String value, String points);
+
+  /// No description provided for @gisPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Only rated hazards contribute to severity. Some ratings are missing.'**
+  String get gisPartial;
+
+  /// No description provided for @gisSingleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Individual scores use the reported severity and additional confirmations. Density contributes zero.'**
+  String get gisSingleNote;
+
+  /// No description provided for @gisFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters & clustering'**
+  String get gisFilters;
+
+  /// No description provided for @gisAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get gisAll;
+
+  /// No description provided for @gisReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters'**
+  String get gisReset;
+
+  /// No description provided for @gisDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore clustering defaults'**
+  String get gisDefaults;
+
+  /// No description provided for @gisSingles.
+  ///
+  /// In en, this message translates to:
+  /// **'Show unclustered hazards'**
+  String get gisSingles;
+
+  /// No description provided for @gisEpsilon.
+  ///
+  /// In en, this message translates to:
+  /// **'Search radius (ε)'**
+  String get gisEpsilon;
+
+  /// No description provided for @gisMinPts.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum points'**
+  String get gisMinPts;
+
+  /// No description provided for @gisDistanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger radius connects hazards farther apart.'**
+  String get gisDistanceHint;
+
+  /// No description provided for @gisPointsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A higher minimum requires more nearby reports, counting the point itself.'**
+  String get gisPointsHint;
+
+  /// No description provided for @gisFilterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type and severity apply first. Risk filters keep whole zones and individual unclustered hazards in every view.'**
+  String get gisFilterHint;
+
+  /// No description provided for @gisSparse.
+  ///
+  /// In en, this message translates to:
+  /// **'Sparse'**
+  String get gisSparse;
+
+  /// No description provided for @gisDense.
+  ///
+  /// In en, this message translates to:
+  /// **'Dense'**
+  String get gisDense;
+
+  /// No description provided for @gisOpacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Heatmap opacity'**
+  String get gisOpacity;
+
+  /// No description provided for @gisHeatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Greater intensity means more nearby reports at this zoom. It does not measure risk.'**
+  String get gisHeatHint;
+
+  /// No description provided for @gisHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Unclustered hidden'**
+  String get gisHidden;
+
+  /// No description provided for @gisDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get gisDone;
+
+  /// No description provided for @prTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal profile'**
+  String get prTitle;
+
+  /// No description provided for @prLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, phone, address and photo are saved on this device only. They do not sync to other devices.'**
+  String get prLocal;
+
+  /// No description provided for @prEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get prEdit;
+
+  /// No description provided for @prSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save on this device'**
+  String get prSave;
+
+  /// No description provided for @prSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved on this device.'**
+  String get prSaved;
+
+  /// No description provided for @prUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is unavailable. Return to the sign-in screen and try again.'**
+  String get prUnavailable;
+
+  /// No description provided for @prMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get prMissing;
+
+  /// No description provided for @prEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Not added'**
+  String get prEmpty;
+
+  /// No description provided for @prLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this device’s profile. Please retry.'**
+  String get prLoadError;
+
+  /// No description provided for @prWriteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your changes. Check the device storage and retry.'**
+  String get prWriteError;
+
+  /// No description provided for @prCleanup.
+  ///
+  /// In en, this message translates to:
+  /// **'Some old photo files could not be removed. Reopen the profile to retry.'**
+  String get prCleanup;
+
+  /// No description provided for @prDeleteWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deleted. Some local profile data may remain. Check this device’s app storage.'**
+  String get prDeleteWarning;
+
+  /// No description provided for @prIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Account details'**
+  String get prIdentity;
+
+  /// No description provided for @prRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Account role'**
+  String get prRole;
+
+  /// No description provided for @prJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get prJoined;
+
+  /// No description provided for @prContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Local contact details'**
+  String get prContact;
+
+  /// No description provided for @prPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get prPhone;
+
+  /// No description provided for @prAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get prAddress;
+
+  /// No description provided for @prNameError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name.'**
+  String get prNameError;
+
+  /// No description provided for @prPhoneError.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 7 to 15 digits, with an optional leading +.'**
+  String get prPhoneError;
+
+  /// No description provided for @prAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile picture'**
+  String get prAvatar;
+
+  /// No description provided for @prCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get prCamera;
+
+  /// No description provided for @prGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get prGallery;
+
+  /// No description provided for @prRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get prRemove;
+
+  /// No description provided for @prPhotoError.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo cannot be opened. Choose a smaller JPEG or PNG.'**
+  String get prPhotoError;
+
+  /// No description provided for @prPhotoMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved photo unavailable. Choose a new photo or remove it.'**
+  String get prPhotoMissing;
+
+  /// No description provided for @prPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied. Check camera or photo access in device settings.'**
+  String get prPermission;
+
+  /// No description provided for @prSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Account security'**
+  String get prSecurity;
+
+  /// No description provided for @prForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get prForgot;
+
+  /// No description provided for @prResetHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your registered email to request a password reset link.'**
+  String get prResetHelp;
+
+  /// No description provided for @prReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset link'**
+  String get prReset;
+
+  /// No description provided for @prResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'If this address is eligible, check your inbox and spam folder for a reset link.'**
+  String get prResetDone;
+
+  /// No description provided for @prReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to login'**
+  String get prReturn;
+
+  /// No description provided for @prChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get prChange;
+
+  /// No description provided for @prCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get prCurrent;
+
+  /// No description provided for @prNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get prNew;
+
+  /// No description provided for @prConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get prConfirm;
+
+  /// No description provided for @prRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your current password.'**
+  String get prRequired;
+
+  /// No description provided for @prMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get prMismatch;
+
+  /// No description provided for @prChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed.'**
+  String get prChanged;
+
+  /// No description provided for @prWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak password'**
+  String get prWeak;
+
+  /// No description provided for @prModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate password'**
+  String get prModerate;
+
+  /// No description provided for @prStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong password'**
+  String get prStrong;
+
+  /// No description provided for @prAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Try 12 or more characters with letters, numbers and symbols. This estimate is guidance. Firebase applies the account policy.'**
+  String get prAdvice;
+
+  /// No description provided for @prOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect. Check your internet and try again.'**
+  String get prOffline;
+
+  /// No description provided for @prWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not confirm your current password. Please retry.'**
+  String get prWrong;
+
+  /// No description provided for @prExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please log in again.'**
+  String get prExpired;
+
+  /// No description provided for @prPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'The account policy rejected this request. Check the password requirements or contact support.'**
+  String get prPolicy;
+
+  /// No description provided for @prFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete this request. Please try again later.'**
+  String get prFailed;
+
+  /// No description provided for @prVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Email verified'**
+  String get prVerified;
+
+  /// No description provided for @prOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Email unverified. Verification is optional and does not affect access.'**
+  String get prOptional;
+
+  /// No description provided for @prVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Send verification email'**
+  String get prVerify;
+
+  /// No description provided for @prResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend verification email'**
+  String get prResend;
+
+  /// No description provided for @prSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend in {seconds} seconds'**
+  String prSeconds(String seconds);
+
+  /// No description provided for @prRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh verification status'**
+  String get prRefresh;
+
+  /// No description provided for @prSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox or spam folder. Open the verification link, then refresh here.'**
+  String get prSent;
+
+  /// No description provided for @prActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'My activity'**
+  String get prActivity;
+
+  /// No description provided for @prScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on reports available on this device. Counts may change after sync.'**
+  String get prScope;
+
+  /// No description provided for @prNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity found on this device yet.'**
+  String get prNone;
+
+  /// No description provided for @prAuthored.
+  ///
+  /// In en, this message translates to:
+  /// **'My unique reports'**
+  String get prAuthored;
+
+  /// No description provided for @prSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Other reports I supported'**
+  String get prSupported;
+
+  /// No description provided for @prWitnessed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports I witnessed'**
+  String get prWitnessed;
+
+  /// No description provided for @prPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to sync'**
+  String get prPending;
+
+  /// No description provided for @prFailedSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed'**
+  String get prFailedSync;
+
+  /// No description provided for @prAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Acceptance recorded'**
+  String get prAccepted;
+
+  /// No description provided for @prAI.
+  ///
+  /// In en, this message translates to:
+  /// **'AI assessment recorded'**
+  String get prAI;
+
+  /// No description provided for @prConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Repairs I confirmed'**
+  String get prConfirmed;
+
+  /// No description provided for @prContribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Other contributions'**
+  String get prContribution;
+
+  /// No description provided for @anTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics & Reports'**
+  String get anTitle;
+
+  /// No description provided for @anOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get anOverview;
+
+  /// No description provided for @anMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My submitted reports'**
+  String get anMine;
+
+  /// No description provided for @anAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned authority only'**
+  String get anAssigned;
+
+  /// No description provided for @anScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Data scope'**
+  String get anScope;
+
+  /// No description provided for @anNoSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics unavailable for this session. Return and sign in again.'**
+  String get anNoSession;
+
+  /// No description provided for @anLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not analyze local records. Please retry.'**
+  String get anLoadError;
+
+  /// No description provided for @anLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading local analytics'**
+  String get anLoading;
+
+  /// No description provided for @anCoverage.
+  ///
+  /// In en, this message translates to:
+  /// **'This device only. History may be incomplete. All dates use Bangladesh time (UTC+6).'**
+  String get anCoverage;
+
+  /// No description provided for @anLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last successful device sync'**
+  String get anLast;
+
+  /// No description provided for @anOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · cached data'**
+  String get anOffline;
+
+  /// No description provided for @anCached.
+  ///
+  /// In en, this message translates to:
+  /// **'Local snapshot'**
+  String get anCached;
+
+  /// No description provided for @anGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated'**
+  String get anGenerated;
+
+  /// No description provided for @anResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching reports'**
+  String get anResults;
+
+  /// No description provided for @anEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No available reports match this selection.'**
+  String get anEmpty;
+
+  /// No description provided for @anUndated.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing valid submission dates'**
+  String get anUndated;
+
+  /// No description provided for @anUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get anUnknown;
+
+  /// No description provided for @anOfficial.
+  ///
+  /// In en, this message translates to:
+  /// **'Synchronized reports'**
+  String get anOfficial;
+
+  /// No description provided for @anLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'My unsynced submissions'**
+  String get anLocal;
+
+  /// No description provided for @anFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload failed'**
+  String get anFailed;
+
+  /// No description provided for @anLocalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts include matching submissions. Performance and repair events use synchronized records only.'**
+  String get anLocalNote;
+
+  /// No description provided for @anSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search & filters'**
+  String get anSearch;
+
+  /// No description provided for @anQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'Search reports'**
+  String get anQuery;
+
+  /// No description provided for @anHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a report ID, type, status, severity or authority area.'**
+  String get anHint;
+
+  /// No description provided for @anClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get anClear;
+
+  /// No description provided for @anQueryActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Search applied'**
+  String get anQueryActive;
+
+  /// No description provided for @anAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get anAll;
+
+  /// No description provided for @anFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied filters'**
+  String get anFilters;
+
+  /// No description provided for @anPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Submission dates'**
+  String get anPeriod;
+
+  /// No description provided for @anAllDates.
+  ///
+  /// In en, this message translates to:
+  /// **'All available dates'**
+  String get anAllDates;
+
+  /// No description provided for @anChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date range'**
+  String get anChoose;
+
+  /// No description provided for @anClearDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date range'**
+  String get anClearDates;
+
+  /// No description provided for @anType.
+  ///
+  /// In en, this message translates to:
+  /// **'Hazard type'**
+  String get anType;
+
+  /// No description provided for @anStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaint status'**
+  String get anStatus;
+
+  /// No description provided for @anAuthority.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority'**
+  String get anAuthority;
+
+  /// No description provided for @anApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply filters'**
+  String get anApply;
+
+  /// No description provided for @anDueOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue only'**
+  String get anDueOnly;
+
+  /// No description provided for @anHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical trends'**
+  String get anHistory;
+
+  /// No description provided for @anSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Submissions, repairs and reopenings use their own dates. Filters select by submission date. Weeks start Monday. Only recorded periods are shown.'**
+  String get anSeries;
+
+  /// No description provided for @anDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get anDay;
+
+  /// No description provided for @anWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get anWeek;
+
+  /// No description provided for @anMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get anMonth;
+
+  /// No description provided for @anFiled.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get anFiled;
+
+  /// No description provided for @anRepairEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair events'**
+  String get anRepairEvents;
+
+  /// No description provided for @anReopenEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen events'**
+  String get anReopenEvents;
+
+  /// No description provided for @anDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Distribution'**
+  String get anDistribution;
+
+  /// No description provided for @anPerf.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaint performance'**
+  String get anPerf;
+
+  /// No description provided for @anSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid samples'**
+  String get anSample;
+
+  /// No description provided for @anHours.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get anHours;
+
+  /// No description provided for @anAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean submission to resolution'**
+  String get anAverage;
+
+  /// No description provided for @anWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean acceptance to repair'**
+  String get anWork;
+
+  /// No description provided for @anPendingAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending age'**
+  String get anPendingAge;
+
+  /// No description provided for @anMeanAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean pending age'**
+  String get anMeanAge;
+
+  /// No description provided for @anOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest pending age'**
+  String get anOldest;
+
+  /// No description provided for @anAges.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending by age'**
+  String get anAges;
+
+  /// No description provided for @anBuckets.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 1 day · 1–6 days · 7–29 days · 30+ days'**
+  String get anBuckets;
+
+  /// No description provided for @anDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated completion'**
+  String get anDeadline;
+
+  /// No description provided for @anOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get anOverdue;
+
+  /// No description provided for @anDeadlines.
+  ///
+  /// In en, this message translates to:
+  /// **'Unresolved with valid deadlines'**
+  String get anDeadlines;
+
+  /// No description provided for @anRepairRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently repaired / synchronized'**
+  String get anRepairRate;
+
+  /// No description provided for @anReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Unique reopened complaints'**
+  String get anReopened;
+
+  /// No description provided for @anReopenRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopened / ever repaired'**
+  String get anReopenRate;
+
+  /// No description provided for @anDefinition.
+  ///
+  /// In en, this message translates to:
+  /// **'Eligible complaints are repaired now or have repair or reopen evidence. The rate counts each complaint once, including repeat reopenings.'**
+  String get anDefinition;
+
+  /// No description provided for @anMissingRepairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Repaired without a valid resolution date'**
+  String get anMissingRepairs;
+
+  /// No description provided for @anMissingReopens.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen events without dates'**
+  String get anMissingReopens;
+
+  /// No description provided for @anCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority comparison'**
+  String get anCompare;
+
+  /// No description provided for @anOnlyOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Only one authority is available. Cross-authority comparison is unavailable.'**
+  String get anOnlyOne;
+
+  /// No description provided for @anNoOfficial.
+  ///
+  /// In en, this message translates to:
+  /// **'No synchronized records in this selection.'**
+  String get anNoOfficial;
+
+  /// No description provided for @anCompareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Available synchronized samples only. Coverage varies. No ranking.'**
+  String get anCompareNote;
+
+  /// No description provided for @anMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly repairs'**
+  String get anMonthly;
+
+  /// No description provided for @anMonthNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Distinct reports repaired that month / synchronized reports submitted by month end. The mean uses each report’s last dated repair that month. Later reopenings retain historical repairs.'**
+  String get anMonthNote;
+
+  /// No description provided for @anUnique.
+  ///
+  /// In en, this message translates to:
+  /// **'Distinct repaired reports'**
+  String get anUnique;
+
+  /// No description provided for @anRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly repair rate'**
+  String get anRate;
+
+  /// No description provided for @anExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export reports'**
+  String get anExport;
+
+  /// No description provided for @anPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Share PDF'**
+  String get anPdf;
+
+  /// No description provided for @anCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Share CSV'**
+  String get anCsv;
+
+  /// No description provided for @anExportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF summarizes the selection. CSV lists matching records. Only share with authorized recipients.'**
+  String get anExportNote;
+
+  /// No description provided for @anExportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not prepare or share the file. Check the selection and try again.'**
+  String get anExportError;
+
+  /// No description provided for @anExporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing report'**
+  String get anExporting;
+
+  /// No description provided for @anId.
+  ///
+  /// In en, this message translates to:
+  /// **'Report ID'**
+  String get anId;
+
+  /// No description provided for @anSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted on'**
+  String get anSubmitted;
+
+  /// No description provided for @anResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved on'**
+  String get anResolved;
+
+  /// No description provided for @anSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync state'**
+  String get anSource;
+
+  /// No description provided for @anMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get anMore;
+
+  /// No description provided for @anRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh local calculations'**
+  String get anRefresh;
+
+  /// No description provided for @anMonthStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Period starting'**
+  String get anMonthStart;
+
+  /// No description provided for @anNoDates.
+  ///
+  /// In en, this message translates to:
+  /// **'No valid dated observations in this selection.'**
+  String get anNoDates;
+
+  /// No description provided for @srTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart routes'**
+  String get srTitle;
+
+  /// No description provided for @srStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get srStart;
+
+  /// No description provided for @srEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get srEnd;
+
+  /// No description provided for @srSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to plan a route.'**
+  String get srSession;
+
+  /// No description provided for @srFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find routes'**
+  String get srFind;
+
+  /// No description provided for @srLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting driving routes…'**
+  String get srLoading;
+
+  /// No description provided for @srPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an endpoint, then tap the map.'**
+  String get srPick;
+
+  /// No description provided for @srLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Map point'**
+  String get srLocation;
+
+  /// No description provided for @srPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'OSRM receives both points and may log them. Use public locations only.'**
+  String get srPrivate;
+
+  /// No description provided for @srSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Place search'**
+  String get srSearch;
+
+  /// No description provided for @srPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Public landmark or city'**
+  String get srPublic;
+
+  /// No description provided for @srSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get srSubmit;
+
+  /// No description provided for @srNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Search sends the place name to public Nominatim. Never enter personal details or a private address.'**
+  String get srNotice;
+
+  /// No description provided for @srDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Public search is off. Choose points on the map.'**
+  String get srDisabled;
+
+  /// No description provided for @srSearchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter only a public name in English or Bangla, without numbers or contact details.'**
+  String get srSearchError;
+
+  /// No description provided for @srSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching places…'**
+  String get srSearching;
+
+  /// No description provided for @srEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching public places.'**
+  String get srEmpty;
+
+  /// No description provided for @srBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to map'**
+  String get srBack;
+
+  /// No description provided for @srOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. New routes and place searches require internet. Map tiles may be missing.'**
+  String get srOffline;
+
+  /// No description provided for @srOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Previously retrieved route. Hazard estimates use current local reports.'**
+  String get srOld;
+
+  /// No description provided for @srTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Request timed out. Try again later.'**
+  String get srTimeout;
+
+  /// No description provided for @srBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Service rate limit. Wait before trying again.'**
+  String get srBusy;
+
+  /// No description provided for @srProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Service unavailable. Check your connection.'**
+  String get srProvider;
+
+  /// No description provided for @srInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The provider returned unusable data.'**
+  String get srInvalid;
+
+  /// No description provided for @srNoRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'No driving route found. Try different points.'**
+  String get srNoRoute;
+
+  /// No description provided for @srUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternatives unavailable. Retry for a single route.'**
+  String get srUnsupported;
+
+  /// No description provided for @srAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Local risk analysis failed. Retry the calculation.'**
+  String get srAnalysis;
+
+  /// No description provided for @srSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two different points.'**
+  String get srSame;
+
+  /// No description provided for @srCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare routes'**
+  String get srCompare;
+
+  /// No description provided for @srDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Route details'**
+  String get srDetails;
+
+  /// No description provided for @srOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'One route returned. No alternative available.'**
+  String get srOnly;
+
+  /// No description provided for @srRoutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Available routes'**
+  String get srRoutes;
+
+  /// No description provided for @srRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get srRoute;
+
+  /// No description provided for @srFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest'**
+  String get srFast;
+
+  /// No description provided for @srShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortest'**
+  String get srShort;
+
+  /// No description provided for @srLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest estimated risk'**
+  String get srLeast;
+
+  /// No description provided for @srBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced choice'**
+  String get srBalance;
+
+  /// No description provided for @srReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances known exposure (60%), extra time (25%) and extra distance (15%).'**
+  String get srReason;
+
+  /// No description provided for @srSimilar.
+  ///
+  /// In en, this message translates to:
+  /// **'No meaningful difference in estimated risk.'**
+  String get srSimilar;
+
+  /// No description provided for @srTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Large detour. Review the extra travel before choosing.'**
+  String get srTrade;
+
+  /// No description provided for @srNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Insufficient hazard data'**
+  String get srNone;
+
+  /// No description provided for @srLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower known risk'**
+  String get srLow;
+
+  /// No description provided for @srMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate known risk'**
+  String get srMedium;
+
+  /// No description provided for @srHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher known risk'**
+  String get srHigh;
+
+  /// No description provided for @srCoverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on available synced map reports only. Coverage may be incomplete. No route is guaranteed safe.'**
+  String get srCoverage;
+
+  /// No description provided for @srScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Exposure score'**
+  String get srScore;
+
+  /// No description provided for @srCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Known hazards'**
+  String get srCount;
+
+  /// No description provided for @srSevere.
+  ///
+  /// In en, this message translates to:
+  /// **'High severity'**
+  String get srSevere;
+
+  /// No description provided for @srNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest to route'**
+  String get srNear;
+
+  /// No description provided for @srNoHits.
+  ///
+  /// In en, this message translates to:
+  /// **'No known matches in this corridor.'**
+  String get srNoHits;
+
+  /// No description provided for @srWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance from route'**
+  String get srWithin;
+
+  /// No description provided for @srCorridor.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis corridor on either side. Nearby reports may be on parallel roads.'**
+  String get srCorridor;
+
+  /// No description provided for @srExtraKm.
+  ///
+  /// In en, this message translates to:
+  /// **'Beyond shortest'**
+  String get srExtraKm;
+
+  /// No description provided for @srExtraTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Beyond fastest'**
+  String get srExtraTime;
+
+  /// No description provided for @srKm.
+  ///
+  /// In en, this message translates to:
+  /// **'km'**
+  String get srKm;
+
+  /// No description provided for @srMin.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get srMin;
+
+  /// No description provided for @srWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning warnings'**
+  String get srWarnings;
+
+  /// No description provided for @srDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan while stopped. These are not live driving instructions.'**
+  String get srDrive;
+
+  /// No description provided for @srSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get srSelected;
+
+  /// No description provided for @srUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Select route'**
+  String get srUse;
+
+  /// No description provided for @srLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold line · selected route'**
+  String get srLegend;
+
+  /// No description provided for @srOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Show dotted alternatives'**
+  String get srOthers;
+
+  /// No description provided for @srFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit route on map'**
+  String get srFit;
+
+  /// No description provided for @srRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh routes'**
+  String get srRefresh;
+
+  /// No description provided for @srCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Data sources and map corrections'**
+  String get srCredits;
+
+  /// No description provided for @srUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison needs rated hazard data for all routes.'**
+  String get srUnavailable;
+
+  /// No description provided for @srDelta.
+  ///
+  /// In en, this message translates to:
+  /// **'Exposure points vs fastest'**
+  String get srDelta;
+
+  /// No description provided for @srStopSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off public search for this session'**
+  String get srStopSearch;
+
+  /// No description provided for @srMapOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Map selection works without sending a place name.'**
+  String get srMapOnly;
+
+  /// No description provided for @srAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'© OpenStreetMap contributors · ODbL · OSRM'**
+  String get srAttribution;
+
+  /// No description provided for @srSources.
+  ///
+  /// In en, this message translates to:
+  /// **'OSRM · FOSSGIS\nhttps://project-osrm.org/\nhttps://routing.openstreetmap.de/about.html\n\n© OpenStreetMap contributors · ODbL\nhttps://www.openstreetmap.org/copyright\nReport a map error\nhttps://www.openstreetmap.org/fixthemap\n\nNominatim\nhttps://operations.osmfoundation.org/policies/nominatim/'**
+  String get srSources;
+
+  /// No description provided for @offLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Network connected · internet not verified'**
+  String get offLink;
+
+  /// No description provided for @offBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection restored'**
+  String get offBack;
+
+  /// No description provided for @offDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Network disabled in app'**
+  String get offDisabled;
+
+  /// No description provided for @offWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync pending'**
+  String get offWaiting;
+
+  /// No description provided for @offRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get offRunning;
+
+  /// No description provided for @offRemote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync service unreachable'**
+  String get offRemote;
+
+  /// No description provided for @offFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync incomplete · showing local data'**
+  String get offFailed;
+
+  /// No description provided for @offNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No successful sync recorded'**
+  String get offNever;
+
+  /// No description provided for @offOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Data may be stale'**
+  String get offOld;
+
+  /// No description provided for @offJust.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get offJust;
+
+  /// No description provided for @offMin.
+  ///
+  /// In en, this message translates to:
+  /// **'minutes ago'**
+  String get offMin;
+
+  /// No description provided for @offHour.
+  ///
+  /// In en, this message translates to:
+  /// **'hours ago'**
+  String get offHour;
+
+  /// No description provided for @offDays.
+  ///
+  /// In en, this message translates to:
+  /// **'days ago'**
+  String get offDays;
+
+  /// No description provided for @offGIS.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved shared hazards only. Private drafts and demos excluded. Conditions may have changed.'**
+  String get offGIS;
+
+  /// No description provided for @offMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Basemap incomplete. Blank areas have no tiles.'**
+  String get offMap;
+
+  /// No description provided for @offClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear map cache'**
+  String get offClear;
+
+  /// No description provided for @offCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Only recently viewed map tiles, up to 32 MiB. Reports and photos are kept.'**
+  String get offCache;
+
+  /// No description provided for @offDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Map cache cleared'**
+  String get offDone;
+
+  /// No description provided for @offError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not clear map cache'**
+  String get offError;
+
+  /// No description provided for @offPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications not allowed. Check system settings.'**
+  String get offPermission;
+
+  /// No description provided for @offAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get offAllow;
+
+  /// No description provided for @offNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app to review the update.'**
+  String get offNotice;
+
+  /// No description provided for @offReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Report reopened'**
+  String get offReopen;
+
+  /// No description provided for @offNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'High risk nearby'**
+  String get offNearby;
+
+  /// No description provided for @offCaution.
+  ///
+  /// In en, this message translates to:
+  /// **'May be on another road. Stay alert. Stop before using the phone.'**
+  String get offCaution;
+
+  /// No description provided for @offHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Also warn about saved high-risk hazards within 100 m with a recent GPS fix while the app is open. Refresh Reports near me while stopped. Ride mode uses its own alerts.'**
+  String get offHint;
 }
 
 class _AppLocalizationsDelegate

@@ -616,7 +616,13 @@ class _CitizenReportScreenState extends State<CitizenReportScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              _photo(maxHeight: 200),
+              SizedBox(
+                width: 280,
+                height: 200,
+                child: Center(
+                  child: _photo(maxHeight: 200),
+                ),
+              ),
               Text(tr.privacyOnlyBlurredUploaded,
                   style: TextStyle(color: pal.textMuted, fontSize: 12)),
               Align(

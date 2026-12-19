@@ -3,6 +3,9 @@ import 'package:geolocator/geolocator.dart';
 
 import '../config/app_constants.dart';
 import '../models/hazard_model.dart';
+import '../services/notification_service.dart';
+import '../features/offline/services/notice_policy.dart';
+import '../state/auth_controller.dart';
 import '../services/location_service.dart';
 import '../services/report_integrity.dart';
 import '../state/hazard_store.dart';
@@ -35,8 +38,19 @@ class _NearbyReportsScreenState extends State<NearbyReportsScreen> {
 
   Future<void> _locate() async {
     setState(() => _locating = true);
+    final user = authController.currentUser;
     final p = await currentPosition();
     if (!mounted) return;
+    if (!identical(user, authController.currentUser)) {
+      setState(() {
+        _position = null;
+        _locating = false;
+      });
+      return;
+    }
+    if (p != null) {
+      NotificationService.instance.nearby(p);
+    }
     setState(() {
       _position = p;
       _locating = false;
@@ -57,7 +71,7 @@ class _NearbyReportsScreenState extends State<NearbyReportsScreen> {
         ],
       ),
       body: ListenableBuilder(
-        listenable: hazardStore,
+        listenable: Listenable.merge([hazardStore, authController]),
         builder: (context, _) => _body(),
       ),
     );
@@ -78,9 +92,15 @@ class _NearbyReportsScreenState extends State<NearbyReportsScreen> {
         ),
       );
     }
+    final user = authController.currentUser;
     final items = [
       for (final r in hazardStore.all)
-        if (r.isUserSubmitted && r.status != ComplaintStatus.repaired)
+        if (user != null &&
+            r.isUserSubmitted &&
+            r.status != ComplaintStatus.repaired &&
+            r.latitude.abs() <= 90 &&
+            r.longitude.abs() <= 180 &&
+            (sharedReport(r, user) || (!r.uploaded && r.reporterId == user.id)))
           (
             report: r,
             meters:

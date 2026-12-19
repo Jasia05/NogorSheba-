@@ -2258,4 +2258,1002 @@ class LatinDigitsLocalizations extends AppLocalizations {
 
   @override
   String get phoneOnlyProof => latinDigits(_b.phoneOnlyProof);
+
+  @override
+  String get gisTitle => latinDigits(_b.gisTitle);
+
+  @override
+  String get gisZones => latinDigits(_b.gisZones);
+
+  @override
+  String get gisHeat => latinDigits(_b.gisHeat);
+
+  @override
+  String get gisPoints => latinDigits(_b.gisPoints);
+
+  @override
+  String get gisLegend => latinDigits(_b.gisLegend);
+
+  @override
+  String get gisList => latinDigits(_b.gisList);
+
+  @override
+  String get gisTop => latinDigits(_b.gisTop);
+
+  @override
+  String gisCount(String n) =>
+      latinDigits(_b.gisCount(n));
+
+  @override
+  String gisZoneCount(String n) =>
+      latinDigits(_b.gisZoneCount(n));
+
+  @override
+  String gisSingleCount(String n) =>
+      latinDigits(_b.gisSingleCount(n));
+
+  @override
+  String gisHighCount(String n) =>
+      latinDigits(_b.gisHighCount(n));
+
+  @override
+  String gisZone(String n) =>
+      latinDigits(_b.gisZone(n));
+
+  @override
+  String get gisFocus => latinDigits(_b.gisFocus);
+
+  @override
+  String get gisFit => latinDigits(_b.gisFit);
+
+  @override
+  String get gisCenter => latinDigits(_b.gisCenter);
+
+  @override
+  String get gisPlus => latinDigits(_b.gisPlus);
+
+  @override
+  String get gisMinus => latinDigits(_b.gisMinus);
+
+  @override
+  String get gisLow => latinDigits(_b.gisLow);
+
+  @override
+  String get gisModerate => latinDigits(_b.gisModerate);
+
+  @override
+  String get gisHigh => latinDigits(_b.gisHigh);
+
+  @override
+  String get gisCritical => latinDigits(_b.gisCritical);
+
+  @override
+  String get gisUnknown => latinDigits(_b.gisUnknown);
+
+  @override
+  String get gisUnrated => latinDigits(_b.gisUnrated);
+
+  @override
+  String get gisRisk => latinDigits(_b.gisRisk);
+
+  @override
+  String gisScore(String n) =>
+      latinDigits(_b.gisScore(n));
+
+  @override
+  String get gisPeakAlert => latinDigits(_b.gisPeakAlert);
+
+  @override
+  String get gisScale => latinDigits(_b.gisScale);
+
+  @override
+  String get gisEligibility => latinDigits(_b.gisEligibility);
+
+  @override
+  String get gisShapes => latinDigits(_b.gisShapes);
+
+  @override
+  String get gisOffline => latinDigits(_b.gisOffline);
+
+  @override
+  String get gisTiles => latinDigits(_b.gisTiles);
+
+  @override
+  String get gisAttribution => latinDigits(_b.gisAttribution);
+
+  @override
+  String get gisEmpty => latinDigits(_b.gisEmpty);
+
+  @override
+  String get gisFiltered => latinDigits(_b.gisFiltered);
+
+  @override
+  String get gisNoHigh => latinDigits(_b.gisNoHigh);
+
+  @override
+  String gisExcluded(String n) =>
+      latinDigits(_b.gisExcluded(n));
+
+  @override
+  String get gisAccess => latinDigits(_b.gisAccess);
+
+  @override
+  String get gisStale => latinDigits(_b.gisStale);
+
+  @override
+  String get gisFailure => latinDigits(_b.gisFailure);
+
+  @override
+  String get gisRetry => latinDigits(_b.gisRetry);
+
+  @override
+  String get gisLoading => latinDigits(_b.gisLoading);
+
+  @override
+  String get gisCore => latinDigits(_b.gisCore);
+
+  @override
+  String get gisBorder => latinDigits(_b.gisBorder);
+
+  @override
+  String get gisEvidence => latinDigits(_b.gisEvidence);
+
+  @override
+  String get gisBase => latinDigits(_b.gisBase);
+
+  @override
+  String get gisWitness => latinDigits(_b.gisWitness);
+
+  @override
+  String get gisEvidenceNote => latinDigits(_b.gisEvidenceNote);
+
+  @override
+  String get gisAverage => latinDigits(_b.gisAverage);
+
+  @override
+  String get gisMaximum => latinDigits(_b.gisMaximum);
+
+  @override
+  String get gisDensity => latinDigits(_b.gisDensity);
+
+  @override
+  String get gisLatest => latinDigits(_b.gisLatest);
+
+  @override
+  String get gisFuture => latinDigits(_b.gisFuture);
+
+  @override
+  String get gisRadius => latinDigits(_b.gisRadius);
+
+  @override
+  String gisMeters(String n) =>
+      latinDigits(_b.gisMeters(n));
+
+  @override
+  String get gisLocation => latinDigits(_b.gisLocation);
+
+  @override
+  String get gisMembers => latinDigits(_b.gisMembers);
+
+  @override
+  String get gisExplain => latinDigits(_b.gisExplain);
+
+  @override
+  String gisDriver(String factor) =>
+      latinDigits(_b.gisDriver(factor));
+
+  @override
+  String gisFactor(String name, String value, String points) =>
+      latinDigits(_b.gisFactor(name, value, points));
+
+  @override
+  String get gisPartial => latinDigits(_b.gisPartial);
+
+  @override
+  String get gisSingleNote => latinDigits(_b.gisSingleNote);
+
+  @override
+  String get gisFilters => latinDigits(_b.gisFilters);
+
+  @override
+  String get gisAll => latinDigits(_b.gisAll);
+
+  @override
+  String get gisReset => latinDigits(_b.gisReset);
+
+  @override
+  String get gisDefaults => latinDigits(_b.gisDefaults);
+
+  @override
+  String get gisSingles => latinDigits(_b.gisSingles);
+
+  @override
+  String get gisEpsilon => latinDigits(_b.gisEpsilon);
+
+  @override
+  String get gisMinPts => latinDigits(_b.gisMinPts);
+
+  @override
+  String get gisDistanceHint => latinDigits(_b.gisDistanceHint);
+
+  @override
+  String get gisPointsHint => latinDigits(_b.gisPointsHint);
+
+  @override
+  String get gisFilterHint => latinDigits(_b.gisFilterHint);
+
+  @override
+  String get gisSparse => latinDigits(_b.gisSparse);
+
+  @override
+  String get gisDense => latinDigits(_b.gisDense);
+
+  @override
+  String get gisOpacity => latinDigits(_b.gisOpacity);
+
+  @override
+  String get gisHeatHint => latinDigits(_b.gisHeatHint);
+
+  @override
+  String get gisHidden => latinDigits(_b.gisHidden);
+
+  @override
+  String get gisDone => latinDigits(_b.gisDone);
+
+  @override
+  String get prTitle => latinDigits(_b.prTitle);
+
+  @override
+  String get prLocal => latinDigits(_b.prLocal);
+
+  @override
+  String get prEdit => latinDigits(_b.prEdit);
+
+  @override
+  String get prSave => latinDigits(_b.prSave);
+
+  @override
+  String get prSaved => latinDigits(_b.prSaved);
+
+  @override
+  String get prUnavailable => latinDigits(_b.prUnavailable);
+
+  @override
+  String get prMissing => latinDigits(_b.prMissing);
+
+  @override
+  String get prEmpty => latinDigits(_b.prEmpty);
+
+  @override
+  String get prLoadError => latinDigits(_b.prLoadError);
+
+  @override
+  String get prWriteError => latinDigits(_b.prWriteError);
+
+  @override
+  String get prCleanup => latinDigits(_b.prCleanup);
+
+  @override
+  String get prDeleteWarning => latinDigits(_b.prDeleteWarning);
+
+  @override
+  String get prIdentity => latinDigits(_b.prIdentity);
+
+  @override
+  String get prRole => latinDigits(_b.prRole);
+
+  @override
+  String get prJoined => latinDigits(_b.prJoined);
+
+  @override
+  String get prContact => latinDigits(_b.prContact);
+
+  @override
+  String get prPhone => latinDigits(_b.prPhone);
+
+  @override
+  String get prAddress => latinDigits(_b.prAddress);
+
+  @override
+  String get prNameError => latinDigits(_b.prNameError);
+
+  @override
+  String get prPhoneError => latinDigits(_b.prPhoneError);
+
+  @override
+  String get prAvatar => latinDigits(_b.prAvatar);
+
+  @override
+  String get prCamera => latinDigits(_b.prCamera);
+
+  @override
+  String get prGallery => latinDigits(_b.prGallery);
+
+  @override
+  String get prRemove => latinDigits(_b.prRemove);
+
+  @override
+  String get prPhotoError => latinDigits(_b.prPhotoError);
+
+  @override
+  String get prPhotoMissing => latinDigits(_b.prPhotoMissing);
+
+  @override
+  String get prPermission => latinDigits(_b.prPermission);
+
+  @override
+  String get prSecurity => latinDigits(_b.prSecurity);
+
+  @override
+  String get prForgot => latinDigits(_b.prForgot);
+
+  @override
+  String get prResetHelp => latinDigits(_b.prResetHelp);
+
+  @override
+  String get prReset => latinDigits(_b.prReset);
+
+  @override
+  String get prResetDone => latinDigits(_b.prResetDone);
+
+  @override
+  String get prReturn => latinDigits(_b.prReturn);
+
+  @override
+  String get prChange => latinDigits(_b.prChange);
+
+  @override
+  String get prCurrent => latinDigits(_b.prCurrent);
+
+  @override
+  String get prNew => latinDigits(_b.prNew);
+
+  @override
+  String get prConfirm => latinDigits(_b.prConfirm);
+
+  @override
+  String get prRequired => latinDigits(_b.prRequired);
+
+  @override
+  String get prMismatch => latinDigits(_b.prMismatch);
+
+  @override
+  String get prChanged => latinDigits(_b.prChanged);
+
+  @override
+  String get prWeak => latinDigits(_b.prWeak);
+
+  @override
+  String get prModerate => latinDigits(_b.prModerate);
+
+  @override
+  String get prStrong => latinDigits(_b.prStrong);
+
+  @override
+  String get prAdvice => latinDigits(_b.prAdvice);
+
+  @override
+  String get prOffline => latinDigits(_b.prOffline);
+
+  @override
+  String get prWrong => latinDigits(_b.prWrong);
+
+  @override
+  String get prExpired => latinDigits(_b.prExpired);
+
+  @override
+  String get prPolicy => latinDigits(_b.prPolicy);
+
+  @override
+  String get prFailed => latinDigits(_b.prFailed);
+
+  @override
+  String get prVerified => latinDigits(_b.prVerified);
+
+  @override
+  String get prOptional => latinDigits(_b.prOptional);
+
+  @override
+  String get prVerify => latinDigits(_b.prVerify);
+
+  @override
+  String get prResend => latinDigits(_b.prResend);
+
+  @override
+  String prSeconds(String seconds) =>
+      latinDigits(_b.prSeconds(seconds));
+
+  @override
+  String get prRefresh => latinDigits(_b.prRefresh);
+
+  @override
+  String get prSent => latinDigits(_b.prSent);
+
+  @override
+  String get prActivity => latinDigits(_b.prActivity);
+
+  @override
+  String get prScope => latinDigits(_b.prScope);
+
+  @override
+  String get prNone => latinDigits(_b.prNone);
+
+  @override
+  String get prAuthored => latinDigits(_b.prAuthored);
+
+  @override
+  String get prSupported => latinDigits(_b.prSupported);
+
+  @override
+  String get prWitnessed => latinDigits(_b.prWitnessed);
+
+  @override
+  String get prPending => latinDigits(_b.prPending);
+
+  @override
+  String get prFailedSync => latinDigits(_b.prFailedSync);
+
+  @override
+  String get prAccepted => latinDigits(_b.prAccepted);
+
+  @override
+  String get prAI => latinDigits(_b.prAI);
+
+  @override
+  String get prConfirmed => latinDigits(_b.prConfirmed);
+
+  @override
+  String get prContribution => latinDigits(_b.prContribution);
+
+  @override
+  String get anTitle => latinDigits(_b.anTitle);
+
+  @override
+  String get anOverview => latinDigits(_b.anOverview);
+
+  @override
+  String get anMine => latinDigits(_b.anMine);
+
+  @override
+  String get anAssigned => latinDigits(_b.anAssigned);
+
+  @override
+  String get anScope => latinDigits(_b.anScope);
+
+  @override
+  String get anNoSession => latinDigits(_b.anNoSession);
+
+  @override
+  String get anLoadError => latinDigits(_b.anLoadError);
+
+  @override
+  String get anLoading => latinDigits(_b.anLoading);
+
+  @override
+  String get anCoverage => latinDigits(_b.anCoverage);
+
+  @override
+  String get anLast => latinDigits(_b.anLast);
+
+  @override
+  String get anOffline => latinDigits(_b.anOffline);
+
+  @override
+  String get anCached => latinDigits(_b.anCached);
+
+  @override
+  String get anGenerated => latinDigits(_b.anGenerated);
+
+  @override
+  String get anResults => latinDigits(_b.anResults);
+
+  @override
+  String get anEmpty => latinDigits(_b.anEmpty);
+
+  @override
+  String get anUndated => latinDigits(_b.anUndated);
+
+  @override
+  String get anUnknown => latinDigits(_b.anUnknown);
+
+  @override
+  String get anOfficial => latinDigits(_b.anOfficial);
+
+  @override
+  String get anLocal => latinDigits(_b.anLocal);
+
+  @override
+  String get anFailed => latinDigits(_b.anFailed);
+
+  @override
+  String get anLocalNote => latinDigits(_b.anLocalNote);
+
+  @override
+  String get anSearch => latinDigits(_b.anSearch);
+
+  @override
+  String get anQuery => latinDigits(_b.anQuery);
+
+  @override
+  String get anHint => latinDigits(_b.anHint);
+
+  @override
+  String get anClear => latinDigits(_b.anClear);
+
+  @override
+  String get anQueryActive => latinDigits(_b.anQueryActive);
+
+  @override
+  String get anAll => latinDigits(_b.anAll);
+
+  @override
+  String get anFilters => latinDigits(_b.anFilters);
+
+  @override
+  String get anPeriod => latinDigits(_b.anPeriod);
+
+  @override
+  String get anAllDates => latinDigits(_b.anAllDates);
+
+  @override
+  String get anChoose => latinDigits(_b.anChoose);
+
+  @override
+  String get anClearDates => latinDigits(_b.anClearDates);
+
+  @override
+  String get anType => latinDigits(_b.anType);
+
+  @override
+  String get anStatus => latinDigits(_b.anStatus);
+
+  @override
+  String get anAuthority => latinDigits(_b.anAuthority);
+
+  @override
+  String get anApply => latinDigits(_b.anApply);
+
+  @override
+  String get anDueOnly => latinDigits(_b.anDueOnly);
+
+  @override
+  String get anHistory => latinDigits(_b.anHistory);
+
+  @override
+  String get anSeries => latinDigits(_b.anSeries);
+
+  @override
+  String get anDay => latinDigits(_b.anDay);
+
+  @override
+  String get anWeek => latinDigits(_b.anWeek);
+
+  @override
+  String get anMonth => latinDigits(_b.anMonth);
+
+  @override
+  String get anFiled => latinDigits(_b.anFiled);
+
+  @override
+  String get anRepairEvents => latinDigits(_b.anRepairEvents);
+
+  @override
+  String get anReopenEvents => latinDigits(_b.anReopenEvents);
+
+  @override
+  String get anDistribution => latinDigits(_b.anDistribution);
+
+  @override
+  String get anPerf => latinDigits(_b.anPerf);
+
+  @override
+  String get anSample => latinDigits(_b.anSample);
+
+  @override
+  String get anHours => latinDigits(_b.anHours);
+
+  @override
+  String get anAverage => latinDigits(_b.anAverage);
+
+  @override
+  String get anWork => latinDigits(_b.anWork);
+
+  @override
+  String get anPendingAge => latinDigits(_b.anPendingAge);
+
+  @override
+  String get anMeanAge => latinDigits(_b.anMeanAge);
+
+  @override
+  String get anOldest => latinDigits(_b.anOldest);
+
+  @override
+  String get anAges => latinDigits(_b.anAges);
+
+  @override
+  String get anBuckets => latinDigits(_b.anBuckets);
+
+  @override
+  String get anDeadline => latinDigits(_b.anDeadline);
+
+  @override
+  String get anOverdue => latinDigits(_b.anOverdue);
+
+  @override
+  String get anDeadlines => latinDigits(_b.anDeadlines);
+
+  @override
+  String get anRepairRate => latinDigits(_b.anRepairRate);
+
+  @override
+  String get anReopened => latinDigits(_b.anReopened);
+
+  @override
+  String get anReopenRate => latinDigits(_b.anReopenRate);
+
+  @override
+  String get anDefinition => latinDigits(_b.anDefinition);
+
+  @override
+  String get anMissingRepairs => latinDigits(_b.anMissingRepairs);
+
+  @override
+  String get anMissingReopens => latinDigits(_b.anMissingReopens);
+
+  @override
+  String get anCompare => latinDigits(_b.anCompare);
+
+  @override
+  String get anOnlyOne => latinDigits(_b.anOnlyOne);
+
+  @override
+  String get anNoOfficial => latinDigits(_b.anNoOfficial);
+
+  @override
+  String get anCompareNote => latinDigits(_b.anCompareNote);
+
+  @override
+  String get anMonthly => latinDigits(_b.anMonthly);
+
+  @override
+  String get anMonthNote => latinDigits(_b.anMonthNote);
+
+  @override
+  String get anUnique => latinDigits(_b.anUnique);
+
+  @override
+  String get anRate => latinDigits(_b.anRate);
+
+  @override
+  String get anExport => latinDigits(_b.anExport);
+
+  @override
+  String get anPdf => latinDigits(_b.anPdf);
+
+  @override
+  String get anCsv => latinDigits(_b.anCsv);
+
+  @override
+  String get anExportNote => latinDigits(_b.anExportNote);
+
+  @override
+  String get anExportError => latinDigits(_b.anExportError);
+
+  @override
+  String get anExporting => latinDigits(_b.anExporting);
+
+  @override
+  String get anId => latinDigits(_b.anId);
+
+  @override
+  String get anSubmitted => latinDigits(_b.anSubmitted);
+
+  @override
+  String get anResolved => latinDigits(_b.anResolved);
+
+  @override
+  String get anSource => latinDigits(_b.anSource);
+
+  @override
+  String get anMore => latinDigits(_b.anMore);
+
+  @override
+  String get anRefresh => latinDigits(_b.anRefresh);
+
+  @override
+  String get anMonthStart => latinDigits(_b.anMonthStart);
+
+  @override
+  String get anNoDates => latinDigits(_b.anNoDates);
+
+  @override
+  String get srTitle => latinDigits(_b.srTitle);
+
+  @override
+  String get srStart => latinDigits(_b.srStart);
+
+  @override
+  String get srEnd => latinDigits(_b.srEnd);
+
+  @override
+  String get srSession => latinDigits(_b.srSession);
+
+  @override
+  String get srFind => latinDigits(_b.srFind);
+
+  @override
+  String get srLoading => latinDigits(_b.srLoading);
+
+  @override
+  String get srPick => latinDigits(_b.srPick);
+
+  @override
+  String get srLocation => latinDigits(_b.srLocation);
+
+  @override
+  String get srPrivate => latinDigits(_b.srPrivate);
+
+  @override
+  String get srSearch => latinDigits(_b.srSearch);
+
+  @override
+  String get srPublic => latinDigits(_b.srPublic);
+
+  @override
+  String get srSubmit => latinDigits(_b.srSubmit);
+
+  @override
+  String get srNotice => latinDigits(_b.srNotice);
+
+  @override
+  String get srDisabled => latinDigits(_b.srDisabled);
+
+  @override
+  String get srSearchError => latinDigits(_b.srSearchError);
+
+  @override
+  String get srSearching => latinDigits(_b.srSearching);
+
+  @override
+  String get srEmpty => latinDigits(_b.srEmpty);
+
+  @override
+  String get srBack => latinDigits(_b.srBack);
+
+  @override
+  String get srOffline => latinDigits(_b.srOffline);
+
+  @override
+  String get srOld => latinDigits(_b.srOld);
+
+  @override
+  String get srTimeout => latinDigits(_b.srTimeout);
+
+  @override
+  String get srBusy => latinDigits(_b.srBusy);
+
+  @override
+  String get srProvider => latinDigits(_b.srProvider);
+
+  @override
+  String get srInvalid => latinDigits(_b.srInvalid);
+
+  @override
+  String get srNoRoute => latinDigits(_b.srNoRoute);
+
+  @override
+  String get srUnsupported => latinDigits(_b.srUnsupported);
+
+  @override
+  String get srAnalysis => latinDigits(_b.srAnalysis);
+
+  @override
+  String get srSame => latinDigits(_b.srSame);
+
+  @override
+  String get srCompare => latinDigits(_b.srCompare);
+
+  @override
+  String get srDetails => latinDigits(_b.srDetails);
+
+  @override
+  String get srOnly => latinDigits(_b.srOnly);
+
+  @override
+  String get srRoutes => latinDigits(_b.srRoutes);
+
+  @override
+  String get srRoute => latinDigits(_b.srRoute);
+
+  @override
+  String get srFast => latinDigits(_b.srFast);
+
+  @override
+  String get srShort => latinDigits(_b.srShort);
+
+  @override
+  String get srLeast => latinDigits(_b.srLeast);
+
+  @override
+  String get srBalance => latinDigits(_b.srBalance);
+
+  @override
+  String get srReason => latinDigits(_b.srReason);
+
+  @override
+  String get srSimilar => latinDigits(_b.srSimilar);
+
+  @override
+  String get srTrade => latinDigits(_b.srTrade);
+
+  @override
+  String get srNone => latinDigits(_b.srNone);
+
+  @override
+  String get srLow => latinDigits(_b.srLow);
+
+  @override
+  String get srMedium => latinDigits(_b.srMedium);
+
+  @override
+  String get srHigh => latinDigits(_b.srHigh);
+
+  @override
+  String get srCoverage => latinDigits(_b.srCoverage);
+
+  @override
+  String get srScore => latinDigits(_b.srScore);
+
+  @override
+  String get srCount => latinDigits(_b.srCount);
+
+  @override
+  String get srSevere => latinDigits(_b.srSevere);
+
+  @override
+  String get srNear => latinDigits(_b.srNear);
+
+  @override
+  String get srNoHits => latinDigits(_b.srNoHits);
+
+  @override
+  String get srWithin => latinDigits(_b.srWithin);
+
+  @override
+  String get srCorridor => latinDigits(_b.srCorridor);
+
+  @override
+  String get srExtraKm => latinDigits(_b.srExtraKm);
+
+  @override
+  String get srExtraTime => latinDigits(_b.srExtraTime);
+
+  @override
+  String get srKm => latinDigits(_b.srKm);
+
+  @override
+  String get srMin => latinDigits(_b.srMin);
+
+  @override
+  String get srWarnings => latinDigits(_b.srWarnings);
+
+  @override
+  String get srDrive => latinDigits(_b.srDrive);
+
+  @override
+  String get srSelected => latinDigits(_b.srSelected);
+
+  @override
+  String get srUse => latinDigits(_b.srUse);
+
+  @override
+  String get srLegend => latinDigits(_b.srLegend);
+
+  @override
+  String get srOthers => latinDigits(_b.srOthers);
+
+  @override
+  String get srFit => latinDigits(_b.srFit);
+
+  @override
+  String get srRefresh => latinDigits(_b.srRefresh);
+
+  @override
+  String get srCredits => latinDigits(_b.srCredits);
+
+  @override
+  String get srUnavailable => latinDigits(_b.srUnavailable);
+
+  @override
+  String get srDelta => latinDigits(_b.srDelta);
+
+  @override
+  String get srStopSearch => latinDigits(_b.srStopSearch);
+
+  @override
+  String get srMapOnly => latinDigits(_b.srMapOnly);
+
+  @override
+  String get srAttribution => latinDigits(_b.srAttribution);
+
+  @override
+  String get srSources => latinDigits(_b.srSources);
+
+  @override
+  String get offLink => latinDigits(_b.offLink);
+
+  @override
+  String get offBack => latinDigits(_b.offBack);
+
+  @override
+  String get offDisabled => latinDigits(_b.offDisabled);
+
+  @override
+  String get offWaiting => latinDigits(_b.offWaiting);
+
+  @override
+  String get offRunning => latinDigits(_b.offRunning);
+
+  @override
+  String get offRemote => latinDigits(_b.offRemote);
+
+  @override
+  String get offFailed => latinDigits(_b.offFailed);
+
+  @override
+  String get offNever => latinDigits(_b.offNever);
+
+  @override
+  String get offOld => latinDigits(_b.offOld);
+
+  @override
+  String get offJust => latinDigits(_b.offJust);
+
+  @override
+  String get offMin => latinDigits(_b.offMin);
+
+  @override
+  String get offHour => latinDigits(_b.offHour);
+
+  @override
+  String get offDays => latinDigits(_b.offDays);
+
+  @override
+  String get offGIS => latinDigits(_b.offGIS);
+
+  @override
+  String get offMap => latinDigits(_b.offMap);
+
+  @override
+  String get offClear => latinDigits(_b.offClear);
+
+  @override
+  String get offCache => latinDigits(_b.offCache);
+
+  @override
+  String get offDone => latinDigits(_b.offDone);
+
+  @override
+  String get offError => latinDigits(_b.offError);
+
+  @override
+  String get offPermission => latinDigits(_b.offPermission);
+
+  @override
+  String get offAllow => latinDigits(_b.offAllow);
+
+  @override
+  String get offNotice => latinDigits(_b.offNotice);
+
+  @override
+  String get offReopen => latinDigits(_b.offReopen);
+
+  @override
+  String get offNearby => latinDigits(_b.offNearby);
+
+  @override
+  String get offCaution => latinDigits(_b.offCaution);
+
+  @override
+  String get offHint => latinDigits(_b.offHint);
 }

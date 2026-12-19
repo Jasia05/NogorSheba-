@@ -2566,4 +2566,1072 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get phoneOnlyProof =>
       'অভিযোগ “মেরামত হয়েছে” করতে ঘটনাস্থলে ফোনের অ্যাপ দিয়ে প্রমাণের ছবি তুলতে হয়। বাকি সব কাজ এখানে করা যায়।';
+
+  @override
+  String get gisTitle => 'ঝুঁকি বিশ্লেষণ';
+
+  @override
+  String get gisZones => 'ঝুঁকি অঞ্চল';
+
+  @override
+  String get gisHeat => 'ঘনত্বের মানচিত্র';
+
+  @override
+  String get gisPoints => 'আলাদা বিপদ';
+
+  @override
+  String get gisLegend => 'মানচিত্র নির্দেশিকা';
+
+  @override
+  String get gisList => 'বিপদের তালিকা';
+
+  @override
+  String get gisTop => 'উচ্চ ঝুঁকির অঞ্চল';
+
+  @override
+  String gisCount(String n) {
+    return 'বিপদ $nটি';
+  }
+
+  @override
+  String gisZoneCount(String n) {
+    return 'অঞ্চল $nটি';
+  }
+
+  @override
+  String gisSingleCount(String n) {
+    return 'গুচ্ছের বাইরে $nটি';
+  }
+
+  @override
+  String gisHighCount(String n) {
+    return 'উচ্চ বা চরম ঝুঁকির অঞ্চল $nটি';
+  }
+
+  @override
+  String gisZone(String n) {
+    return 'অঞ্চল $n';
+  }
+
+  @override
+  String get gisFocus => 'মানচিত্রে দেখুন';
+
+  @override
+  String get gisFit => 'সব দৃশ্যমান বিপদ দেখুন';
+
+  @override
+  String get gisCenter => 'কেন্দ্রে ফিরুন';
+
+  @override
+  String get gisPlus => 'বড় করুন';
+
+  @override
+  String get gisMinus => 'ছোট করুন';
+
+  @override
+  String get gisLow => 'কম';
+
+  @override
+  String get gisModerate => 'মাঝারি';
+
+  @override
+  String get gisHigh => 'উচ্চ';
+
+  @override
+  String get gisCritical => 'চরম';
+
+  @override
+  String get gisUnknown => 'তথ্য অপর্যাপ্ত';
+
+  @override
+  String get gisUnrated => 'মাত্রা অনির্ধারিত';
+
+  @override
+  String get gisRisk => 'ঝুঁকির মাত্রা';
+
+  @override
+  String gisScore(String n) {
+    return '$n/১০০';
+  }
+
+  @override
+  String get gisPeakAlert => 'মাত্রা ৫-এর বিপদ রয়েছে';
+
+  @override
+  String get gisScale =>
+      'অঞ্চলগুলো আনুমানিক। সম্ভাব্য ঝুঁকির স্কোর নিরাপত্তার নিশ্চয়তা দেয় না।';
+
+  @override
+  String get gisEligibility =>
+      'শুধু গৃহীত ও অমীমাংসিত রিপোর্ট। অপেক্ষমাণ, মেরামত করা, ডেমো ও শুধু ড্যাশক্যামে ধরা পড়া তথ্য বাদ দেওয়া হয়েছে।';
+
+  @override
+  String get gisShapes =>
+      'সংখ্যা দিয়ে অঞ্চলের রিপোর্টের পরিমাণ ও পিন দিয়ে আলাদা বিপদ দেখানো হয়েছে। লাল সতর্কচিহ্ন মানে মাত্রা ৫। একই স্থানের সব বিপদ তালিকায় পাবেন।';
+
+  @override
+  String get gisOffline => 'স্থানীয় তথ্য · মানচিত্র নাও দেখা যেতে পারে';
+
+  @override
+  String get gisTiles => 'মানচিত্র দেখা না গেলে স্থানীয় তালিকা দেখুন।';
+
+  @override
+  String get gisAttribution => '© OpenStreetMap অবদানকারীরা';
+
+  @override
+  String get gisEmpty => 'এই ডিভাইসে উপযুক্ত বিপদ নেই';
+
+  @override
+  String get gisFiltered => 'ফিল্টার অনুযায়ী কোনো বিপদ নেই';
+
+  @override
+  String get gisNoHigh => 'উচ্চ বা চরম ঝুঁকির কোনো অঞ্চল দৃশ্যমান নেই';
+
+  @override
+  String gisExcluded(String n) {
+    return 'ভুল বা পুনরাবৃত্ত $nটি তথ্য বাদ দেওয়া হয়েছে';
+  }
+
+  @override
+  String get gisAccess =>
+      'সেশন বা অনুমতি বদলেছে। আপনার অ্যাকাউন্ট থেকে আবার মানচিত্র খুলুন।';
+
+  @override
+  String get gisStale =>
+      'তথ্য বদলেছে। হালনাগাদ ফলাফলের জন্য তালিকা আবার খুলুন।';
+
+  @override
+  String get gisFailure => 'স্থানীয় বিশ্লেষণ শেষ করা যায়নি।';
+
+  @override
+  String get gisRetry => 'আবার চেষ্টা করুন';
+
+  @override
+  String get gisLoading => 'স্থানীয় রিপোর্ট বিশ্লেষণ চলছে';
+
+  @override
+  String get gisCore => 'কেন্দ্রীয় বিন্দু';
+
+  @override
+  String get gisBorder => 'প্রান্তীয় বিন্দু';
+
+  @override
+  String get gisEvidence => 'অতিরিক্ত সমর্থন';
+
+  @override
+  String get gisBase => 'জমা দেওয়াসহ মোট সমর্থন';
+
+  @override
+  String get gisWitness => 'প্রত্যক্ষদর্শীর এন্ট্রি';
+
+  @override
+  String get gisEvidenceNote =>
+      'একই ব্যক্তি একাধিক রিপোর্টে থাকতে পারেন। এই সংখ্যা পৃথক মানুষের সংখ্যা নয়।';
+
+  @override
+  String get gisAverage => 'নির্ধারিত মাত্রার গড়';
+
+  @override
+  String get gisMaximum => 'সর্বোচ্চ মাত্রা';
+
+  @override
+  String get gisDensity => 'স্থানীয় ঘনত্ব';
+
+  @override
+  String get gisLatest => 'সর্বশেষ দেখা গেছে';
+
+  @override
+  String get gisFuture =>
+      'ভবিষ্যতের সময় বিশ্লেষণের সময় পর্যন্ত সীমিত করা হয়েছে';
+
+  @override
+  String get gisRadius => 'আনুমানিক ব্যাসার্ধ';
+
+  @override
+  String gisMeters(String n) {
+    return '$n মিটার';
+  }
+
+  @override
+  String get gisLocation => 'স্থানাঙ্ক';
+
+  @override
+  String get gisMembers => 'এই অঞ্চলের বিপদ';
+
+  @override
+  String get gisExplain => 'স্কোরের হিসাব';
+
+  @override
+  String gisDriver(String factor) {
+    return 'সবচেয়ে বেশি অবদান রেখেছে $factor';
+  }
+
+  @override
+  String gisFactor(String name, String value, String points) {
+    return '$name · $value% → $points পয়েন্ট';
+  }
+
+  @override
+  String get gisPartial =>
+      'শুধু নির্ধারিত মাত্রা হিসাব করা হয়েছে। কিছু মাত্রা পাওয়া যায়নি।';
+
+  @override
+  String get gisSingleNote =>
+      'আলাদা স্কোরে বিপদের মাত্রা ও অতিরিক্ত সমর্থন ব্যবহৃত হয়। ঘনত্বের অবদান শূন্য।';
+
+  @override
+  String get gisFilters => 'ফিল্টার ও গুচ্ছ';
+
+  @override
+  String get gisAll => 'সব';
+
+  @override
+  String get gisReset => 'ফিল্টার মুছুন';
+
+  @override
+  String get gisDefaults => 'গুচ্ছের প্রাথমিক মান ফেরান';
+
+  @override
+  String get gisSingles => 'গুচ্ছের বাইরের বিপদ দেখান';
+
+  @override
+  String get gisEpsilon => 'অনুসন্ধানের ব্যাসার্ধ (ε)';
+
+  @override
+  String get gisMinPts => 'ন্যূনতম বিন্দু';
+
+  @override
+  String get gisDistanceHint =>
+      'ব্যাসার্ধ বাড়ালে আরও দূরের বিপদ একসঙ্গে যুক্ত হতে পারে।';
+
+  @override
+  String get gisPointsHint =>
+      'ন্যূনতম সংখ্যা বাড়ালে বিন্দুটি সহ আশেপাশে আরও বেশি রিপোর্ট প্রয়োজন।';
+
+  @override
+  String get gisFilterHint =>
+      'আগে ধরন ও মাত্রা বাছাই হয়। ঝুঁকির ফিল্টার সব দৃশ্যে পুরো অঞ্চল ও গুচ্ছের বাইরের আলাদা বিপদ বাছাই করে।';
+
+  @override
+  String get gisSparse => 'বিক্ষিপ্ত';
+
+  @override
+  String get gisDense => 'ঘন';
+
+  @override
+  String get gisOpacity => 'ঘনত্বের স্তরের অস্বচ্ছতা';
+
+  @override
+  String get gisHeatHint =>
+      'এই জুমে রং গাঢ় হলে আশেপাশে রিপোর্ট বেশি। এটি ঝুঁকির পরিমাপ নয়।';
+
+  @override
+  String get gisHidden => 'গুচ্ছের বাইরের বিপদ লুকানো';
+
+  @override
+  String get gisDone => 'সম্পন্ন';
+
+  @override
+  String get prTitle => 'ব্যক্তিগত প্রোফাইল';
+
+  @override
+  String get prLocal =>
+      'আপনার নাম, ফোন, ঠিকানা ও ছবি শুধু এই ডিভাইসে থাকে। এগুলো অন্য ডিভাইসে সিঙ্ক হয় না।';
+
+  @override
+  String get prEdit => 'প্রোফাইল সম্পাদনা';
+
+  @override
+  String get prSave => 'এই ডিভাইসে সংরক্ষণ করুন';
+
+  @override
+  String get prSaved => 'এই ডিভাইসে প্রোফাইল সংরক্ষিত হয়েছে।';
+
+  @override
+  String get prUnavailable =>
+      'এই অ্যাকাউন্টের তথ্য পাওয়া যাচ্ছে না। লগইন স্ক্রিন থেকে আবার চেষ্টা করুন।';
+
+  @override
+  String get prMissing => 'পাওয়া যায়নি';
+
+  @override
+  String get prEmpty => 'যোগ করা হয়নি';
+
+  @override
+  String get prLoadError =>
+      'এই ডিভাইসের প্রোফাইল লোড করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get prWriteError =>
+      'পরিবর্তন সংরক্ষণ করা যায়নি। ডিভাইসে জায়গা আছে কি না দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get prCleanup =>
+      'কিছু পুরোনো ছবির ফাইল মোছা যায়নি। আবার চেষ্টা করতে প্রোফাইল খুলুন।';
+
+  @override
+  String get prDeleteWarning =>
+      'অ্যাকাউন্ট মুছে গেছে। প্রোফাইলের কিছু তথ্য এই ডিভাইসে থেকে যেতে পারে। অ্যাপের স্টোরেজ পরীক্ষা করুন।';
+
+  @override
+  String get prIdentity => 'অ্যাকাউন্টের তথ্য';
+
+  @override
+  String get prRole => 'অ্যাকাউন্টের ধরন';
+
+  @override
+  String get prJoined => 'যোগদানের তারিখ';
+
+  @override
+  String get prContact => 'এই ডিভাইসে যোগাযোগের তথ্য';
+
+  @override
+  String get prPhone => 'ফোন নম্বর';
+
+  @override
+  String get prAddress => 'ঠিকানা';
+
+  @override
+  String get prNameError => 'আপনার পুরো নাম লিখুন।';
+
+  @override
+  String get prPhoneError => '৭ থেকে ১৫টি অঙ্ক লিখুন। শুরুতে + দিতে পারেন।';
+
+  @override
+  String get prAvatar => 'প্রোফাইল ছবি';
+
+  @override
+  String get prCamera => 'ছবি তুলুন';
+
+  @override
+  String get prGallery => 'গ্যালারি থেকে বাছুন';
+
+  @override
+  String get prRemove => 'ছবি সরান';
+
+  @override
+  String get prPhotoError => 'ছবিটি খোলা যাচ্ছে না। ছোট JPEG বা PNG ছবি বাছুন।';
+
+  @override
+  String get prPhotoMissing =>
+      'সংরক্ষিত ছবি পাওয়া যায়নি। নতুন ছবি বাছুন বা আগেরটি সরান।';
+
+  @override
+  String get prPermission =>
+      'অনুমতি পাওয়া যায়নি। ডিভাইসের সেটিংসে ক্যামেরা বা ছবির অনুমতি দেখুন।';
+
+  @override
+  String get prSecurity => 'অ্যাকাউন্টের নিরাপত্তা';
+
+  @override
+  String get prForgot => 'পাসওয়ার্ড ভুলে গেছেন?';
+
+  @override
+  String get prResetHelp =>
+      'পাসওয়ার্ড পরিবর্তনের লিংক পেতে নিবন্ধিত ইমেইল লিখুন।';
+
+  @override
+  String get prReset => 'লিংক পাঠান';
+
+  @override
+  String get prResetDone =>
+      'এই ঠিকানায় লিংক পাঠানো সম্ভব হলে তা ইনবক্স বা স্প্যাম ফোল্ডারে পাবেন।';
+
+  @override
+  String get prReturn => 'লগইনে ফিরুন';
+
+  @override
+  String get prChange => 'পাসওয়ার্ড পরিবর্তন';
+
+  @override
+  String get prCurrent => 'বর্তমান পাসওয়ার্ড';
+
+  @override
+  String get prNew => 'নতুন পাসওয়ার্ড';
+
+  @override
+  String get prConfirm => 'নতুন পাসওয়ার্ড আবার লিখুন';
+
+  @override
+  String get prRequired => 'বর্তমান পাসওয়ার্ড লিখুন।';
+
+  @override
+  String get prMismatch => 'পাসওয়ার্ড দুটি মেলেনি।';
+
+  @override
+  String get prChanged => 'পাসওয়ার্ড পরিবর্তন হয়েছে।';
+
+  @override
+  String get prWeak => 'দুর্বল পাসওয়ার্ড';
+
+  @override
+  String get prModerate => 'মাঝারি পাসওয়ার্ড';
+
+  @override
+  String get prStrong => 'শক্তিশালী পাসওয়ার্ড';
+
+  @override
+  String get prAdvice =>
+      'অক্ষর, সংখ্যা ও প্রতীক মিলিয়ে অন্তত ১২টি অক্ষর ব্যবহার করে দেখুন। এটি একটি পরামর্শ। অ্যাকাউন্টের নিয়ম প্রয়োগ করে Firebase।';
+
+  @override
+  String get prOffline =>
+      'সংযোগ করা যায়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।';
+
+  @override
+  String get prWrong =>
+      'বর্তমান পাসওয়ার্ড যাচাই করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get prExpired => 'আপনার সেশনের মেয়াদ শেষ। আবার লগইন করুন।';
+
+  @override
+  String get prPolicy =>
+      'অ্যাকাউন্টের নিয়মে অনুরোধটি গ্রহণ করা যায়নি। পাসওয়ার্ডের শর্ত দেখুন অথবা সহায়তা নিন।';
+
+  @override
+  String get prFailed => 'অনুরোধটি সম্পন্ন করা যায়নি। পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get prVerified => 'ইমেইল যাচাই করা হয়েছে';
+
+  @override
+  String get prOptional =>
+      'ইমেইল যাচাই করা হয়নি। যাচাই করা ঐচ্ছিক। অ্যাপ ব্যবহারে কোনো বাধা নেই।';
+
+  @override
+  String get prVerify => 'যাচাইয়ের ইমেইল পাঠান';
+
+  @override
+  String get prResend => 'যাচাইয়ের ইমেইল আবার পাঠান';
+
+  @override
+  String prSeconds(String seconds) {
+    return '$seconds সেকেন্ড পরে আবার পাঠান';
+  }
+
+  @override
+  String get prRefresh => 'যাচাইয়ের অবস্থা আবার দেখুন';
+
+  @override
+  String get prSent =>
+      'ইনবক্স বা স্প্যাম ফোল্ডার দেখুন। যাচাইয়ের লিংক খুলে এখানে ফিরে অবস্থা আবার দেখুন।';
+
+  @override
+  String get prActivity => 'আমার কার্যক্রম';
+
+  @override
+  String get prScope =>
+      'এই ডিভাইসে থাকা রিপোর্টের হিসাব। সিঙ্কের পরে সংখ্যা বদলাতে পারে।';
+
+  @override
+  String get prNone => 'এই ডিভাইসে এখনও কোনো কার্যক্রম পাওয়া যায়নি।';
+
+  @override
+  String get prAuthored => 'আমার স্বতন্ত্র রিপোর্ট';
+
+  @override
+  String get prSupported => 'অন্যের যে রিপোর্টে সমর্থন দিয়েছি';
+
+  @override
+  String get prWitnessed => 'যে ঘটনাগুলো আমিও দেখেছি';
+
+  @override
+  String get prPending => 'সিঙ্কের অপেক্ষায়';
+
+  @override
+  String get prFailedSync => 'সিঙ্ক ব্যর্থ';
+
+  @override
+  String get prAccepted => 'গ্রহণের তথ্য আছে';
+
+  @override
+  String get prAI => 'এআই মূল্যায়ন আছে';
+
+  @override
+  String get prConfirmed => 'যে মেরামত নিশ্চিত করেছি';
+
+  @override
+  String get prContribution => 'অন্যান্য অবদান';
+
+  @override
+  String get anTitle => 'বিশ্লেষণ ও প্রতিবেদন';
+
+  @override
+  String get anOverview => 'সারসংক্ষেপ';
+
+  @override
+  String get anMine => 'আমার জমা দেওয়া রিপোর্ট';
+
+  @override
+  String get anAssigned => 'শুধু নির্ধারিত কর্তৃপক্ষ';
+
+  @override
+  String get anScope => 'তথ্যের পরিধি';
+
+  @override
+  String get anNoSession =>
+      'এই সেশনে বিশ্লেষণ পাওয়া যাচ্ছে না। ফিরে গিয়ে আবার লগইন করুন।';
+
+  @override
+  String get anLoadError =>
+      'স্থানীয় তথ্য বিশ্লেষণ করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get anLoading => 'স্থানীয় তথ্য বিশ্লেষণ করা হচ্ছে';
+
+  @override
+  String get anCoverage =>
+      'শুধু এই ডিভাইসের তথ্য। ইতিহাস অসম্পূর্ণ হতে পারে। সব তারিখ বাংলাদেশ সময়ে (UTC+৬)।';
+
+  @override
+  String get anLast => 'ডিভাইসের সর্বশেষ সফল সিঙ্ক';
+
+  @override
+  String get anOffline => 'অফলাইন · সংরক্ষিত তথ্য';
+
+  @override
+  String get anCached => 'ডিভাইসে থাকা তথ্য';
+
+  @override
+  String get anGenerated => 'তৈরির সময়';
+
+  @override
+  String get anResults => 'মিল পাওয়া রিপোর্ট';
+
+  @override
+  String get anEmpty => 'এই বাছাইয়ের সঙ্গে কোনো রিপোর্ট মেলেনি।';
+
+  @override
+  String get anUndated => 'জমার বৈধ তারিখ নেই';
+
+  @override
+  String get anUnknown => 'তথ্য নেই';
+
+  @override
+  String get anOfficial => 'সিঙ্ক হওয়া রিপোর্ট';
+
+  @override
+  String get anLocal => 'আমার সিঙ্ক না হওয়া রিপোর্ট';
+
+  @override
+  String get anFailed => 'আপলোড ব্যর্থ';
+
+  @override
+  String get anLocalNote =>
+      'চার্টে বাছাই করা সব রিপোর্ট আছে। কর্মফল ও মেরামতের হিসাবে শুধু সিঙ্ক হওয়া তথ্য আছে।';
+
+  @override
+  String get anSearch => 'খোঁজ ও বাছাই';
+
+  @override
+  String get anQuery => 'রিপোর্ট খুঁজুন';
+
+  @override
+  String get anHint =>
+      'রিপোর্ট আইডি, ধরন, অবস্থা, তীব্রতা বা কর্তৃপক্ষের এলাকা লিখুন।';
+
+  @override
+  String get anClear => 'খোঁজ মুছুন';
+
+  @override
+  String get anQueryActive => 'খোঁজ প্রয়োগ করা হয়েছে';
+
+  @override
+  String get anAll => 'সব';
+
+  @override
+  String get anFilters => 'প্রয়োগ করা বাছাই';
+
+  @override
+  String get anPeriod => 'জমার তারিখ';
+
+  @override
+  String get anAllDates => 'সব উপলব্ধ তারিখ';
+
+  @override
+  String get anChoose => 'তারিখের সীমা বাছুন';
+
+  @override
+  String get anClearDates => 'তারিখের সীমা মুছুন';
+
+  @override
+  String get anType => 'ঝুঁকির ধরন';
+
+  @override
+  String get anStatus => 'অভিযোগের অবস্থা';
+
+  @override
+  String get anAuthority => 'কর্তৃপক্ষ';
+
+  @override
+  String get anApply => 'বাছাই প্রয়োগ করুন';
+
+  @override
+  String get anDueOnly => 'শুধু সময় পেরিয়েছে এমন অভিযোগ';
+
+  @override
+  String get anHistory => 'সময়ের সঙ্গে পরিবর্তন';
+
+  @override
+  String get anSeries =>
+      'জমা, মেরামত ও পুনরায় খোলার নিজস্ব তারিখ ব্যবহার করা হয়েছে। বাছাই জমার তারিখ অনুযায়ী। সপ্তাহ শুরু সোমবার। শুধু নথিভুক্ত সময় দেখানো হয়েছে।';
+
+  @override
+  String get anDay => 'দিন';
+
+  @override
+  String get anWeek => 'সপ্তাহ';
+
+  @override
+  String get anMonth => 'মাস';
+
+  @override
+  String get anFiled => 'জমা পড়েছে';
+
+  @override
+  String get anRepairEvents => 'মেরামতের ঘটনা';
+
+  @override
+  String get anReopenEvents => 'পুনরায় খোলার ঘটনা';
+
+  @override
+  String get anDistribution => 'বণ্টন';
+
+  @override
+  String get anPerf => 'অভিযোগ নিষ্পত্তির চিত্র';
+
+  @override
+  String get anSample => 'বৈধ নমুনা';
+
+  @override
+  String get anHours => 'ঘণ্টা';
+
+  @override
+  String get anAverage => 'জমা থেকে নিষ্পত্তির গড় সময়';
+
+  @override
+  String get anWork => 'গ্রহণ থেকে মেরামতের গড় সময়';
+
+  @override
+  String get anPendingAge => 'অপেক্ষার সময়';
+
+  @override
+  String get anMeanAge => 'গড় অপেক্ষার সময়';
+
+  @override
+  String get anOldest => 'দীর্ঘতম অপেক্ষার সময়';
+
+  @override
+  String get anAges => 'অপেক্ষার সময় অনুযায়ী';
+
+  @override
+  String get anBuckets => '১ দিনের কম · ১–৬ দিন · ৭–২৯ দিন · ৩০ দিন বা বেশি';
+
+  @override
+  String get anDeadline => 'সম্ভাব্য সমাপ্তি';
+
+  @override
+  String get anOverdue => 'সময় পেরিয়েছে';
+
+  @override
+  String get anDeadlines => 'বৈধ সময়সীমাসহ অমীমাংসিত';
+
+  @override
+  String get anRepairRate => 'বর্তমানে মেরামত হয়েছে / সিঙ্ক হয়েছে';
+
+  @override
+  String get anReopened => 'পুনরায় খোলা স্বতন্ত্র অভিযোগ';
+
+  @override
+  String get anReopenRate => 'পুনরায় খোলা / কখনও মেরামত হয়েছে';
+
+  @override
+  String get anDefinition =>
+      'বর্তমানে মেরামত হয়েছে বা মেরামত বা পুনরায় খোলার তথ্য আছে এমন অভিযোগ গণনাযোগ্য। একাধিকবার খুললেও হারে একবার গণনা করা হয়।';
+
+  @override
+  String get anMissingRepairs => 'নিষ্পত্তির বৈধ তারিখ ছাড়া মেরামত হয়েছে';
+
+  @override
+  String get anMissingReopens => 'তারিখবিহীন পুনরায় খোলার ঘটনা';
+
+  @override
+  String get anCompare => 'কর্তৃপক্ষের তুলনা';
+
+  @override
+  String get anOnlyOne =>
+      'একটি কর্তৃপক্ষের তথ্য আছে। একাধিক কর্তৃপক্ষের তুলনা সম্ভব নয়।';
+
+  @override
+  String get anNoOfficial => 'এই বাছাইয়ে সিঙ্ক হওয়া তথ্য নেই।';
+
+  @override
+  String get anCompareNote =>
+      'শুধু উপলব্ধ সিঙ্ক হওয়া নমুনা। তথ্যের পরিধি ভিন্ন হতে পারে। কোনো ক্রম নির্ধারণ করা হয়নি।';
+
+  @override
+  String get anMonthly => 'মাসিক মেরামত';
+
+  @override
+  String get anMonthNote =>
+      'সেই মাসে মেরামত হওয়া স্বতন্ত্র রিপোর্ট / মাসের শেষ পর্যন্ত জমা হওয়া সিঙ্ককৃত রিপোর্ট। গড়ে প্রতি রিপোর্টের ওই মাসের সর্বশেষ মেরামতের তারিখ ব্যবহৃত। পরে পুনরায় খুললেও ইতিহাস থাকে।';
+
+  @override
+  String get anUnique => 'মেরামত হওয়া স্বতন্ত্র রিপোর্ট';
+
+  @override
+  String get anRate => 'মাসিক মেরামতের হার';
+
+  @override
+  String get anExport => 'প্রতিবেদন রপ্তানি';
+
+  @override
+  String get anPdf => 'পিডিএফ শেয়ার করুন';
+
+  @override
+  String get anCsv => 'সিএসভি শেয়ার করুন';
+
+  @override
+  String get anExportNote =>
+      'পিডিএফে সারসংক্ষেপ এবং সিএসভিতে বাছাই করা রিপোর্ট থাকে। শুধু অনুমোদিত প্রাপকের সঙ্গে শেয়ার করুন।';
+
+  @override
+  String get anExportError =>
+      'ফাইল তৈরি বা শেয়ার করা যায়নি। বাছাই দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get anExporting => 'প্রতিবেদন তৈরি হচ্ছে';
+
+  @override
+  String get anId => 'রিপোর্ট আইডি';
+
+  @override
+  String get anSubmitted => 'জমার তারিখ';
+
+  @override
+  String get anResolved => 'নিষ্পত্তির তারিখ';
+
+  @override
+  String get anSource => 'সিঙ্কের অবস্থা';
+
+  @override
+  String get anMore => 'আরও দেখুন';
+
+  @override
+  String get anRefresh => 'স্থানীয় হিসাব হালনাগাদ করুন';
+
+  @override
+  String get anMonthStart => 'সময়ের শুরু';
+
+  @override
+  String get anNoDates => 'এই বাছাইয়ে বৈধ তারিখসহ কোনো তথ্য নেই।';
+
+  @override
+  String get srTitle => 'স্মার্ট রুট';
+
+  @override
+  String get srStart => 'শুরু';
+
+  @override
+  String get srEnd => 'গন্তব্য';
+
+  @override
+  String get srSession => 'রুট পরিকল্পনার জন্য আবার লগইন করুন।';
+
+  @override
+  String get srFind => 'রুট খুঁজুন';
+
+  @override
+  String get srLoading => 'গাড়ির রুট খোঁজা হচ্ছে…';
+
+  @override
+  String get srPick => 'শুরু বা গন্তব্য বেছে ম্যাপে চাপুন।';
+
+  @override
+  String get srLocation => 'ম্যাপের স্থান';
+
+  @override
+  String get srPrivate =>
+      'OSRM দুটি স্থানের তথ্য পায় ও রাখতে পারে। শুধু সর্বজনীন স্থান ব্যবহার করুন।';
+
+  @override
+  String get srSearch => 'স্থান খুঁজুন';
+
+  @override
+  String get srPublic => 'পরিচিত স্থাপনা বা শহর';
+
+  @override
+  String get srSubmit => 'খুঁজুন';
+
+  @override
+  String get srNotice =>
+      'নামটি পাবলিক Nominatim সেবায় যাবে। ব্যক্তিগত তথ্য বা বাড়ির ঠিকানা দেবেন না।';
+
+  @override
+  String get srDisabled => 'পাবলিক অনুসন্ধান বন্ধ। ম্যাপে স্থান বেছে নিন।';
+
+  @override
+  String get srSearchError =>
+      'শুধু বাংলা বা ইংরেজিতে সর্বজনীন স্থানের নাম দিন। সংখ্যা বা যোগাযোগের তথ্য দেবেন না।';
+
+  @override
+  String get srSearching => 'স্থান খোঁজা হচ্ছে…';
+
+  @override
+  String get srEmpty => 'মিল আছে এমন স্থান পাওয়া যায়নি।';
+
+  @override
+  String get srBack => 'ম্যাপে ফিরুন';
+
+  @override
+  String get srOffline =>
+      'অফলাইন। নতুন রুট ও স্থান খুঁজতে ইন্টারনেট লাগে। ম্যাপের কিছু অংশ নাও দেখা যেতে পারে।';
+
+  @override
+  String get srOld =>
+      'আগে পাওয়া রুট। ঝুঁকির হিসাব ডিভাইসের বর্তমান রিপোর্ট থেকে।';
+
+  @override
+  String get srTimeout => 'সময় শেষ। পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get srBusy => 'সেবার অনুরোধ সীমা শেষ। অপেক্ষা করে আবার চেষ্টা করুন।';
+
+  @override
+  String get srProvider => 'সেবা পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ দেখুন।';
+
+  @override
+  String get srInvalid => 'সেবা থেকে পাওয়া তথ্য ব্যবহার করা যায়নি।';
+
+  @override
+  String get srNoRoute => 'গাড়ির রুট পাওয়া যায়নি। অন্য স্থান বেছে নিন।';
+
+  @override
+  String get srUnsupported =>
+      'বিকল্প পাওয়া যাচ্ছে না। একটি রুটের জন্য আবার চেষ্টা করুন।';
+
+  @override
+  String get srAnalysis => 'ডিভাইসে ঝুঁকি বিশ্লেষণ ব্যর্থ। আবার হিসাব করুন।';
+
+  @override
+  String get srSame => 'দুটি ভিন্ন স্থান বেছে নিন।';
+
+  @override
+  String get srCompare => 'রুট তুলনা করুন';
+
+  @override
+  String get srDetails => 'রুটের বিবরণ';
+
+  @override
+  String get srOnly => 'একটি রুট পাওয়া গেছে। বিকল্প নেই।';
+
+  @override
+  String get srRoutes => 'প্রাপ্ত রুট';
+
+  @override
+  String get srRoute => 'রুট';
+
+  @override
+  String get srFast => 'দ্রুততম';
+
+  @override
+  String get srShort => 'সংক্ষিপ্ততম';
+
+  @override
+  String get srLeast => 'আনুমানিক ঝুঁকি সর্বনিম্ন';
+
+  @override
+  String get srBalance => 'ভারসাম্যপূর্ণ পছন্দ';
+
+  @override
+  String get srReason =>
+      'জানা ঝুঁকি (৬০%), বাড়তি সময় (২৫%) ও বাড়তি দূরত্ব (১৫%) বিবেচনা করা হয়েছে।';
+
+  @override
+  String get srSimilar => 'আনুমানিক ঝুঁকিতে উল্লেখযোগ্য পার্থক্য নেই।';
+
+  @override
+  String get srTrade => 'অনেকটা ঘুরপথ। বাছাইয়ের আগে বাড়তি পথ দেখুন।';
+
+  @override
+  String get srNone => 'ঝুঁকির তথ্য অপর্যাপ্ত';
+
+  @override
+  String get srLow => 'জানা ঝুঁকি কম';
+
+  @override
+  String get srMedium => 'জানা ঝুঁকি মাঝারি';
+
+  @override
+  String get srHigh => 'জানা ঝুঁকি বেশি';
+
+  @override
+  String get srCoverage =>
+      'শুধু ম্যাপের প্রাপ্ত সিঙ্ক করা রিপোর্টের ভিত্তিতে। তথ্য অসম্পূর্ণ হতে পারে। কোনো রুটের নিরাপত্তা নিশ্চিত নয়।';
+
+  @override
+  String get srScore => 'ঝুঁকি সূচক';
+
+  @override
+  String get srCount => 'জানা বিপদ';
+
+  @override
+  String get srSevere => 'উচ্চ তীব্রতা';
+
+  @override
+  String get srNear => 'রুটের সবচেয়ে কাছে';
+
+  @override
+  String get srNoHits => 'এই সীমায় পরিচিত বিপদ পাওয়া যায়নি।';
+
+  @override
+  String get srWithin => 'রুট থেকে দূরত্ব';
+
+  @override
+  String get srCorridor =>
+      'রুটের দুই পাশে বিশ্লেষণের সীমা। কাছের রিপোর্ট পাশের রাস্তায়ও হতে পারে।';
+
+  @override
+  String get srExtraKm => 'সংক্ষিপ্ততম পথের চেয়ে বেশি';
+
+  @override
+  String get srExtraTime => 'দ্রুততম পথের চেয়ে বেশি';
+
+  @override
+  String get srKm => 'কিমি';
+
+  @override
+  String get srMin => 'মিনিট';
+
+  @override
+  String get srWarnings => 'পরিকল্পনার সতর্কতা';
+
+  @override
+  String get srDrive =>
+      'থেমে পরিকল্পনা করুন। এটি সরাসরি গাড়ি চালানোর নির্দেশনা নয়।';
+
+  @override
+  String get srSelected => 'নির্বাচিত';
+
+  @override
+  String get srUse => 'রুট বাছুন';
+
+  @override
+  String get srLegend => 'মোটা রেখা · নির্বাচিত রুট';
+
+  @override
+  String get srOthers => 'বিন্দু রেখায় বিকল্প দেখান';
+
+  @override
+  String get srFit => 'ম্যাপে পুরো রুট দেখুন';
+
+  @override
+  String get srRefresh => 'রুট আবার আনুন';
+
+  @override
+  String get srCredits => 'তথ্যসূত্র ও ম্যাপ সংশোধন';
+
+  @override
+  String get srUnavailable =>
+      'তুলনার জন্য সব রুটের ঝুঁকি নির্ধারণের তথ্য প্রয়োজন।';
+
+  @override
+  String get srDelta => 'দ্রুততম রুটের তুলনায় ঝুঁকি সূচকের পার্থক্য';
+
+  @override
+  String get srStopSearch => 'এই সেশনের জন্য পাবলিক অনুসন্ধান বন্ধ করুন';
+
+  @override
+  String get srMapOnly =>
+      'স্থানের নাম না পাঠিয়েও ম্যাপে স্থান বাছাই করা যায়।';
+
+  @override
+  String get srAttribution => '© OpenStreetMap অবদানকারীরা · ODbL · OSRM';
+
+  @override
+  String get srSources =>
+      'OSRM · FOSSGIS\nhttps://project-osrm.org/\nhttps://routing.openstreetmap.de/about.html\n\n© OpenStreetMap অবদানকারীরা · ODbL\nhttps://www.openstreetmap.org/copyright\nম্যাপের ভুল জানান\nhttps://www.openstreetmap.org/fixthemap\n\nNominatim\nhttps://operations.osmfoundation.org/policies/nominatim/';
+
+  @override
+  String get offLink => 'নেটওয়ার্ক সংযুক্ত · ইন্টারনেট যাচাই হয়নি';
+
+  @override
+  String get offBack => 'সংযোগ ফিরেছে';
+
+  @override
+  String get offDisabled => 'অ্যাপে নেটওয়ার্ক বন্ধ';
+
+  @override
+  String get offWaiting => 'সিঙ্ক বাকি';
+
+  @override
+  String get offRunning => 'সিঙ্ক হচ্ছে…';
+
+  @override
+  String get offRemote => 'সিঙ্ক সার্ভারে পৌঁছানো যাচ্ছে না';
+
+  @override
+  String get offFailed => 'সিঙ্ক অসম্পূর্ণ · স্থানীয় তথ্য দেখানো হচ্ছে';
+
+  @override
+  String get offNever => 'সফল সিঙ্কের রেকর্ড নেই';
+
+  @override
+  String get offOld => 'তথ্য পুরোনো হতে পারে';
+
+  @override
+  String get offJust => 'এইমাত্র';
+
+  @override
+  String get offMin => 'মিনিট আগে';
+
+  @override
+  String get offHour => 'ঘণ্টা আগে';
+
+  @override
+  String get offDays => 'দিন আগে';
+
+  @override
+  String get offGIS =>
+      'শুধু সংরক্ষিত শেয়ার করা ঝুঁকি। ব্যক্তিগত খসড়া ও ডেমো বাদ। পরিস্থিতি বদলাতে পারে।';
+
+  @override
+  String get offMap => 'মূল মানচিত্র অসম্পূর্ণ। ফাঁকা অংশে টাইল নেই।';
+
+  @override
+  String get offClear => 'মানচিত্রের ক্যাশ মুছুন';
+
+  @override
+  String get offCache =>
+      'শুধু সম্প্রতি দেখা মানচিত্রের টাইল, সর্বোচ্চ ৩২ মিবি। রিপোর্ট ও ছবি থাকবে।';
+
+  @override
+  String get offDone => 'মানচিত্রের ক্যাশ মোছা হয়েছে';
+
+  @override
+  String get offError => 'মানচিত্রের ক্যাশ মোছা যায়নি';
+
+  @override
+  String get offPermission => 'নোটিফিকেশনের অনুমতি নেই। ফোনের সেটিংস দেখুন।';
+
+  @override
+  String get offAllow => 'নোটিফিকেশনের অনুমতি দিন';
+
+  @override
+  String get offNotice => 'বিস্তারিত জানতে অ্যাপ খুলুন।';
+
+  @override
+  String get offReopen => 'রিপোর্ট আবার খোলা হয়েছে';
+
+  @override
+  String get offNearby => 'কাছাকাছি উচ্চ ঝুঁকি';
+
+  @override
+  String get offCaution =>
+      'অন্য রাস্তায়ও হতে পারে। সতর্ক থাকুন। ফোন ব্যবহারের আগে থামুন।';
+
+  @override
+  String get offHint =>
+      'অ্যাপ খোলা থাকলে সাম্প্রতিক জিপিএস দিয়ে ১০০ মিটারের মধ্যে সংরক্ষিত উচ্চ ঝুঁকির সতর্কতাও পাবেন। থেমে আশেপাশের রিপোর্ট রিফ্রেশ করুন। যাত্রা মোডের সতর্কতা আলাদা।';
 }
