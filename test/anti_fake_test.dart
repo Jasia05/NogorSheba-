@@ -179,6 +179,36 @@ void main() {
     expect((await SubmissionLog.load('alice')).length, kMaxReportsPerDay);
   });
 
+  test('future and expired timestamps are outside the rolling 24-hour window',
+      () async {
+    final now = DateTime(2026, 10, 20, 12);
+    expect(
+      submissionsInLastDay([
+        now.subtract(const Duration(hours: 23, minutes: 59)),
+        now.subtract(const Duration(hours: 24)),
+        now.subtract(const Duration(hours: 25)),
+        now.add(const Duration(minutes: 1)),
+      ], now),
+      1,
+    );
+    expect(
+      dailyLimitProblem(
+        List.filled(kMaxReportsPerDay, now.add(const Duration(minutes: 1))),
+        now,
+      ),
+      isNull,
+    );
+
+    await SubmissionLog.record(
+        'clock-skew', now.add(const Duration(minutes: 1)));
+    await SubmissionLog.record('clock-skew', now);
+    expect(await SubmissionLog.load('clock-skew'), [
+      now.add(const Duration(minutes: 1)),
+      now,
+    ]);
+    expect(await SubmissionLog.limitProblem('clock-skew', now: now), isNull);
+  });
+
   group('I see it too', () {
     String? check(HazardReport r, String uid, {double dLat = 0.0003}) =>
         seeItTooProblem(r,

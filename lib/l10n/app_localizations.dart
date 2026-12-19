@@ -1250,6 +1250,30 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 report} other{{n} reports}} · {resolved} resolved'**
   String myReportsSummary(int count, String resolved, String n);
 
+  /// No description provided for @myReportsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by report ID, hazard type, or location'**
+  String get myReportsSearchHint;
+
+  /// No description provided for @myReportsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get myReportsFilterAll;
+
+  /// No description provided for @myReportsNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports match your search or status filter.'**
+  String get myReportsNoResults;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
   /// No description provided for @myReportsEmpty.
   ///
   /// In en, this message translates to:

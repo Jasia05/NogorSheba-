@@ -702,6 +702,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get myReportsSearchHint =>
+      'Search by report ID, hazard type, or location';
+
+  @override
+  String get myReportsFilterAll => 'All';
+
+  @override
+  String get myReportsNoResults =>
+      'No reports match your search or status filter.';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
   String get myReportsEmpty => 'You haven\'t reported any hazards yet.';
 
   @override

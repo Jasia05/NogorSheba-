@@ -621,6 +621,18 @@ class LatinDigitsLocalizations extends AppLocalizations {
       latinDigits(_b.myReportsSummary(count, resolved, n));
 
   @override
+  String get myReportsSearchHint => latinDigits(_b.myReportsSearchHint);
+
+  @override
+  String get myReportsFilterAll => latinDigits(_b.myReportsFilterAll);
+
+  @override
+  String get myReportsNoResults => latinDigits(_b.myReportsNoResults);
+
+  @override
+  String get clearSearch => latinDigits(_b.clearSearch);
+
+  @override
   String get myReportsEmpty => latinDigits(_b.myReportsEmpty);
 
   @override
